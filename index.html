@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .entry .sig b{font-size:17px;display:block}.entry .sig span{font-size:12px;color:var(--muted)}
 .entry ul{margin:0 0 12px;padding-left:18px;font-size:13px}.entry li{margin:3px 0}
 .entry .notice{margin:0}.entry .rand{margin:0 0 12px}.rnd{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)}.rnd .dot{width:38px;height:38px;font-size:15px}
-.top{flex-direction:column;align-items:stretch}.top .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.top{flex-direction:column;align-items:stretch;margin-bottom:0}.top .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
 .top .actions select{grid-column:1/-1;width:100%;font-weight:600}
 .actions.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .actions .btn{text-align:center;font-weight:600;padding:12px 8px;line-height:1.2}
@@ -78,18 +78,52 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .btn.ok:hover:not(:disabled){background:var(--green)}.btn.warn:hover:not(:disabled){background:#fff4e0}.btn.info:hover:not(:disabled){background:#e8f1ff}.btn.danger:hover:not(:disabled){background:#ffeceb}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.btnrow .btn{width:100%;padding:13px 8px;font-weight:600;text-align:center;line-height:1.2}
 .btn.violet{background:#f1ebff;border-color:#c9b5f7;color:#5b32c9}.btn.violet:hover:not(:disabled){background:#e8defd}
+#rndOut{margin-top:10px}.rcard{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);border-left:6px solid;background:#f6f9fe;color:var(--text)}
+.rcard.b{border-left-color:#3b78ea;background:linear-gradient(90deg,#eaf1ff,#f6f9fe)}.rcard.r{border-left-color:#d4514f;background:linear-gradient(90deg,#ffeceb,#f6f9fe)}
+.rcard .dot{width:56px;height:56px;font-size:24px;flex:none;box-shadow:0 4px 10px rgba(20,30,60,.18)}
+.rinfo{display:flex;flex-direction:column;gap:3px;min-width:0}.rt{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.rn{font-size:24px;font-weight:800;line-height:1.1}.rcard.b .rn{color:#1f63d6}.rcard.r .rn{color:#d02f35}
+.rch{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.rch span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.rch span strong{font-variant-numeric:tabular-nums}.rch .b strong{color:#1f63d6}.rch .r strong{color:#d02f35}.rs{font-size:11px;color:var(--muted)}
+.rres{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid;font-size:13px}
+.rres .ri{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 8px rgba(20,30,60,.12)}
+.rres .rb{display:flex;flex-direction:column;gap:6px;min-width:0}.rres b{font-size:22px;font-weight:800;letter-spacing:.8px;line-height:1}
+.rres .rc{display:flex;gap:8px;flex-wrap:wrap}.rres .rc span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--muted);font-weight:600}.rres .rc strong{color:var(--text)}
+.rres em{font-style:normal;font-size:11px;color:var(--muted)}
+.btnrow+#rndOut:not(:empty){margin-top:12px}.score{margin-top:12px;display:block}
+.score summary{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13px;box-sizing:border-box}
+.score summary .sl{font-weight:700;color:var(--text)}.score summary .sr{display:flex;gap:12px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}.score summary .sr em{font-style:normal;font-size:12px;margin-left:2px}.score summary .sw em{color:#12905a}.score summary .sm em{color:#c0292f}.score summary .sx{color:var(--muted);font-size:10px;margin-left:8px}
+.rres.win{background:#e7f7ee;border-color:#8fd3ae}.rres.win b{color:#12905a}
+.rres.lose{background:#ffeceb;border-color:#f3b0b3}.rres.lose b{color:#c0292f}
+.rres.tie{background:#f1f4fa;border-color:var(--line)}.rres.tie b{color:var(--muted)}
+.score{margin-top:10px;font-size:12px;color:var(--muted)}.score summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-weight:600;user-select:none}
+.score summary::-webkit-details-marker{display:none}.score[open] summary{background:#f6f9fe}
+#scoreBody{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.sg div{display:flex;flex-direction:column;gap:1px}
+.sg b{font-size:17px;color:var(--text);font-variant-numeric:tabular-nums}.sg .w b{color:#12905a}.sg .l b{color:#c0292f}.sg i{font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.sq{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;justify-content:center}.sq span{width:16px;height:16px;border-radius:50%;display:block}.sq .w{background:#34a56f}.sq .l{background:#d4514f}.sq .t{background:#c3cddd}
+.manual{gap:8px}.big{border:1px solid;border-radius:14px;padding:12px 6px;font-size:26px;line-height:1.1;gap:2px;justify-content:center;font-weight:800}
+.big small{font-size:13px;font-weight:600;opacity:1}.big:hover{filter:brightness(.97)}
+.big.b{background:#e8f1ff;border-color:#a9c8fb;color:#1f63d6}.big.t{background:#e7f7ee;border-color:#8fd3ae;color:#12905a}.big.r{background:#ffeceb;border-color:#f3b0b3;color:#c0292f}
+.big{border:0!important;color:#fff!important;box-shadow:0 4px 10px rgba(20,30,60,.22);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.big small{color:#fff;opacity:.95}
+.big.b{background:linear-gradient(180deg,#3d86ff,#1b55d6)!important}.big.t{background:linear-gradient(180deg,#2fcf80,#13995a)!important}.big.r{background:linear-gradient(180deg,#ff6a64,#d2282f)!important}
+.big:hover{filter:brightness(1.06)}.big:active{transform:scale(.96);box-shadow:0 2px 5px rgba(20,30,60,.25)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{min-width:0}.brand>div:last-child{min-width:0}.brand small{display:block;font-size:12px;line-height:1.25}.gamesel{flex:none}.gamesel select{font-size:12px;font-weight:700;padding:8px 6px 8px 10px;border-radius:12px;max-width:108px;width:auto;grid-column:auto}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">◉</div><div><h1>SIC ANALYZER PRO</h1><small>Estatística, histórico e frequências</small></div></div></header>
+<header><div class="brand"><div class="logo">◉</div><div><h1>SIC ANALYZER PRO</h1><small>Estatística, histórico e frequências</small></div></div><div class="gamesel"><select id="game" aria-label="Jogo"><option>Mega Sic Bac</option><option>Sic Bo</option><option>Baccarat</option></select></div></header>
 <main>
-<div class="top"><div><div class="small">Painel de análise</div><strong id="subtitle">Mega Sic Bac</strong></div>
-<div class="actions"><select id="game" aria-label="Jogo"><option>Mega Sic Bac</option><option>Sic Bo</option><option>Baccarat</option></select><button class="btn warn" id="undo">↩ Desfazer último</button><button class="btn info" id="export">⬇ Exportar CSV</button><button class="btn danger" id="reset">🗑 Limpar histórico</button></div></div>
 <div class="grid">
+<section class="card span12"><h2>Registro manual</h2><div class="manual"><button class="big b" data-add="b">B<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">P<small>Vermelho</small></button></div>
+</section>
 <section class="card span12"><h2>Histórico recente (mais novo primeiro)</h2><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
 <div class="btnrow"><button class="btn primary" id="entryBtn" aria-expanded="false">📊 Ver análise ▾</button><button class="btn violet" id="rndBtn">🎲 Sortear entrada</button></div>
-<div id="rndOut" class="small" style="margin-top:10px"></div>
+<div id="rndOut"></div>
+<details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
 <div id="entryPanel" hidden style="margin-top:12px"></div></section>
 <section class="card span12"><h2>Distribuição do histórico completo</h2><div class="metrics">
 <div class="metric mb"><span class="ml" id="blueLabel">AZUL • B</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
@@ -97,7 +131,9 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="metric mt"><span class="ml">EMPATE • T</span><em class="mp green" id="tiePct">0%</em><strong class="mn" id="tieN">0</strong></div></div>
 <div class="bar"><i id="blueBar" style="width:0%"></i><i id="redBar" style="width:0%"></i><i id="tieBar" style="width:0%"></i></div>
 <div class="legend"><span id="total">0 rodadas</span></div></section>
-<section class="card span12"><h2>Registro manual</h2><div class="manual"><button class="big b" data-add="b">B<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">P<small>Vermelho</small></button></div>
+<section class="card span12">
+<div class="top"><div style="display:none"><div class="small">Painel de análise</div><strong id="subtitle">Mega Sic Bac</strong></div>
+<div class="actions"><button class="btn warn" id="undo">↩ Desfazer último</button><button class="btn info" id="export">⬇ Exportar CSV</button><button class="btn danger" id="reset">🗑 Limpar histórico</button></div></div>
 </section>
 <section class="card span12"><h2>Janelas de análise</h2><div class="windows" id="windows"></div><div class="notice" style="margin-top:12px">Frequência passada não determina a próxima rodada. Em jogos independentes, sequências anteriores não tornam uma cor “devida”.</div></section>
 <section class="card span6"><h2>Análise de sequências</h2><table><thead><tr><th>Indicador</th><th>Resultado</th></tr></thead><tbody id="streaks"></tbody></table></section>
@@ -148,7 +184,11 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: B '+lg.b+' • P '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
  'Apostas registradas: '+bets.length,'Acertos: '+hit+' • Erros: '+miss+' • Empates (neutros): '+neu,'Taxa de acerto: '+pct(hit,hit+miss),'Maior sequência de acertos: '+ms+' • de erros: '+ml,'',
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
-function add(v){records.push({game:key(),v,at:new Date().toISOString(),bet:null,source:'manual'});save()}
+function add(v){const bet=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock.v:null;
+ records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual'});save();
+ if(!bet&&$('#rndOut .rres'))$('#rndOut').innerHTML='';
+ if(bet){const o=$('#rndOut'),st=v==='t'?'tie':bet===v?'win':'lose',tx=st==='win'?'GANHOU':st==='lose'?'PERDEU':'EMPATE';
+  o.innerHTML=`<div class="rres ${st}"><span class="ri">${st==='win'?'✅':st==='lose'?'❌':'➖'}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio <strong>${labels[bet]}</strong></span><span>Saiu <strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}}
 function draw(){const c=$('#canvas');if(!img)return;c.width=off.width;c.height=off.height;const x=c.getContext('2d');x.drawImage(off,0,0);
  if(rect&&rect.w>0){x.strokeStyle='#ffd166';x.lineWidth=3;x.strokeRect(rect.x,rect.y,rect.w,rect.h);x.fillStyle='#ffd16622';x.fillRect(rect.x,rect.y,rect.w,rect.h)}}
 function load(f){const u=URL.createObjectURL(f),im=new Image();
@@ -219,13 +259,23 @@ function entryAnalysis(){
  <li>Alternâncias nas últimas ${l10.length}: ${alt} de ${Math.max(0,l10.length-1)} transições</li>
  <li>Empates no histórico: ${pct(a.filter(v=>v==='t').length,n)}</li></ul>
  <div class="notice">Isto é só um resumo do histórico, não uma previsão. Cada rodada é independente e a casa tem vantagem: nenhuma análise garante acerto. Aposte apenas o que pode perder.</div></div>`}
+let rndLock={k:null,v:null};
+const rndKey=()=>key()+':'+records.filter(x=>x.game===key()).length;
 document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn'))return;
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
- const v=Math.random()*tot<w.b?'b':'r';
- o.innerHTML=`<div class="rnd"><span class="dot ${v}">${L[v]}</span><span>Sorteio: <b>${labels[v]}</b><br><span class="small">Chance ponderada pelas últimas ${tot}: Azul ${pct(w.b,tot)} • Vermelho ${pct(w.r,tot)}</span></span></div>`});
+ const k=rndKey(),locked=rndLock.k===k;
+ const v=locked?rndLock.v:(Math.random()*tot<w.b?'b':'r');
+ rndLock={k,v};
+ o.innerHTML=`<div class="rcard ${v}"><span class="dot ${v}">${L[v]}</span><div class="rinfo"><span class="rt">🎲 Sorteio 🔒</span><b class="rn">${labels[v]}</b><div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div><span class="rs">Travado até o próximo resultado • ponderado pelas últimas ${tot} rodadas (sem empates)</span></div></div>`});
 let entryOpen=false;
-function renderEntry(){const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryBtn').textContent=entryOpen?'📊 Ocultar análise ▴':'📊 Ver análise ▾';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
+function renderScore(){
+ const bets=records.filter(x=>x.game===key()&&x.bet),hit=bets.filter(x=>x.bet===x.v).length,neu=bets.filter(x=>x.v==='t'&&x.bet!=='t').length,miss=bets.length-hit-neu,dec=hit+miss;
+ $('#scoreSum').innerHTML=`<span class="sl">Placar</span><span class="sr"><span class="sw">${hit} ✅ <em>${dec?pct(hit,dec):'0%'}</em></span><span class="sm">${miss} ❌ <em>${dec?pct(miss,dec):'0%'}</em></span><span class="sx">▾</span></span>`;
+ if(!bets.length){$('#scoreBody').innerHTML='<div class="small" style="text-align:center">Sem sorteios registrados ainda.</div>';return}
+ const res=bets.map(x=>x.bet===x.v?'w':x.v==='t'?'t':'l');let sk=0;const lr=res.filter(r=>r!=='t'),lt=lr[lr.length-1];for(let i=lr.length-1;i>=0&&lr[i]===lt;i--)sk++;
+ $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b>${sk?sk+(lt==='w'?'✅':'❌'):'—'}</b><i>Sequência</i></div></div><div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div>`}
+function renderEntry(){renderScore();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryBtn').textContent=entryOpen?'📊 Ocultar análise ▴':'📊 Ver análise ▾';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
 </script></body></html>
