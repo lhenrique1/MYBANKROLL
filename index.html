@@ -111,6 +111,20 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .big:hover{filter:brightness(1.06)}.big:active{transform:scale(.96);box-shadow:0 2px 5px rgba(20,30,60,.25)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{min-width:0}.brand>div:last-child{min-width:0}.brand small{display:block;font-size:12px;line-height:1.25}.gamesel{flex:none}.gamesel select{font-size:12px;font-weight:700;padding:8px 6px 8px 10px;border-radius:12px;max-width:108px;width:auto;grid-column:auto}
+.rlabel{font-size:12px;font-weight:700;color:var(--text);margin:14px 0 6px;letter-spacing:.2px}.rlabel span{font-weight:500;color:var(--muted);margin-left:6px}
+.rbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}.rbox svg{display:block}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:4px}
+.chip.w0{background:#eef2f9;color:#5b6b85}.chip.w1{background:#fff4e0;color:#8a5a00}.chip.w2{background:#ffeceb;color:#c0292f}
+.entry .kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13px;margin:0 0 12px}.entry .kv span{color:var(--muted)}.entry .kv b{text-align:right;font-variant-numeric:tabular-nums}
+.card.compact{padding:14px 16px}.card.compact h2{font-size:15px;margin:0 0 10px}
+.compact .manual{gap:7px}.compact .big{padding:7px 4px;font-size:19px;border-radius:12px;gap:0}.compact .big small{font-size:11px}
+.compact .history{gap:8px 8px;padding:2px 0;max-height:170px}.compact .history .dot{width:24px;height:24px;font-size:10px}
+.compact .btnrow{margin-top:10px;gap:7px}.compact .btnrow .btn{padding:8px 6px;font-size:13px;border-radius:12px}
+.compact .score{margin-top:8px}.compact .score summary{padding:6px 12px;font-size:12px}.compact .score summary .sr em{font-size:11px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.rhead h2{margin:0!important}
+.tabs{display:flex;gap:4px;background:#eef2f9;border-radius:12px;padding:3px}.tabs button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:6px 10px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:#fff;color:#1f63d6;box-shadow:0 1px 4px rgba(20,30,60,.15)}
+.rpane[hidden]{display:none}.rcap{margin-top:8px;font-size:11px}.rpane .rlabel{margin:8px 0 4px;font-size:11px}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -118,16 +132,21 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <header><div class="brand"><div class="logo">◉</div><div><h1>SIC ANALYZER PRO</h1><small>Estatística, histórico e frequências</small></div></div><div class="gamesel"><select id="game" aria-label="Jogo"><option>Mega Sic Bac</option><option>Sic Bo</option><option>Baccarat</option></select></div></header>
 <main>
 <div class="grid">
-<section class="card span12"><h2>Registro manual</h2><div class="manual"><button class="big b" data-add="b">B<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">P<small>Vermelho</small></button></div>
+<section class="card span12 compact"><h2>Registro manual</h2><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
 </section>
-<section class="card span12"><h2>Histórico recente (mais novo primeiro)</h2><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
+<section class="card span12 compact"><h2>Histórico recente (mais novo primeiro)</h2><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
 <div class="btnrow"><button class="btn primary" id="entryBtn" aria-expanded="false">📊 Ver análise ▾</button><button class="btn violet" id="rndBtn">🎲 Sortear entrada</button></div>
 <div id="rndOut"></div>
 <details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
 <div id="entryPanel" hidden style="margin-top:12px"></div></section>
+<section class="card span12 compact" id="roads"><div class="rhead"><h2>Gráficos</h2><div class="tabs" id="rtabs"><button class="on" data-t="big">Big Road</button><button data-t="bead">Bolinhas</button><button data-t="der">Derivados</button></div></div>
+<div class="rpane" data-p="big"><div class="rbox" id="rBig"></div></div>
+<div class="rpane" data-p="bead" hidden><div class="rbox" id="rBead"></div></div>
+<div class="rpane" data-p="der" hidden><div class="rlabel">Big Eye Boy</div><div class="rbox" id="rEye"></div><div class="rlabel">Small Road</div><div class="rbox" id="rSmall"></div><div class="rlabel">Cockroach</div><div class="rbox" id="rRoach"></div></div>
+<div class="small rcap" id="rcap">Azul e vermelho em colunas de sequência. Traço verde = empate.</div></section>
 <section class="card span12"><h2>Distribuição do histórico completo</h2><div class="metrics">
-<div class="metric mb"><span class="ml" id="blueLabel">AZUL • B</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
-<div class="metric mr"><span class="ml" id="redLabel">VERMELHO • P</span><em class="mp red" id="redPct">0%</em><strong class="mn" id="redN">0</strong></div>
+<div class="metric mb"><span class="ml" id="blueLabel">AZUL • P</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
+<div class="metric mr"><span class="ml" id="redLabel">VERMELHO • B</span><em class="mp red" id="redPct">0%</em><strong class="mn" id="redN">0</strong></div>
 <div class="metric mt"><span class="ml">EMPATE • T</span><em class="mp green" id="tiePct">0%</em><strong class="mn" id="tieN">0</strong></div></div>
 <div class="bar"><i id="blueBar" style="width:0%"></i><i id="redBar" style="width:0%"></i><i id="tieBar" style="width:0%"></i></div>
 <div class="legend"><span id="total">0 rodadas</span></div></section>
@@ -151,8 +170,8 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 const $=s=>document.querySelector(s),KEY='sic_records_v1';
 let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x&&['b','r','t'].includes(x.v))}catch(e){}
 let pending=[],img=null,selecting=false,start=null,rect=null;
-const L={b:'B',r:'P',t:'T'},off=document.createElement('canvas'),labels={b:'Azul',r:'Vermelho',t:'Empate'};
-const long={'Mega Sic Bac':['AZUL • B','VERMELHO • P'],'Baccarat':['AZUL • B','VERMELHO • P'],'Sic Bo':['AZUL • B','VERMELHO • P']};
+const L={b:'P',r:'B',t:'T'},off=document.createElement('canvas'),labels={b:'Azul',r:'Vermelho',t:'Empate'};
+const long={'Mega Sic Bac':['AZUL • P','VERMELHO • B'],'Baccarat':['AZUL • P','VERMELHO • B'],'Sic Bo':['AZUL • P','VERMELHO • B']};
 const key=()=>$('#game').value,msg=t=>$('#scanmsg').textContent=t;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){msg('Não foi possível salvar neste navegador (armazenamento bloqueado ou cheio).')}render()}
 const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'0%';
@@ -175,13 +194,13 @@ function render(){
  if(typeof renderEntry==='function')renderEntry();
 }
 function makeReport(rs,a,c,n,lg,streak,last){
- const N={b:'B (Azul)',r:'P (Vermelho)',t:'T (Empate)'};let alt=0;for(let i=1;i<n;i++)if(a[i]!==a[i-1])alt++;
- const w=k=>{const z=summarize(a.slice(-k)),m=Math.min(k,n);return `Últimas ${m}: B ${pct(z.b,m)} • P ${pct(z.r,m)} • T ${pct(z.t,m)}`};
+ const N={b:'P (Azul)',r:'B (Vermelho)',t:'T (Empate)'};let alt=0;for(let i=1;i<n;i++)if(a[i]!==a[i-1])alt++;
+ const w=k=>{const z=summarize(a.slice(-k)),m=Math.min(k,n);return `Últimas ${m}: P ${pct(z.b,m)} • B ${pct(z.r,m)} • T ${pct(z.t,m)}`};
  const bets=rs.filter(x=>x.bet),hit=bets.filter(x=>x.bet===x.v).length,neu=bets.filter(x=>x.bet!==x.v&&x.v==='t').length,miss=bets.length-hit-neu;
  let cs=0,cl=0,ms=0,ml=0;bets.forEach(x=>{if(x.bet===x.v){cs++;cl=0}else if(x.v!=='t'){cl++;cs=0}ms=Math.max(ms,cs);ml=Math.max(ml,cl)});
  return ['RELATÓRIO • '+key(),new Date().toLocaleString('pt-BR'),'',
- 'Rodadas: '+n,'B (Azul): '+c.b+' ('+pct(c.b,n)+')','P (Vermelho): '+c.r+' ('+pct(c.r,n)+')','T (Empate): '+c.t+' ('+pct(c.t,n)+')','',w(10),w(30),'',
- 'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: B '+lg.b+' • P '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
+ 'Rodadas: '+n,'P (Azul): '+c.b+' ('+pct(c.b,n)+')','B (Vermelho): '+c.r+' ('+pct(c.r,n)+')','T (Empate): '+c.t+' ('+pct(c.t,n)+')','',w(10),w(30),'',
+ 'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: P '+lg.b+' • B '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
  'Apostas registradas: '+bets.length,'Acertos: '+hit+' • Erros: '+miss+' • Empates (neutros): '+neu,'Taxa de acerto: '+pct(hit,hit+miss),'Maior sequência de acertos: '+ms+' • de erros: '+ml,'',
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
 function add(v){const bet=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock.v:null;
@@ -230,7 +249,7 @@ function showPending(){$('#detected').innerHTML=pending.map((v,i)=>`<span class=
 $('#analyze').onclick=detect;
 $('#detected').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){pending.splice(+b.dataset.del,1);showPending()}});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const v={b:'b',p:'r',t:'t'}[e.key.toLowerCase()];if(v)add(v)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const v={p:'b',b:'r',t:'t'}[e.key.toLowerCase()];if(v)add(v)});
 $('#copyrep').onclick=async()=>{try{await navigator.clipboard.writeText($('#report').textContent);$('#copyrep').textContent='Copiado!'}catch(e){$('#copyrep').textContent='Selecione e copie manualmente'}setTimeout(()=>$('#copyrep').textContent='Copiar relatório',1800)};
 $('#dlrep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#report').textContent],{type:'text/plain;charset=utf-8'}));a.download='relatorio-'+key().toLowerCase().replaceAll(' ','-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#clearp').onclick=()=>{pending=[];showPending()};
@@ -244,21 +263,28 @@ $('#export').onclick=()=>{const rows=[['jogo','resultado','aposta','data'],...re
 function entryAnalysis(){
  const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),n=a.length;
  if(n<5)return '<div class="entry"><b>Poucos dados</b><p class="small" style="margin:6px 0 0">Registre pelo menos 5 rodadas para gerar a análise.</p></div>';
- const nt=a.filter(v=>v!=='t'),w10=summarize(nt.slice(-10)),w20=summarize(nt.slice(-20)),m10=Math.min(10,nt.length),m20=Math.min(20,nt.length);
+ const nt=a.filter(v=>v!=='t'),W=k=>{const w=summarize(nt.slice(-k)),m=w.b+w.r;return{k,m,b:w.b,r:w.r,z:m?(w.b-w.r)/Math.sqrt(m):0}};
+ const w10=W(10),w20=W(20),w50=W(50),m=w20,az=Math.abs(m.z),lead=m.b>m.r?'b':m.r>m.b?'r':null;
  const last=a[n-1];let st=0;for(let i=n-1;i>=0&&a[i]===last;i--)st++;
- let alt=0;const l10=nt.slice(-10);for(let i=1;i<l10.length;i++)if(l10[i]!==l10[i-1])alt++;
- const diff=w10.b-w10.r,lead=diff>0?'b':'r',gap=Math.abs(diff);
- let sig,txt,why;
- if(gap<2){sig=null;txt='Sem entrada clara';why='Azul e vermelho estão equilibrados nas últimas '+m10+' (sem empates).'}
- else{sig=lead;txt='Entrada de referência: '+(lead==='b'?'B • Azul':'P • Vermelho');why=labels[lead]+' lidera as últimas '+m10+' por '+gap+' ('+w10[lead]+' a '+w10[lead==='b'?'r':'b']+').'}
+ // teste de sequências (runs) nas últimas 30 sem empate
+ const q=nt.slice(-30),n1=q.filter(v=>v==='b').length,n2=q.length-n1;let runs=q.length?1:0;for(let i=1;i<q.length;i++)if(q[i]!==q[i-1])runs++;
+ let rz=0;if(q.length>=8&&n1&&n2){const N=q.length,ex=1+2*n1*n2/N,vr=2*n1*n2*(2*n1*n2-N)/(N*N*(N-1));rz=vr>0?(runs-ex)/Math.sqrt(vr):0}
+ const pat=q.length<8?'dados insuficientes':rz<=-1.65?'repetindo mais que o normal':rz>=1.65?'alternando mais que o normal':'dentro do normal';
+ const lvl=az<1?0:az<1.65?1:2,tag=['Sem vantagem: diferença normal do acaso','Leve desvio: ainda comum no acaso','Desvio incomum, mas não prevê a próxima rodada'][lvl];
+ let sig=lead&&lvl>0?lead:null,txt,why;
+ if(!sig){txt='Sem entrada clara';why='Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
+ else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+').'}
  const dot=sig?`<span class="dot ${sig}">${L[sig]}</span>`:'<span class="dot" style="background:#9aa9c0">—</span>';
- return `<div class="entry"><div class="sig">${dot}<div><b>${txt}</b><span>${why}</span></div></div>
- <ul><li>Último: <b>${labels[last]}</b> • sequência atual: <b>${st} × ${labels[last]}</b></li>
- <li>Últimas ${m10} (sem empate): Azul ${w10.b} • Vermelho ${w10.r}</li>
- <li>Últimas ${m20} (sem empate): Azul ${w20.b} • Vermelho ${w20.r}</li>
- <li>Alternâncias nas últimas ${l10.length}: ${alt} de ${Math.max(0,l10.length-1)} transições</li>
- <li>Empates no histórico: ${pct(a.filter(v=>v==='t').length,n)}</li></ul>
- <div class="notice">Isto é só um resumo do histórico, não uma previsão. Cada rodada é independente e a casa tem vantagem: nenhuma análise garante acerto. Aposte apenas o que pode perder.</div></div>`}
+ const row=w=>`${w.m?`Azul ${w.b} • Vermelho ${w.r}`:'—'}`;
+ return `<div class="entry"><div class="sig">${dot}<div><b>${txt}</b><span>${why}</span><span class="chip w${lvl}">${tag}</span></div></div>
+ <div class="kv"><span>Último</span><b>${labels[last]} (${st}×)</b>
+ <span>Últimas ${w10.m}</span><b>${row(w10)}</b>
+ <span>Últimas ${w20.m}</span><b>${row(w20)}</b>
+ <span>Últimas ${w50.m}</span><b>${row(w50)}</b>
+ <span>Desvio (z) nas ${m.m}</span><b>${m.z.toFixed(2)} <small style="color:var(--muted);font-weight:500">(incomum a partir de 1.65)</small></b>
+ <span>Padrão de sequência</span><b>${pat}</b>
+ <span>Empates no histórico</span><b>${pct(a.filter(v=>v==='t').length,n)}</b></div>
+ <div class="notice"><b>Chance da próxima rodada: praticamente igual para Azul e Vermelho</b> (sem contar empates), qualquer que seja o histórico. Esta análise mede se o que você viu foge do acaso, mas não prevê o resultado. Nenhum cálculo aumenta a taxa de acerto, e a casa tem vantagem. Aposte apenas o que pode perder.</div></div>`}
 let rndLock={k:null,v:null};
 const rndKey=()=>key()+':'+records.filter(x=>x.game===key()).length;
 document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn'))return;
@@ -269,13 +295,50 @@ document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn'))return;
  rndLock={k,v};
  o.innerHTML=`<div class="rcard ${v}"><span class="dot ${v}">${L[v]}</span><div class="rinfo"><span class="rt">🎲 Sorteio 🔒</span><b class="rn">${labels[v]}</b><div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div><span class="rs">Travado até o próximo resultado • ponderado pelas últimas ${tot} rodadas (sem empates)</span></div></div>`});
 let entryOpen=false;
+
+const CB='#3b78ea',CR='#d4514f',CT='#2fa36b',GL='#e6ecf6';
+function layoutRoad(items){const occ=new Set(),pos=[];let x=0,y=0,sx=0;
+ items.forEach((it,i)=>{if(i===0){x=0;y=0;sx=0}else if(items[i-1].c!==it.c){sx++;x=sx;y=0}else{if(y<5&&!occ.has(x+','+(y+1)))y++;else x++}
+  occ.add(x+','+y);pos.push({x,y})});return pos}
+function bigRoad(a){const seq=[];a.forEach(v=>{if(v==='t'){if(seq.length)seq[seq.length-1].t++;return}seq.push({c:v,t:0})});
+ const cols=[];seq.forEach((x,i)=>{if(i&&seq[i-1].c===x.c)cols[cols.length-1].push(x);else cols.push([x])});return{seq,cols}}
+function derivedRoad(cols,off){const out=[];
+ for(let c=0;c<cols.length;c++)for(let r=0;r<cols[c].length;r++){
+  if(r===0){if(c<off+1)continue;out.push({c:cols[c-1].length===cols[c-1-off].length?'r':'b'})}
+  else{if(c<off)continue;const len=cols[c-off].length,row=r+1;out.push({c:len>=row?'r':(len===row-1?'b':'r')})}}
+ return out}
+function roadSvg(pos,cell,minCols,draw){const mx=Math.max(minCols-1,...pos.map(p=>p.x)),w=(mx+1)*cell,h=6*cell;let g='';
+ for(let i=0;i<=mx+1;i++)g+=`<line x1="${i*cell}" y1="0" x2="${i*cell}" y2="${h}" stroke="${GL}"/>`;
+ for(let j=0;j<=6;j++)g+=`<line x1="0" y1="${j*cell}" x2="${w}" y2="${j*cell}" stroke="${GL}"/>`;
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${g}${pos.map(draw).join('')}</svg>`}
+function setRoad(id,html){const b=$(id);if(!b)return;b.innerHTML=html;b.scrollLeft=b.scrollWidth}
+function renderRoads(){
+ const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),col=c=>c==='b'?CB:CR;
+ // bead plate
+ {const cell=22,items=a.map((v,i)=>({v,x:Math.floor(i/6),y:i%6})),mx=Math.max(14,...items.map(p=>p.x)),w=(mx+1)*cell,h=6*cell;let g='';
+  for(let i=0;i<=mx+1;i++)g+=`<line x1="${i*cell}" y1="0" x2="${i*cell}" y2="${h}" stroke="${GL}"/>`;for(let j=0;j<=6;j++)g+=`<line x1="0" y1="${j*cell}" x2="${w}" y2="${j*cell}" stroke="${GL}"/>`;
+  const f={b:CB,r:CR,t:CT};
+  setRoad('#rBead',`<svg width="${w}" height="${h}">${g}${items.map(p=>`<circle cx="${p.x*cell+cell/2}" cy="${p.y*cell+cell/2}" r="9" fill="${f[p.v]}"/><text x="${p.x*cell+cell/2}" y="${p.y*cell+cell/2+3.5}" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="inherit">${L[p.v]}</text>`).join('')}</svg>`)}
+ const br=bigRoad(a),pos=layoutRoad(br.seq);
+ {const cell=20;setRoad('#rBig',roadSvg(pos,cell,16,(p,i)=>{const it=br.seq[pos.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2;let t='';
+   if(it.t){t=`<line x1="${p.x*cell+4}" y1="${p.y*cell+cell-4}" x2="${p.x*cell+cell-4}" y2="${p.y*cell+4}" stroke="${CT}" stroke-width="2"/>`+(it.t>1?`<text x="${p.x*cell+cell-4}" y="${p.y*cell+cell-2}" font-size="8" font-weight="800" fill="${CT}" text-anchor="end" font-family="inherit">${it.t}</text>`:'')}
+   return `<circle cx="${cx}" cy="${cy}" r="${cell*0.34}" fill="none" stroke="${col(it.c)}" stroke-width="2.2"/>${t}`}))}
+ const mk=(off,id,kind)=>{const d=derivedRoad(br.cols,off),dp=layoutRoad(d),cell=11;
+  setRoad(id,roadSvg(dp,cell,30,(p)=>{const it=d[dp.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2,c=col(it.c);
+   return kind==='o'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.32}" fill="none" stroke="${c}" stroke-width="1.6"/>`:kind==='d'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.3}" fill="${c}"/>`:`<line x1="${p.x*cell+2}" y1="${p.y*cell+cell-2}" x2="${p.x*cell+cell-2}" y2="${p.y*cell+2}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`}))};
+ mk(1,'#rEye','o');mk(2,'#rSmall','d');mk(3,'#rRoach','s')}
+const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).'};
+document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(!b)return;const t=b.dataset.t;
+ document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.rpane').forEach(p=>{p.hidden=p.dataset.p!==t;if(!p.hidden)p.querySelectorAll('.rbox').forEach(r=>r.scrollLeft=r.scrollWidth)});
+ $('#rcap').textContent=RCAP[t]});
 function renderScore(){
  const bets=records.filter(x=>x.game===key()&&x.bet),hit=bets.filter(x=>x.bet===x.v).length,neu=bets.filter(x=>x.v==='t'&&x.bet!=='t').length,miss=bets.length-hit-neu,dec=hit+miss;
  $('#scoreSum').innerHTML=`<span class="sl">Placar</span><span class="sr"><span class="sw">${hit} ✅ <em>${dec?pct(hit,dec):'0%'}</em></span><span class="sm">${miss} ❌ <em>${dec?pct(miss,dec):'0%'}</em></span><span class="sx">▾</span></span>`;
  if(!bets.length){$('#scoreBody').innerHTML='<div class="small" style="text-align:center">Sem sorteios registrados ainda.</div>';return}
  const res=bets.map(x=>x.bet===x.v?'w':x.v==='t'?'t':'l');let sk=0;const lr=res.filter(r=>r!=='t'),lt=lr[lr.length-1];for(let i=lr.length-1;i>=0&&lr[i]===lt;i--)sk++;
  $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b>${sk?sk+(lt==='w'?'✅':'❌'):'—'}</b><i>Sequência</i></div></div><div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div>`}
-function renderEntry(){renderScore();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryBtn').textContent=entryOpen?'📊 Ocultar análise ▴':'📊 Ver análise ▾';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
+function renderEntry(){renderScore();renderRoads();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryBtn').textContent=entryOpen?'📊 Ocultar análise ▴':'📊 Ver análise ▾';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
 </script></body></html>
