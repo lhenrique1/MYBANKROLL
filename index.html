@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>SIC ANALYZER PRO</title>
+<title>MEGA ANALYSES</title>
 <style>
 :root{--panel2:#f1f5fb;--line:#d9e1ee;--muted:#5f7390;--text:#16223a;--blue:#2f7df6;--red:#e5484d;--green:#1fae6b}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#fff;color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 header{padding:16px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#ffffffe8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:conic-gradient(from 210deg,var(--blue),var(--red),var(--green),var(--blue));display:grid;place-items:center;font-size:20px;color:#fff}
-.brand h1{font-size:18px;margin:0;letter-spacing:.6px}.brand small{color:var(--muted)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;flex:none;border-radius:13px;background:conic-gradient(from 210deg,var(--blue),var(--red),var(--green),var(--blue));display:grid;place-items:center;font-size:20px;color:#fff}
+.brand h1{font-size:19px;margin:0;letter-spacing:.8px;font-weight:800;background:linear-gradient(90deg,#2f6fe0 0%,#2f6fe0 30%,#2e9e68 52%,#d4514f 78%,#d4514f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content}.brand small{color:var(--muted)}
 main{max-width:1180px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 select,button,input{font:inherit}
 select,.btn,input[type=file]{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -125,17 +125,168 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tabs{display:flex;gap:4px;background:#eef2f9;border-radius:12px;padding:3px}.tabs button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:6px 10px;border-radius:9px;cursor:pointer}
 .tabs button.on{background:#fff;color:#1f63d6;box-shadow:0 1px 4px rgba(20,30,60,.15)}
 .rpane[hidden]{display:none}.rcap{margin-top:8px;font-size:11px}.rpane .rlabel{margin:8px 0 4px;font-size:11px}
+.compact .rcard{gap:10px;padding:8px 12px;border-radius:12px;border-left-width:5px}
+.compact .rcard .dot{width:38px;height:38px;font-size:17px}.compact .rinfo{gap:1px}.compact .rt{font-size:10px}.compact .rn{font-size:17px}
+.compact .rch{margin:2px 0 0;gap:6px}.compact .rch span{font-size:11px;padding:1px 8px}.compact .rs{font-size:10px}
+.compact .rres{gap:10px;padding:8px 12px;border-radius:12px}.compact .rres .ri{width:36px;height:36px;font-size:19px}
+.compact .rres b{font-size:16px}.compact .rres .rb{gap:3px}.compact .rres .rc span{font-size:11px;padding:1px 8px}.compact .rres em{font-size:10px}
+.compact #rndOut:not(:empty){margin-top:8px}
+.gamesel{display:flex;align-items:center;gap:6px}.gamesel select{max-width:96px}
+.plus{flex:none;width:34px;height:34px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:#1f63d6;cursor:pointer;line-height:1;padding:0}
+.plus:active{transform:scale(.94)}
+.addbar{display:flex;gap:8px;padding:10px max(18px,calc((100% - 1180px)/2));background:#f6f9fe;border-bottom:1px solid var(--line)}
+.addbar[hidden]{display:none}.addbar input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+.addbar .btn{padding:10px 14px;font-weight:600}
+.dwrap{display:inline-block;flex:none;line-height:0;filter:drop-shadow(0 4px 6px rgba(20,30,60,.28))}
+.dwrap.roll.r0{animation:dtumble .55s linear infinite}
+.dwrap.roll.r1{animation:dspin .6s linear infinite}
+.dwrap.roll.r2{animation:dshake .22s ease-in-out infinite}
+.dwrap.roll.r3{animation:dflip .7s linear infinite}
+.dwrap.roll.r4{animation:droll .9s ease-in-out infinite alternate}
+.dwrap.roll.r5{animation:dhop .5s ease-in-out infinite}
+.dwrap.land.l0{animation:dland .5s ease-out}
+.dwrap.land.l1{animation:dland2 .6s cubic-bezier(.2,.8,.3,1)}
+.dwrap.land.l2{animation:dland3 .7s ease-out}
+.dwrap.land.l3{animation:dland4 .55s ease-out}
+.d.i0{animation:drock 1.9s ease-in-out infinite}.d.i1{animation:dbob 1.3s ease-in-out infinite}
+.d.i2{animation:dwig 2.2s ease-in-out infinite}.d.i3{animation:dpulse 1.6s ease-in-out infinite}
+.d{transform-origin:50% 60%}
+@keyframes dtumble{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(100deg)}50%{transform:translateY(0) rotate(200deg)}75%{transform:translateY(-6px) rotate(290deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes dspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(1.25)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes dshake{0%,100%{transform:translate(-4px,0) rotate(-12deg)}50%{transform:translate(4px,-3px) rotate(12deg)}}
+@keyframes dflip{0%{transform:perspective(160px) rotateX(0) rotateY(0)}50%{transform:perspective(160px) rotateX(180deg) rotateY(90deg)}100%{transform:perspective(160px) rotateX(360deg) rotateY(180deg)}}
+@keyframes droll{0%{transform:translateX(-40px) rotate(-360deg)}100%{transform:translateX(40px) rotate(360deg)}}
+@keyframes dhop{0%,100%{transform:translateY(0) scale(1.1,.85)}50%{transform:translateY(-16px) scale(.92,1.08) rotate(180deg)}}
+@keyframes dland{0%{transform:translateY(-26px) rotate(220deg) scale(1.2)}55%{transform:translateY(0) rotate(-14deg) scale(1)}75%{transform:translateY(-6px) rotate(6deg)}100%{transform:none}}
+@keyframes dland2{0%{transform:translateX(-90px) rotate(-540deg)}70%{transform:translateX(6px) rotate(14deg)}100%{transform:none}}
+@keyframes dland3{0%{transform:translateY(-50px) rotate(0) scale(1.3)}40%{transform:translateY(0) rotate(160deg) scale(.9,1.1)}60%{transform:translateY(-14px) rotate(260deg)}80%{transform:translateY(0) rotate(340deg) scale(1.08,.92)}100%{transform:rotate(360deg)}}
+@keyframes dland4{0%{transform:scale(.2) rotate(-400deg);opacity:0}60%{transform:scale(1.3) rotate(20deg);opacity:1}100%{transform:none}}
+@keyframes drock{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-2px)}}
+@keyframes dbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes dwig{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%,100%{transform:rotate(0)}}
+@keyframes dpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.dwrap,.d{animation:none!important}}
+.compact .rcard{gap:8px;padding:5px 10px;border-radius:10px;border-left-width:4px}
+.compact .rinfo{gap:0}.compact .rt{font-size:9px;letter-spacing:.4px}.compact .rn{font-size:14px}
+.compact .rch{margin:1px 0 0;gap:5px}.compact .rch span{font-size:10px;padding:0 7px}
+.compact .rcard .dwrap{filter:drop-shadow(0 2px 3px rgba(20,30,60,.28))}
+.compact #rndOut:not(:empty){margin-top:6px}
+.rtag{margin-left:auto;align-self:center;flex:none;font-size:11px;font-weight:700;font-style:italic;padding:3px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);white-space:nowrap;animation:tagin .5s ease-out both .1s}
+.rcard.b .rtag{color:#1f63d6;border-color:#bcd2fb}.rcard.r .rtag{color:#c0292f;border-color:#f3b0b3}
+@keyframes tagin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.compact .rtag{font-size:10px;padding:2px 8px}
+.btn.neon{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:700;letter-spacing:.3px;border:1px solid;isolation:isolate;transition:transform .12s,box-shadow .2s,filter .2s}
+.btn.neon .ic{flex:none;filter:drop-shadow(0 0 4px currentColor)}.btn.neon .chev{flex:none;opacity:.85;transition:transform .25s}.btn.neon[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.btn.neon.cy,.btn.neon.cy:hover:not(:disabled){background:linear-gradient(135deg,#071a3f 0%,#0d3a8c 55%,#0b6fb8 100%);border-color:#38d9ff;color:#e8fbff;box-shadow:0 0 0 1px rgba(56,217,255,.25),0 0 14px rgba(56,217,255,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.neon.cy .ic{color:#5eeaff}
+.btn.neon.mg,.btn.neon.mg:hover:not(:disabled){background:linear-gradient(135deg,#1c0a3d 0%,#4c1a9e 55%,#a21fc4 100%);border-color:#e07bff;color:#fbeaff;box-shadow:0 0 0 1px rgba(224,123,255,.25),0 0 14px rgba(224,123,255,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.neon.mg .ic{color:#f0a6ff}
+.btn.neon::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:nshine 4.5s ease-in-out infinite;z-index:-1;pointer-events:none}
+.btn.neon.mg::after{animation-delay:2.2s}
+.btn.neon:active{transform:scale(.97);filter:brightness(1.15)}
+@keyframes nshine{0%,55%{left:-60%}100%{left:130%}}
+.rt .ic2{vertical-align:-1px;margin:0 1px}
+@media (prefers-reduced-motion:reduce){.btn.neon::after{animation:none;display:none}}
+.btn.neon.cy,.btn.neon.cy:hover:not(:disabled){background:linear-gradient(135deg,#1b2740 0%,#2a4270 100%);border-color:#4d6ea8;color:#e9effa;box-shadow:0 2px 8px rgba(27,39,64,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.neon.cy .ic{color:#9fc0f0;filter:none}
+.btn.neon.mg,.btn.neon.mg:hover:not(:disabled){background:linear-gradient(135deg,#2a2342 0%,#43386d 100%);border-color:#7a6bb0;color:#efeafb;box-shadow:0 2px 8px rgba(42,35,66,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.neon.mg .ic{color:#c4b6ee;filter:none}
+.btn.neon::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);animation-duration:6s}
+.btn.neon:active{filter:brightness(1.1)}
+.bdie{display:inline-flex;line-height:0;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:bwob 2.4s ease-in-out infinite}
+.bdie.spin{animation:bspin .5s ease-in-out}
+@keyframes bwob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-2px)}}
+@keyframes bspin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) translateY(-4px) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bdie,.bdie.spin{animation:none}}
+.entry{padding:14px 14px 12px}.entry .sig{gap:12px;margin-bottom:8px;align-items:center}
+.entry .sig b{font-size:16px;font-weight:800;line-height:1.2;color:var(--text)}.entry .sig>div>span{display:block;font-size:12px;line-height:1.35;margin-top:2px}
+.entry>.chip{margin:2px 0 12px}
+.wins{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.wh{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.wh .lg{display:inline-flex;align-items:center;gap:5px}.wh .lg:nth-child(2){justify-self:start}.wh .lg:nth-child(3){justify-self:end}
+.wh .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}.wh .lg i.b{background:#3b78ea}.wh .lg i.r{background:#d4514f}
+.wr2{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eef2f9;font-size:13px}.wr2:last-child{border-bottom:0}
+.wl2{font-weight:600;color:var(--muted)}.wbar{display:flex;height:9px;border-radius:6px;overflow:hidden;background:#eef2f9}.wbar i{display:block;height:100%}.wbar i.b{background:#3b78ea}.wbar i.r{background:#d4514f}
+.wn2{display:inline-flex;align-items:baseline;gap:5px;min-width:46px;justify-content:flex-end;font-variant-numeric:tabular-nums}.wn2 b{font-size:15px;font-weight:800}.wn2 em{font-style:normal;font-size:10px;color:var(--muted)}
+.cb{color:#1f63d6}.cr{color:#d02f35}.ct{color:#12905a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tiles>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tiles i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.tiles b{font-size:15px;font-weight:800;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums}.tiles b.cb{color:#1f63d6}.tiles b.cr{color:#d02f35}
+.tiles small{font-size:10px;color:var(--muted)}
+.entry .notice{font-size:12px;line-height:1.45;padding:10px 12px;border-radius:12px}
+.big{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.big::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);animation:bshine 5s ease-in-out infinite;pointer-events:none;z-index:-1}
+.big.t::after{animation-delay:1.6s}.big.r::after{animation-delay:3.2s}
+@keyframes bshine{0%,60%{left:-70%}100%{left:140%}}
+.big .rip{position:absolute;border-radius:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:rgba(255,255,255,.55);transform:scale(0);animation:brip .6s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes brip{to{transform:scale(22);opacity:0}}
+.big.pop{animation:bpop .35s ease-out}
+@keyframes bpop{0%{transform:scale(1)}40%{transform:scale(.93)}70%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.big::after{animation:none;display:none}.big .rip,.big.pop{animation:none}}
+.mlabel{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:-2px 0 6px 2px}
+.rres{position:relative;overflow:hidden}
+.rres .rc span{display:inline-flex;align-items:center;gap:5px}.rres .rc svg{flex:none;filter:drop-shadow(0 1px 2px rgba(20,30,60,.3))}
+.rres.win{animation:winpop .55s cubic-bezier(.2,1.4,.4,1),wglow 1s ease-out .1s}
+.rres.win .ri{animation:ribounce 1s ease-in-out .25s 2}
+.rres.win b{animation:wtxt .6s ease-out}
+.rres.lose{animation:rshake .55s ease-in-out,lglow 1s ease-out .1s}
+.rres.lose .ri{animation:rwob .5s ease-in-out .3s 2}
+.rres.tie{animation:tfade .5s ease-out}
+.rres .cf{position:absolute;left:36px;top:50%;width:6px;height:9px;border-radius:2px;opacity:0;pointer-events:none;animation:cfly 1.1s ease-out forwards}
+@keyframes winpop{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
+@keyframes wglow{0%{box-shadow:0 0 0 0 rgba(47,163,107,.55)}100%{box-shadow:0 0 0 16px rgba(47,163,107,0)}}
+@keyframes lglow{0%{box-shadow:0 0 0 0 rgba(212,81,79,.5)}100%{box-shadow:0 0 0 14px rgba(212,81,79,0)}}
+@keyframes ribounce{0%,100%{transform:none}30%{transform:translateY(-7px) scale(1.18) rotate(-10deg)}65%{transform:translateY(0) scale(.95) rotate(7deg)}}
+@keyframes wtxt{0%{letter-spacing:6px;opacity:0}100%{letter-spacing:.8px;opacity:1}}
+@keyframes rshake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(7px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes rwob{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-14deg) scale(.88)}70%{transform:rotate(12deg) scale(.92)}}
+@keyframes tfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cfly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.rres,.rres *{animation:none!important}.rres .cf{display:none}}
+.rres.win .ri{animation:none}
+.rres.win .ri.w0{animation:ribounce 1s ease-in-out .25s 2}
+.rres.win .ri.w1{animation:risping .9s ease-in-out .2s}
+.rres.win .ri.w2{animation:riheart .5s ease-in-out .2s 4}
+.rres.win .ri.w3{animation:rirocket 1s cubic-bezier(.3,1.5,.5,1) .15s}
+.rres.lose .ri{animation:none}
+.rres.lose .ri.l0{animation:rwob .5s ease-in-out .3s 2}
+.rres.lose .ri.l1{animation:ridrop .9s ease-out .15s}
+.rres.lose .ri.l2{animation:rishake .45s ease-in-out .25s 2}
+.rres.lose .ri.l3{animation:risink 1s ease-in-out .2s}
+@keyframes risping{0%{transform:rotate(0) scale(.4)}60%{transform:rotate(380deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes riheart{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes rirocket{0%{transform:translateY(30px) scale(.5);opacity:0}60%{transform:translateY(-8px) scale(1.2);opacity:1}100%{transform:none}}
+@keyframes ridrop{0%{transform:translateY(-34px);opacity:0}55%{transform:translateY(0)}70%{transform:translateY(-10px)}85%{transform:translateY(0)}92%{transform:translateY(-3px)}100%{transform:none;opacity:1}}
+@keyframes rishake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-8deg)}75%{transform:translateX(6px) rotate(8deg)}}
+@keyframes risink{0%{transform:none}50%{transform:translateY(5px) scale(.8) rotate(-10deg)}100%{transform:none}}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 6px}.mhead .mlabel{margin:0 0 0 2px}
+.undo{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f4f7fc;color:var(--muted);font:inherit;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:5px 11px;border-radius:20px;cursor:pointer;line-height:1;transition:transform .1s,background .2s,color .2s,border-color .2s,opacity .2s}
+.undo svg{flex:none;transition:transform .35s}
+.undo:hover:not(:disabled){background:#eef3fb;color:#1f63d6;border-color:#bcd2fb}
+.undo:active:not(:disabled){transform:scale(.94);background:#e6eefb;color:#1f63d6;border-color:#bcd2fb}.undo:active:not(:disabled) svg{transform:rotate(-40deg)}
+.undo:disabled{opacity:.45;cursor:default}
+#datasec .actions{margin-top:2px}.rconf{margin-top:10px;padding:12px;border:1px solid #f3b0b3;background:#fff4f3;border-radius:12px}.rconf p{margin:0 0 10px;font-size:13px;color:#8a2a2a}
+.btn.danger.solid{background:#d4514f;border-color:#d4514f;color:#fff}.btn.danger.solid:hover:not(:disabled){background:#c0292f}
+.cbar{transform-box:fill-box;transform-origin:50% 100%;animation:cbar 1.6s ease-in-out infinite}
+.cbar.c1{animation-duration:1.3s}.cbar.c2{animation-duration:1.7s;animation-delay:-.4s}.cbar.c3{animation-duration:1.5s;animation-delay:-.9s}.cbar.c4{animation-duration:1.9s;animation-delay:-.2s}
+@keyframes cbar{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.35)}70%{transform:scaleY(1.15)}}
+#entryBtn:active .cbar{animation-duration:.5s}
+#entryBtn[aria-expanded="true"] .ic{animation:cpulse 1.4s ease-in-out infinite}
+@keyframes cpulse{0%,100%{filter:drop-shadow(0 0 0 rgba(159,192,240,0))}50%{filter:drop-shadow(0 0 5px rgba(159,192,240,.9))}}
+@media (prefers-reduced-motion:reduce){.cbar,#entryBtn .ic{animation:none!important}}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">◉</div><div><h1>SIC ANALYZER PRO</h1><small>Estatística, histórico e frequências</small></div></div><div class="gamesel"><select id="game" aria-label="Jogo"><option>Mega Sic Bac</option><option>Sic Bo</option><option>Baccarat</option></select></div></header>
+<header><div class="brand"><div class="logo">◉</div><div><h1>MEGA ANALYSES</h1><small>Estatística, histórico e frequências</small></div></div><div class="gamesel"><select id="game" aria-label="Jogo"><option>Geral</option></select><button class="plus" id="addGameBtn" aria-label="Adicionar jogo" title="Adicionar jogo">＋</button></div></header>
+<div class="addbar" id="addbar" hidden><input id="newGame" maxlength="30" placeholder="Nome do jogo (ex: Bac Bo)" autocomplete="off"><button class="btn ok" id="addGameOk">Adicionar</button><button class="btn" id="addGameNo" aria-label="Cancelar">✕</button></div>
 <main>
 <div class="grid">
-<section class="card span12 compact"><h2>Registro manual</h2><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
+<section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
 </section>
-<section class="card span12 compact"><h2>Histórico recente (mais novo primeiro)</h2><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
-<div class="btnrow"><button class="btn primary" id="entryBtn" aria-expanded="false">📊 Ver análise ▾</button><button class="btn violet" id="rndBtn">🎲 Sortear entrada</button></div>
+<section class="card span12 compact"><div class="mlabel">Histórico recente (mais novo primeiro)</div><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
+<div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
 <div id="rndOut"></div>
 <details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
 <div id="entryPanel" hidden style="margin-top:12px"></div></section>
@@ -150,10 +301,6 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="metric mt"><span class="ml">EMPATE • T</span><em class="mp green" id="tiePct">0%</em><strong class="mn" id="tieN">0</strong></div></div>
 <div class="bar"><i id="blueBar" style="width:0%"></i><i id="redBar" style="width:0%"></i><i id="tieBar" style="width:0%"></i></div>
 <div class="legend"><span id="total">0 rodadas</span></div></section>
-<section class="card span12">
-<div class="top"><div style="display:none"><div class="small">Painel de análise</div><strong id="subtitle">Mega Sic Bac</strong></div>
-<div class="actions"><button class="btn warn" id="undo">↩ Desfazer último</button><button class="btn info" id="export">⬇ Exportar CSV</button><button class="btn danger" id="reset">🗑 Limpar histórico</button></div></div>
-</section>
 <section class="card span12"><h2>Janelas de análise</h2><div class="windows" id="windows"></div><div class="notice" style="margin-top:12px">Frequência passada não determina a próxima rodada. Em jogos independentes, sequências anteriores não tornam uma cor “devida”.</div></section>
 <section class="card span6"><h2>Análise de sequências</h2><table><thead><tr><th>Indicador</th><th>Resultado</th></tr></thead><tbody id="streaks"></tbody></table></section>
 <section class="card span12"><h2>Relatório</h2><pre id="report" class="report"></pre><div class="actions grid2" style="margin-top:10px"><button class="btn info" id="copyrep">Copiar relatório</button><button class="btn ok" id="dlrep">Baixar .txt</button></div></section>
@@ -164,8 +311,11 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="canvaswrap" id="drop"><canvas id="canvas"></canvas><div id="empty" class="small">A imagem aparecerá aqui. A seleção deve incluir os círculos do histórico, evitando botões e indicadores.</div></div>
 <div class="actions grid2" style="margin-top:10px"><button class="btn danger" id="clearp" disabled>Limpar detectados</button><button class="btn ok" id="commit" disabled>Adicionar ao histórico</button></div>
 <div id="detected" class="results"></div><p class="small" id="scanmsg">A leitura automática identifica círculos coloridos na área selecionada. Revise antes de salvar.</p></section>
+<section class="card span12 compact" id="datasec"><div class="mlabel">Dados <strong id="subtitle" hidden></strong></div>
+<div class="actions grid2"><button class="btn info" id="export">⬇ Exportar CSV</button><button class="btn danger" id="reset">🗑 Limpar histórico</button></div>
+<div class="rconf" id="rconf" hidden><p id="rconfTxt"></p><div class="actions grid2"><button class="btn danger solid" id="rconfYes">Sim, apagar</button><button class="btn" id="rconfNo">Cancelar</button></div></div></section>
 </div></main>
-<footer>SIC ANALYZER PRO v1.2 • Os dados ficam salvos neste navegador/dispositivo. Não é afiliado às plataformas de jogos.</footer>
+<footer>MEGA ANALYSES v1.2 • Os dados ficam salvos neste navegador/dispositivo. Não é afiliado às plataformas de jogos.</footer>
 <script>
 const $=s=>document.querySelector(s),KEY='sic_records_v1';
 let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x&&['b','r','t'].includes(x.v))}catch(e){}
@@ -178,7 +328,7 @@ const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'0%';
 function summarize(a){const c={b:0,r:0,t:0};a.forEach(x=>c[x]++);return c}
 function render(){
  const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),c=summarize(a),n=a.length;
- $('#subtitle').textContent=key();$('#blueLabel').textContent=long[key()][0];$('#redLabel').textContent=long[key()][1];
+ $('#subtitle').textContent=key();$('#blueLabel').textContent=(long[key()]||long['Mega Sic Bac'])[0];$('#redLabel').textContent=(long[key()]||long['Mega Sic Bac'])[1];
  $('#blueN').textContent=c.b;$('#redN').textContent=c.r;$('#tieN').textContent=c.t;
  ['blue:b','red:r','tie:t'].forEach(s=>{const[k,v]=s.split(':');$('#'+k+'Bar').style.width=(n?100*c[v]/n:0)+'%'});
  $('#bluePct').textContent=pct(c.b,n);$('#redPct').textContent=pct(c.r,n);$('#tiePct').textContent=pct(c.t,n);$('#total').textContent=n+' rodadas';
@@ -203,11 +353,15 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: P '+lg.b+' • B '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
  'Apostas registradas: '+bets.length,'Acertos: '+hit+' • Erros: '+miss+' • Empates (neutros): '+neu,'Taxa de acerto: '+pct(hit,hit+miss),'Maior sequência de acertos: '+ms+' • de erros: '+ml,'',
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
-function add(v){const bet=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock.v:null;
+const EMO_W=['🎯','🤩','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
+function pickNo(p,k){let e;do{e=p[Math.floor(Math.random()*p.length)]}while(e===lastEmo[k]&&p.length>1);lastEmo[k]=e;return e}
+function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
  records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual'});save();
  if(!bet&&$('#rndOut .rres'))$('#rndOut').innerHTML='';
  if(bet){const o=$('#rndOut'),st=v==='t'?'tie':bet===v?'win':'lose',tx=st==='win'?'GANHOU':st==='lose'?'PERDEU':'EMPATE';
-  o.innerHTML=`<div class="rres ${st}"><span class="ri">${st==='win'?'✅':st==='lose'?'❌':'➖'}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio <strong>${labels[bet]}</strong></span><span>Saiu <strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}}
+  const pool=st==='win'?EMO_W:st==='lose'?EMO_L:['➖'],emo=pickNo(pool,st),ianim=st==='win'?'w'+Math.floor(Math.random()*4):st==='lose'?'l'+Math.floor(Math.random()*4):'';
+  let fx='';if(st==='win'){const cs=['#3b78ea','#d4514f','#34a56f','#f5b83d'];for(let i=0;i<18;i++){const an=Math.random()*Math.PI*2,d=40+Math.random()*90;fx+=`<i class="cf" style="--dx:${Math.round(Math.cos(an)*d*1.6)}px;--dy:${Math.round(Math.sin(an)*d*.7-10)}px;--r:${Math.round(Math.random()*540-270)}deg;background:${cs[i%4]};animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`}}
+  o.innerHTML=`<div class="rres ${st}">${fx}<span class="ri ${ianim}">${emo}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio ${dieSvg(fb,bet,16)}<strong>${labels[bet]}</strong></span><span>Saiu ${dieSvg(1+Math.floor(Math.random()*6),v,16)}<strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}}
 function draw(){const c=$('#canvas');if(!img)return;c.width=off.width;c.height=off.height;const x=c.getContext('2d');x.drawImage(off,0,0);
  if(rect&&rect.w>0){x.strokeStyle='#ffd166';x.lineWidth=3;x.strokeRect(rect.x,rect.y,rect.w,rect.h);x.fillStyle='#ffd16622';x.fillRect(rect.x,rect.y,rect.w,rect.h)}}
 function load(f){const u=URL.createObjectURL(f),im=new Image();
@@ -255,8 +409,23 @@ $('#dlrep').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 $('#clearp').onclick=()=>{pending=[];showPending()};
 $('#commit').onclick=()=>{const g=key(),t=new Date().toISOString();records.push(...pending.map(v=>({game:g,v,at:t,source:'image'})));pending=[];showPending();save();msg('Resultados adicionados ao histórico e salvos neste dispositivo.')};
 $('#undo').onclick=()=>{for(let i=records.length-1;i>=0;i--)if(records[i].game===key()){records.splice(i,1);save();return}};
-$('#game').onchange=render;
-$('#reset').onclick=()=>{if(confirm('Apagar todo o histórico de "'+key()+'"? Os outros jogos não serão afetados.')){records=records.filter(x=>x.game!==key());save()}};
+const GKEY='sic_games_v1',SKEY='sic_game_sel_v1',BASE=[],DEF='Geral';
+let customGames=[];try{customGames=JSON.parse(localStorage.getItem(GKEY)||'[]').filter(x=>typeof x==='string'&&x.trim())}catch(e){}
+function fillGames(sel){const g=$('#game');g.innerHTML='';(customGames.length?customGames:[DEF]).forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;g.appendChild(o)});
+ let want=sel;if(!want){try{want=localStorage.getItem(SKEY)}catch(e){}}if(want&&[...g.options].some(o=>o.value===want))g.value=want}
+function addGame(){const inp=$('#newGame'),n=inp.value.replace(/\s+/g,' ').trim().slice(0,30);if(!n){inp.focus();return}
+ const all=customGames,ex=all.find(x=>x.toLowerCase()===n.toLowerCase());
+ if(!ex){customGames.push(n);try{localStorage.setItem(GKEY,JSON.stringify(customGames))}catch(e){}}
+ fillGames(ex||n);try{localStorage.setItem(SKEY,$('#game').value)}catch(e){}
+ inp.value='';$('#addbar').hidden=true;render()}
+$('#addGameBtn').onclick=()=>{const b=$('#addbar');b.hidden=!b.hidden;if(!b.hidden)setTimeout(()=>$('#newGame').focus(),30)};
+$('#addGameOk').onclick=addGame;$('#addGameNo').onclick=()=>{$('#newGame').value='';$('#addbar').hidden=true};
+$('#newGame').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGame()}if(e.key==='Escape')$('#addGameNo').click()});
+fillGames();
+$('#game').onchange=()=>{try{localStorage.setItem(SKEY,$('#game').value)}catch(e){}render()};
+$('#reset').onclick=()=>{$('#rconfTxt').textContent='Apagar todo o histórico de "'+key()+'"? Os outros jogos não serão afetados e isso não pode ser desfeito.';$('#rconf').hidden=false};
+$('#rconfNo').onclick=()=>{$('#rconf').hidden=true};
+$('#rconfYes').onclick=()=>{records=records.filter(x=>x.game!==key());$('#rconf').hidden=true;save()};
 $('#export').onclick=()=>{const rows=[['jogo','resultado','aposta','data'],...records.filter(x=>x.game===key()).map(x=>[x.game,labels[x.v],x.bet?labels[x.bet]:'',x.at])];
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sic-analyzer-'+key().toLowerCase().replaceAll(' ','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
@@ -275,25 +444,45 @@ function entryAnalysis(){
  if(!sig){txt='Sem entrada clara';why='Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
  else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+').'}
  const dot=sig?`<span class="dot ${sig}">${L[sig]}</span>`:'<span class="dot" style="background:#9aa9c0">—</span>';
- const row=w=>`${w.m?`Azul ${w.b} • Vermelho ${w.r}`:'—'}`;
- return `<div class="entry"><div class="sig">${dot}<div><b>${txt}</b><span>${why}</span><span class="chip w${lvl}">${tag}</span></div></div>
- <div class="kv"><span>Último</span><b>${labels[last]} (${st}×)</b>
- <span>Últimas ${w10.m}</span><b>${row(w10)}</b>
- <span>Últimas ${w20.m}</span><b>${row(w20)}</b>
- <span>Últimas ${w50.m}</span><b>${row(w50)}</b>
- <span>Desvio (z) nas ${m.m}</span><b>${m.z.toFixed(2)} <small style="color:var(--muted);font-weight:500">(incomum a partir de 1.65)</small></b>
- <span>Padrão de sequência</span><b>${pat}</b>
- <span>Empates no histórico</span><b>${pct(a.filter(v=>v==='t').length,n)}</b></div>
- <div class="notice"><b>Chance da próxima rodada: praticamente igual para Azul e Vermelho</b> (sem contar empates), qualquer que seja o histórico. Esta análise mede se o que você viu foge do acaso, mas não prevê o resultado. Nenhum cálculo aumenta a taxa de acerto, e a casa tem vantagem. Aposte apenas o que pode perder.</div></div>`}
+ const wins=[w10,w20,w50].filter((w,i,arr)=>w.m&&(i===0||w.m!==arr[i-1].m));
+ const wrow=w=>{const pb=w.m?100*w.b/w.m:50;return `<div class="wr2"><span class="wl2">Últimas ${w.m}</span><div class="wbar"><i class="b" style="width:${pb}%"></i><i class="r" style="width:${100-pb}%"></i></div><span class="wn2"><b class="cb">${w.b}</b><em>×</em><b class="cr">${w.r}</b></span></div>`};
+ const lc=last==='b'?'cb':last==='r'?'cr':'ct';
+ return `<div class="entry"><div class="sig">${dot}<div><b>${txt}</b><span>${why}</span></div></div>
+ <span class="chip w${lvl}">${tag}</span>
+ <div class="wins"><div class="wh"><span></span><span class="lg"><i class="b"></i>Azul ${L.b}</span><span class="lg"><i class="r"></i>Vermelho ${L.r}</span></div>${wins.map(wrow).join('')}</div>
+ <div class="tiles"><div><i>Último</i><b class="${lc}">${labels[last]} • ${st}×</b></div><div><i>Desvio (z)</i><b>${m.z.toFixed(2)}</b><small>incomum a partir de 1.65</small></div><div><i>Sequência</i><b>${pat}</b></div><div><i>Empates</i><b>${pct(a.filter(v=>v==='t').length,n)}</b></div></div>
+ <div class="notice"><b>Próxima rodada: chance praticamente igual</b> para Azul e Vermelho (sem contar empates), seja qual for o histórico. A análise mostra se o que saiu foge do acaso, mas não prevê o resultado. A casa tem vantagem: aposte só o que pode perder.</div></div>`}
 let rndLock={k:null,v:null};
 const rndKey=()=>key()+':'+records.filter(x=>x.game===key()).length;
-document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn'))return;
+const PIPS={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[0,2],[2,0],[2,2]],5:[[0,0],[0,2],[1,1],[2,0],[2,2]],6:[[0,0],[1,0],[2,0],[0,2],[1,2],[2,2]]};
+function dieSvg(face,v,size,idle){const f=v==='r'?['#ff6a64','#c92a31']:v==='t'?['#3fcf8e','#13995a']:['#4b8fff','#1b55d6'],id='dg'+Math.random().toString(36).slice(2,7);
+ return `<svg class="d ${idle||''}" width="${size}" height="${size}" viewBox="0 0 44 44"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset="1" stop-color="${f[1]}"/></linearGradient></defs><rect x="2" y="2" width="40" height="40" rx="10" fill="url(#${id})" stroke="rgba(0,0,0,.18)"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.6" fill="#fff"/>`).join('')}</svg>`}
+let rolling=false;
+function rndCard(v,w,tot,face,fresh,lv,iv,p){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b class="rn">${labels[v]} <small>(${L[v]})</small></b><div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div></div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
+const FRASES={a:['Segue fluxo','Vai fluxo','Fluxo forte','Mantém ritmo','Siga tendência'],c:['Contra maré','Quebra padrão','Vira jogo'],n:['Sem tendência','Mesa neutra']};
+function frase(v,nt){const w=summarize(nt.slice(-10)),l=w.b>w.r?'b':w.r>w.b?'r':null,g=l?(l===v?'a':'c'):'n',L2=FRASES[g];return L2[Math.floor(Math.random()*L2.length)]}
+const rnd=n=>Math.floor(Math.random()*n);
+document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn')||rolling)return;
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
- const v=locked?rndLock.v:(Math.random()*tot<w.b?'b':'r');
- rndLock={k,v};
- o.innerHTML=`<div class="rcard ${v}"><span class="dot ${v}">${L[v]}</span><div class="rinfo"><span class="rt">🎲 Sorteio 🔒</span><b class="rn">${labels[v]}</b><div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div><span class="rs">Travado até o próximo resultado • ponderado pelas últimas ${tot} rodadas (sem empates)</span></div></div>`});
+ if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p);return}
+ const v=Math.random()*tot<w.b?'b':'r',f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt)};rolling=true;
+ o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
+ let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
+ tick();const iid=setInterval(tick,120);
+ setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p)},dur)});
+
+const BCOL=[['#4b8fff','#1b55d6'],['#ff6a64','#c92a31'],['#3fcf8e','#13995a']];
+function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);return `<svg viewBox="0 0 44 44" width="24" height="24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="3" y="3" width="38" height="38" rx="9" fill="url(#${id})" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.8" fill="#fff"/>`).join('')}</svg>`}
+(function(){const el=document.getElementById('btnDie');if(!el)return;let f=1+Math.floor(Math.random()*6),ci=Math.floor(Math.random()*BCOL.length);
+ const pick=()=>{let n;do{n=Math.floor(Math.random()*BCOL.length)}while(n===ci);ci=n;return BCOL[ci]},show=()=>{el.innerHTML=btnDieSvg(f,BCOL[ci])};show();
+ const spin=()=>{el.classList.remove('spin');void el.offsetWidth;el.classList.add('spin')};
+ const roll=()=>{let n=1+Math.floor(Math.random()*6);if(n===f)n=n%6+1;f=n;spin();setTimeout(()=>{pick();show()},170)};
+ setInterval(roll,1500);
+ document.getElementById('rndBtn').addEventListener('click',()=>{let k=0;spin();const q=setInterval(()=>{f=1+Math.floor(Math.random()*6);pick();show();if(++k>8)clearInterval(q)},110)})})();
+document.querySelectorAll('.big').forEach(b=>{b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),650)});
+ b.addEventListener('click',()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
 let entryOpen=false;
 
 const CB='#3b78ea',CR='#d4514f',CT='#2fa36b',GL='#e6ecf6';
@@ -338,7 +527,7 @@ function renderScore(){
  if(!bets.length){$('#scoreBody').innerHTML='<div class="small" style="text-align:center">Sem sorteios registrados ainda.</div>';return}
  const res=bets.map(x=>x.bet===x.v?'w':x.v==='t'?'t':'l');let sk=0;const lr=res.filter(r=>r!=='t'),lt=lr[lr.length-1];for(let i=lr.length-1;i>=0&&lr[i]===lt;i--)sk++;
  $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b>${sk?sk+(lt==='w'?'✅':'❌'):'—'}</b><i>Sequência</i></div></div><div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div>`}
-function renderEntry(){renderScore();renderRoads();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryBtn').textContent=entryOpen?'📊 Ocultar análise ▴':'📊 Ver análise ▾';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
+function renderEntry(){{const u=$('#undo');if(u)u.disabled=!records.some(x=>x.game===key())}renderScore();renderRoads();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryTxt').textContent=entryOpen?'Ocultar análise':'Ver análise';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
 </script></body></html>
