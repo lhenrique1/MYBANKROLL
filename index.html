@@ -302,6 +302,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .score summary .sleft{gap:5px}.hs{font-size:9.5px;padding:1px 6px}
 @keyframes hspulseR{0%{box-shadow:0 0 0 0 rgba(212,81,79,.45)}70%,100%{box-shadow:0 0 0 7px rgba(212,81,79,0)}}
 @media (prefers-reduced-motion:reduce){.hs.bad.hot{animation:none}}
+.score summary{justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.score summary .sleft{display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0}
+.score summary .sr{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none;margin-left:auto}
+.score summary .sw,.score summary .sm{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:1}
+.score summary .sr b{font-size:12px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+.score summary .se{font-size:10px;line-height:1}
+.score summary .sr em{font-style:normal;font-size:10.5px;font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.score summary .sw em{color:#12905a}.score summary .sm em{color:#c0292f}
+.score summary .sx{margin-left:0;font-size:9px;color:var(--muted)}
+#soundBtn.off{opacity:.7}#soundBtn{font-weight:600}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -340,6 +350,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="actions grid2" style="margin-top:10px"><button class="btn danger" id="clearp" disabled>Limpar detectados</button><button class="btn ok" id="commit" disabled>Adicionar ao histórico</button></div>
 <div id="detected" class="results"></div><p class="small" id="scanmsg">A leitura automática identifica círculos coloridos na área selecionada. Revise antes de salvar.</p></section>
 <section class="card span12 compact" id="datasec"><div class="mlabel">Dados <strong id="subtitle" hidden></strong></div>
+<div class="actions"><button class="btn" id="soundBtn" style="width:100%;margin-bottom:8px">🔊 Som ligado</button></div>
 <div class="actions grid2"><button class="btn info" id="export">⬇ Exportar CSV</button><button class="btn danger" id="reset">🗑 Limpar histórico</button></div>
 <div class="rconf" id="rconf" hidden><p id="rconfTxt"></p><div class="actions grid2"><button class="btn danger solid" id="rconfYes">Sim, apagar</button><button class="btn" id="rconfNo">Cancelar</button></div></div></section>
 </div></main>
@@ -492,13 +503,33 @@ function frase(v,nt){const w=summarize(nt.slice(-10)),l=w.b>w.r?'b':w.r>w.b?'r':
 function tieSignal(){const a=records.filter(x=>x.game===key()).map(x=>x.v),n=a.length;if(n<12)return null;
  const win=a.slice(-20),old=a.slice(0,-20),m=win.length,k=win.filter(v=>v==='t').length,p=old.length>=20?Math.max(.08,old.filter(v=>v==='t').length/old.length):.12,z=(k-m*p)/Math.sqrt(m*p*(1-p));
  return(k>=4&&z>=1.5)?k+'/'+m:null}
+
+let SOUND=true;try{SOUND=localStorage.getItem('sic_sound')!=='0'}catch(e){}
+let AC=null,MG=null,NB=null;
+function audio(){if(!SOUND)return null;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.3;MG.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function sNoise(t,dur,vol,f,q,type){const s=AC.createBufferSource();s.buffer=NB;const fl=AC.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q||1;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(MG);s.start(t,Math.random()*.3,dur+.02)}
+function sTone(t,f,dur,vol,type,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MG);o.start(t);o.stop(t+dur+.05)}
+function sfxRoll(ms,v){const c=audio();if(!c)return;const t0=c.currentTime+.02,D=ms/1000,k=Math.floor(Math.random()*4);let t=0,gap;
+ if(k===0){gap=.05;while(t<D-.15){sNoise(t0+t,.05,.55*(1-t/D*.5),2500+Math.random()*3000,2);t+=gap;gap*=1.07}}
+ else if(k===1){gap=.085;let i=0;while(t<D-.15){sNoise(t0+t,.07,i++%2?.3:.5,7000,.7,'highpass');t+=gap}}
+ else if(k===2){gap=.17;while(t<D-.15){sTone(t0+t,170,.1,.55,'sine',60);sNoise(t0+t,.03,.25,1500,1);t+=gap;gap*=.93}}
+ else{gap=.07;while(t<D-.15){sTone(t0+t,700+Math.random()*900,.05,.09,'square');t+=gap}}
+ setTimeout(()=>sfxLand(v),ms)}
+function sfxLand(v,soft){const c=audio();if(!c)return;const t=c.currentTime+.01,m=soft?.6:1;
+ sTone(t,150,.12,.5*m,'sine',55);sNoise(t,.04,.3*m,1800,1);
+ if(v==='b'){sTone(t+.06,880,.4,.32*m,'triangle');sTone(t+.2,1320,.55,.28*m,'triangle');sNoise(t+.2,.15,.06*m,9000,.8,'highpass')}
+ else{sTone(t+.06,262,.6,.42*m,'sine');sTone(t+.22,196,.8,.4*m,'sine');sTone(t+.06,131,.9,.2*m,'triangle')}}
+function sfxClick(){const c=audio();if(!c)return;const t=c.currentTime+.005;sTone(t,1500,.04,.22,'sine',700);sNoise(t,.02,.12,3500,1)}
+document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('#rndBtn'))return;sfxClick()},true);
+function setSound(on){SOUND=on;try{localStorage.setItem('sic_sound',on?'1':'0')}catch(e){}const b=$('#soundBtn');if(b){b.textContent=on?'🔊 Som ligado':'🔇 Som desligado';b.classList.toggle('off',!on)}if(on)audio()}
 const rnd=n=>Math.floor(Math.random()*n);
 document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn')||rolling)return;
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
- if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t);return}
- const v=Math.random()*tot<w.b?'b':'r',f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt),t:tieSignal()};rolling=true;
+ if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t);sfxLand(rndLock.v,true);return}
+ const v=Math.random()*tot<w.b?'b':'r',f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt),t:tieSignal()};rolling=true;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);
@@ -514,6 +545,7 @@ function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);r
  document.getElementById('rndBtn').addEventListener('click',()=>{let k=0;spin();const q=setInterval(()=>{f=1+Math.floor(Math.random()*6);pick();show();if(++k>8)clearInterval(q)},110)})})();
 document.querySelectorAll('.big').forEach(b=>{b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),650)});
  b.addEventListener('click',()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
+$('#soundBtn').onclick=()=>setSound(!SOUND);setSound(SOUND);
 let entryOpen=false;
 
 const CB='#3b78ea',CR='#d4514f',CT='#2fa36b',GL='#e6ecf6';
@@ -558,8 +590,8 @@ function renderScore(){
  let cur=0,best=0,run=0,lcur=0,lbest=0,lrun=0;res.forEach(r=>{if(r==='w'){run++;lrun=0;if(run>best)best=run}else if(r==='l'){lrun++;run=0;if(lrun>lbest)lbest=lrun}});
  for(let i=res.length-1;i>=0;i--){if(res[i]==='t')continue;if(res[i]==='w')cur++;else break}
  for(let i=res.length-1;i>=0;i--){if(res[i]==='t')continue;if(res[i]==='l')lcur++;else break}
- const chip=bets.length?`<span class="hs${cur>=3?' hot':''}" title="Acertos seguidos agora e melhor sequência de acertos">▲ ${cur} <i>máx</i> ${best}</span><span class="hs bad${lcur>=3?' hot':''}" title="Erros seguidos agora e pior sequência de erros">▼ ${lcur} <i>máx</i> ${lbest}</span>`:'';
- $('#scoreSum').innerHTML=`<span class="sleft"><span class="sl">Placar</span>${chip}</span><span class="sr"><span class="sw">${hit} ✅ <em>${dec?pct(hit,dec):'0%'}</em></span><span class="sm">${miss} ❌ <em>${dec?pct(miss,dec):'0%'}</em></span><span class="sx">▾</span></span>`;
+ const chip=bets.length?`<span class="hs${cur>=3?' hot':''}" title="Acertos seguidos agora e melhor sequência de acertos">▲ ${cur} <i>máx</i> ${best}</span><span class="hs bad${lcur>=3?' hot':''}" title="Erros seguidos agora e pior sequência de erros">▼ ${lcur} <i>máx</i> ${lbest}</span>`:'<span style="font-size:10px;font-weight:600;color:var(--muted)">Sem sorteios ainda</span>';
+ $('#scoreSum').innerHTML=`<span class="sleft">${chip}</span><span class="sr"><span class="sw"><b>${hit}</b><span class="se">✅</span><em>${dec?pct(hit,dec):'0%'}</em></span><span class="sm"><b>${miss}</b><span class="se">❌</span><em>${dec?pct(miss,dec):'0%'}</em></span><span class="sx">▾</span></span>`;
  if(!bets.length){$('#scoreBody').innerHTML='<div class="small" style="text-align:center">Sem sorteios registrados ainda.</div>';return}
  let sk=0;const lr=res.filter(r=>r!=='t'),lt=lr[lr.length-1];for(let i=lr.length-1;i>=0&&lr[i]===lt;i--)sk++;
  $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b>${sk?sk+(lt==='w'?'✅':'❌'):'—'}</b><i>Sequência</i></div></div><div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div><div class="small" style="text-align:center;margin-top:8px">Acertos seguidos: <b style="color:#12905a">${cur}</b> agora • melhor <b style="color:#12905a">${best}</b><br>Erros seguidos: <b style="color:#c0292f">${lcur}</b> agora • pior <b style="color:#c0292f">${lbest}</b></div>`}
