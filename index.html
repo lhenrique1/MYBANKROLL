@@ -350,6 +350,19 @@ body{background:#cfe3fb!important}
 .cnote{margin-top:7px;font-size:9px}
 .rcard .rn,.rcard .rn small,.rcard .rch span,.rcard .rtag,.rcard .tietag,.rcard .rt,.rres b,.rres .rc span,.rres em,.rcard.rolling .rn{text-transform:uppercase;letter-spacing:.4px}
 .rcard .rn{letter-spacing:.5px}.rcard .rch span,.rcard .rtag,.rcard .tietag{letter-spacing:.3px}
+.compact .history{gap:7px 7px;padding:3px 2px}.compact .history .dot{width:18px;height:18px;font-size:9px}
+.history .dot.last{box-shadow:0 0 0 2px #f5b83d}.history .dot.hit{outline:1.5px solid #0f7a47;outline-offset:1.5px}.history .dot.miss{outline:1.5px dashed #333;outline-offset:1.5px}
+.windows{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+.windows .window{padding:9px 10px;gap:4px;border-radius:12px;min-width:0;overflow:hidden}
+.window .wt{font-size:9px;letter-spacing:.5px}.window .wl{font-size:15px}.window .wn{font-size:10px;padding-bottom:5px}
+.window .wr{gap:2px;padding-top:1px}.window .wc i{font-size:8px;letter-spacing:.2px;margin-bottom:1px}.window .wc strong{font-size:11px;letter-spacing:-.2px;white-space:nowrap}
+.card.dist,.card.jan{padding:14px 16px}.card.dist h2,.card.jan h2{font-size:15px;margin:0 0 10px}
+.dist .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dist .metric{padding:8px 6px;gap:3px;border-radius:12px}
+.dist .metric .ml{font-size:9px;letter-spacing:.4px}.dist .metric .mp{font-size:20px}
+.dist .metric .mn{font-size:11px;padding:1px 8px}
+.dist .bar{height:9px;margin:10px 0 6px;border-radius:6px}
+.dist .legend{font-size:11px;font-weight:600;color:var(--muted)}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -371,14 +384,13 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="rpane" data-p="bead" hidden><div class="rbox" id="rBead"></div></div>
 <div class="rpane" data-p="der" hidden><div class="rlabel">Big Eye Boy</div><div class="rbox" id="rEye"></div><div class="rlabel">Small Road</div><div class="rbox" id="rSmall"></div><div class="rlabel">Cockroach</div><div class="rbox" id="rRoach"></div></div>
 <div class="small rcap" id="rcap">Azul e vermelho em colunas de sequência. Traço verde = empate.</div></section>
-<section class="card span12"><h2>Distribuição do histórico completo</h2><div class="metrics">
+<section class="card span12 dist"><h2>Distribuição do histórico completo</h2><div class="metrics">
 <div class="metric mb"><span class="ml" id="blueLabel">AZUL • P</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
 <div class="metric mr"><span class="ml" id="redLabel">VERMELHO • B</span><em class="mp red" id="redPct">0%</em><strong class="mn" id="redN">0</strong></div>
 <div class="metric mt"><span class="ml">EMPATE • T</span><em class="mp green" id="tiePct">0%</em><strong class="mn" id="tieN">0</strong></div></div>
 <div class="bar"><i id="blueBar" style="width:0%"></i><i id="redBar" style="width:0%"></i><i id="tieBar" style="width:0%"></i></div>
 <div class="legend"><span id="total">0 rodadas</span></div></section>
-<section class="card span12"><h2>Janelas de análise</h2><div class="windows" id="windows"></div><div class="notice" style="margin-top:12px">Frequência passada não determina a próxima rodada. Em jogos independentes, sequências anteriores não tornam uma cor “devida”.</div></section>
-<section class="card span6"><h2>Análise de sequências</h2><table><thead><tr><th>Indicador</th><th>Resultado</th></tr></thead><tbody id="streaks"></tbody></table></section>
+<section class="card span12 jan"><h2>Janelas de análise</h2><div class="windows" id="windows"></div><div class="notice" style="margin-top:12px">Frequência passada não determina a próxima rodada. Em jogos independentes, sequências anteriores não tornam uma cor “devida”.</div></section>
 <section class="card span12"><h2>Relatório</h2><pre id="report" class="report"></pre><div class="actions grid2" style="margin-top:10px"><button class="btn info" id="copyrep">Copiar relatório</button><button class="btn ok" id="dlrep">Baixar .txt</button></div></section>
 <section class="card span12"><h2>Importar imagem e reconhecer resultados</h2>
 <div class="upload"><input type="file" id="file" accept="image/*"><button class="btn primary" id="analyze" disabled>Analisar área selecionada</button></div>
@@ -416,7 +428,6 @@ function render(){
  $('#historyEmpty').style.display=n?'none':'block';
  let streak=0,last=a[n-1];if(last)for(let i=n-1;i>=0&&a[i]===last;i--)streak++;
  const lg={b:0,r:0,t:0};let cur=null,len=0;a.forEach(v=>{len=v===cur?len+1:1;cur=v;lg[v]=Math.max(lg[v],len)});
- $('#streaks').innerHTML=`<tr><td>Último resultado</td><td>${last?labels[last]:'—'}</td></tr><tr><td>Sequência atual</td><td>${streak?streak+' × '+labels[last]:'—'}</td></tr><tr><td>Maior sequência azul</td><td>${lg.b}</td></tr><tr><td>Maior sequência vermelha</td><td>${lg.r}</td></tr><tr><td>Maior sequência empate</td><td>${lg.t}</td></tr>`;
  $('#report').textContent=makeReport(rs,a,c,n,lg,streak,last);
  if(typeof renderEntry==='function')renderEntry();
 }
