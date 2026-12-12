@@ -312,6 +312,44 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .score summary .sw em{color:#12905a}.score summary .sm em{color:#c0292f}
 .score summary .sx{margin-left:0;font-size:9px;color:var(--muted)}
 #soundBtn.off{opacity:.7}#soundBtn{font-weight:600}
+html{background:#cfe3fb}
+body{background:#cfe3fb!important}
+#scoreBody{padding:12px}
+#scoreBody .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+#scoreBody .sg>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+#scoreBody .sg b{font-size:17px;font-weight:800;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+#scoreBody .sg .w b{color:#12905a}#scoreBody .sg .l b{color:#c0292f}
+#scoreBody .sg i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.cw{color:#12905a;font-style:normal}.cl{color:#c0292f;font-style:normal}
+#scoreBody .sq{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+#scoreBody .ss{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#scoreBody .ss>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+#scoreBody .ss i,.ctitle i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+#scoreBody .ss b{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}#scoreBody .ss b em{font-style:normal;font-weight:800;font-size:14px}#scoreBody .ss u{text-decoration:none;opacity:.5;margin:0 1px}
+.ctitle{margin:14px 0 8px;display:flex;flex-direction:column;gap:2px}.ctitle b{font-size:13px;font-weight:700;color:var(--text)}
+.ccs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cc.top.b{border-color:#9dbcf5;box-shadow:0 0 0 2px rgba(59,120,234,.12)}.cc.top.r{border-color:#f0aaa8;box-shadow:0 0 0 2px rgba(212,81,79,.12)}
+.cc .ch{display:flex;align-items:center;justify-content:space-between;gap:6px}.cc .cn{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text);white-space:nowrap}
+.cc .dt{width:8px;height:8px;border-radius:50%;display:inline-block}.cc .dt.b{background:#3b78ea}.cc .dt.r{background:#d4514f}
+.cc .cp{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.cc.b .cp{color:#1f63d6}.cc.r .cp{color:#d02f35}
+.cc .cbar{height:7px;border-radius:5px;background:#eef2f9;overflow:hidden}.cc .cbar i{display:block;height:100%;border-radius:5px;transition:width .5s}
+.cc.b .cbar i{background:#3b78ea}.cc.r .cbar i{background:#d4514f}
+.cc .cm{font-size:10px;color:var(--muted);line-height:1.35}.cc .star{display:inline-block;margin-left:2px;color:#b07a00;font-weight:800}
+.cnote{margin-top:10px;font-size:10px;color:var(--muted);text-align:center;line-height:1.4}
+#scoreBody{padding:8px;margin-top:6px}
+#scoreBody .sg{gap:5px}#scoreBody .sg>div{padding:6px 3px 5px;gap:2px;border-radius:10px}
+#scoreBody .sg b{font-size:14px}#scoreBody .sg i{font-size:8px;letter-spacing:.4px}
+#scoreBody .sq{gap:3px;margin:8px 0}#scoreBody .sq span{width:11px;height:11px}
+#scoreBody .ss{gap:5px}#scoreBody .ss>div{padding:6px 8px;gap:1px;border-radius:10px}
+#scoreBody .ss i,.ctitle i{font-size:8px}#scoreBody .ss b{font-size:10.5px}#scoreBody .ss b em{font-size:12px}
+.ctitle{margin:10px 0 6px;gap:1px}.ctitle b{font-size:11.5px}
+.ccs{gap:5px}.cc{padding:7px 8px;gap:4px;border-radius:10px}
+.cc .cn{font-size:10px;gap:4px}.cc .dt{width:7px;height:7px}.cc .cp{font-size:12.5px}
+.cc .cbar{height:5px}.cc .cm{font-size:9px}
+.cnote{margin-top:7px;font-size:9px}
+.rcard .rn,.rcard .rn small,.rcard .rch span,.rcard .rtag,.rcard .tietag,.rcard .rt,.rres b,.rres .rc span,.rres em,.rcard.rolling .rn{text-transform:uppercase;letter-spacing:.4px}
+.rcard .rn{letter-spacing:.5px}.rcard .rch span,.rcard .rtag,.rcard .tietag{letter-spacing:.3px}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -594,7 +632,14 @@ function renderScore(){
  $('#scoreSum').innerHTML=`<span class="sleft">${chip}</span><span class="sr"><span class="sw"><b>${hit}</b><span class="se">✅</span><em>${dec?pct(hit,dec):'0%'}</em></span><span class="sm"><b>${miss}</b><span class="se">❌</span><em>${dec?pct(miss,dec):'0%'}</em></span><span class="sx">▾</span></span>`;
  if(!bets.length){$('#scoreBody').innerHTML='<div class="small" style="text-align:center">Sem sorteios registrados ainda.</div>';return}
  let sk=0;const lr=res.filter(r=>r!=='t'),lt=lr[lr.length-1];for(let i=lr.length-1;i>=0&&lr[i]===lt;i--)sk++;
- $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b>${sk?sk+(lt==='w'?'✅':'❌'):'—'}</b><i>Sequência</i></div></div><div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div><div class="small" style="text-align:center;margin-top:8px">Acertos seguidos: <b style="color:#12905a">${cur}</b> agora • melhor <b style="color:#12905a">${best}</b><br>Erros seguidos: <b style="color:#c0292f">${lcur}</b> agora • pior <b style="color:#c0292f">${lbest}</b></div>`}
+ const cs=c=>{const bb=bets.filter(x=>x.bet===c),w=bb.filter(x=>x.v===c).length,l=bb.filter(x=>x.v!==c&&x.v!=='t').length,d=w+l;return{w,l,d,r:d?100*w/d:0}},cb=cs('b'),cr=cs('r');
+ let top='',topTxt='Ainda sem dados suficientes';if(cb.d+cr.d>=4&&cb.d>0&&cr.d>0){const df=cb.r-cr.r;if(Math.abs(df)<8){top='';topTxt='Equilibrado: acerta parecido nas duas cores'}else{top=df>0?'b':'r';topTxt=(top==='b'?'Azul (P)':'Vermelho (B)')+' é a cor que mais acerta'}}else if(cb.d+cr.d>=3&&(cb.d===0||cr.d===0)){top=cb.d?'b':'r';topTxt='Só sorteou '+(top==='b'?'Azul':'Vermelho')+' até agora'}
+ const crow=(c,o)=>`<div class="cc ${c}${top===c?' top':''}"><div class="ch"><span class="cn"><i class="dt ${c}"></i>${c==='b'?'Azul (P)':'Vermelho (B)'}</span><span class="cp">${o.d?pct(o.w,o.d):'—'}</span></div><div class="cbar"><i style="width:${o.r}%"></i></div><div class="cm">${o.w} acertos • ${o.l} erros${top===c?' <b class="star">★ mais acerta</b>':''}</div></div>`;
+ $('#scoreBody').innerHTML=`<div class="sg"><div class="w"><b>${hit}</b><i>Ganhou</i></div><div class="l"><b>${miss}</b><i>Perdeu</i></div><div><b>${dec?pct(hit,dec):'—'}</b><i>Acerto</i></div><div><b class="${sk?(lt==='w'?'cw':'cl'):''}">${sk?(lt==='w'?'▲ ':'▼ ')+sk:'—'}</b><i>Sequência</i></div></div>
+ <div class="sq">${res.slice(-20).map(r=>'<span class="'+r+'"></span>').join('')}</div>
+ <div class="ss"><div class="sw2"><i>Acertos seguidos</i><b><em class="cw">${cur}</em> agora <u>•</u> melhor <em class="cw">${best}</em></b></div><div class="sl2"><i>Erros seguidos</i><b><em class="cl">${lcur}</em> agora <u>•</u> pior <em class="cl">${lbest}</em></b></div></div>
+ <div class="ctitle"><i>Cor que o app mais acerta</i><b>${topTxt}</b></div><div class="ccs">${crow('b',cb)}${crow('r',cr)}</div>
+ <div class="cnote">Empates não contam. Com poucos sorteios, a diferença entre as cores é só acaso.</div>`}
 
 function renderEntry(){{const u=$('#undo');if(u)u.disabled=!records.some(x=>x.game===key())}renderScore();renderRoads();if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryTxt').textContent=entryOpen?'Ocultar análise':'Ver análise';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
