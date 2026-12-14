@@ -441,7 +441,7 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: P '+lg.b+' • B '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
  'Apostas registradas: '+bets.length,'Acertos: '+hit+' • Erros: '+miss+' • Empates (neutros): '+neu,'Taxa de acerto: '+pct(hit,hit+miss),'Maior sequência de acertos: '+ms+' • de erros: '+ml,'',
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
-const EMO_W=['🎯','🤩','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
+const EMO_W=['🎯','✅','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
 function pickNo(p,k){let e;do{e=p[Math.floor(Math.random()*p.length)]}while(e===lastEmo[k]&&p.length>1);lastEmo[k]=e;return e}
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
  records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual'});save();
