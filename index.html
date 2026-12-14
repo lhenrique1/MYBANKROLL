@@ -363,6 +363,16 @@ body{background:#cfe3fb!important}
 .dist .metric .mn{font-size:11px;padding:1px 8px}
 .dist .bar{height:9px;margin:10px 0 6px;border-radius:6px}
 .dist .legend{font-size:11px;font-weight:600;color:var(--muted)}
+.rch .g{background:#f3f6fb;border-style:dashed;color:var(--muted);font-weight:700;font-size:9px;letter-spacing:.5px}
+.rg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.rgh{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rgh b{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}.rgh span{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.e{display:inline-block;width:8px;height:8px;border-radius:50%;font-style:normal}.e.r{background:#d4514f}.e.b{background:#3b78ea}
+.rgt,.rgr{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;align-items:center}
+.rgt{padding:6px 0 2px;font-size:9px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+.rgr{padding:6px 0;border-top:1px solid #eef2f9;font-size:12px}.rgn{font-weight:600;color:var(--text)}
+.rgc{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--text)}.rgc.none{color:var(--muted)}
+.rgs{margin-top:6px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -441,7 +451,7 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Último: '+(last?N[last]:'—'),'Sequência atual: '+(streak?streak+' × '+N[last]:'—'),'Maior sequência: P '+lg.b+' • B '+lg.r+' • T '+lg.t,'Alternâncias: '+alt+(n>1?' ('+pct(alt,n-1)+' das transições)':''),'',
  'Apostas registradas: '+bets.length,'Acertos: '+hit+' • Erros: '+miss+' • Empates (neutros): '+neu,'Taxa de acerto: '+pct(hit,hit+miss),'Maior sequência de acertos: '+ms+' • de erros: '+ml,'',
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
-const EMO_W=['🎯','✅','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
+const EMO_W=['🎯','🤩','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
 function pickNo(p,k){let e;do{e=p[Math.floor(Math.random()*p.length)]}while(e===lastEmo[k]&&p.length>1);lastEmo[k]=e;return e}
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
  records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual'});save();
@@ -517,6 +527,11 @@ $('#rconfYes').onclick=()=>{records=records.filter(x=>x.game!==key());$('#rconf'
 $('#export').onclick=()=>{const rows=[['jogo','resultado','aposta','data'],...records.filter(x=>x.game===key()).map(x=>[x.game,labels[x.v],x.bet?labels[x.bet]:'',x.at])];
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sic-analyzer-'+key().toLowerCase().replaceAll(' ','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function roadSignal(a){const nt=a.filter(v=>v!=='t');if(nt.length<8)return null;
+ const base=bigRoad(a),names=['Big Eye Boy','Small Road','Cockroach'];
+ const rows=[1,2,3].map((o,i)=>{const d0=derivedRoad(base.cols,o).length,ent={};['b','r'].forEach(c=>{const d=derivedRoad(bigRoad(a.concat([c])).cols,o);ent[c]=d.length>d0?d[d.length-1].c:null});return{name:names[i],ent}});
+ const sc={b:rows.filter(r=>r.ent.b==='r').length,r:rows.filter(r=>r.ent.r==='r').length};
+ return{rows,sc,sig:sc.b>sc.r?'b':sc.r>sc.b?'r':null}}
 function entryAnalysis(){
  const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),n=a.length;
  if(n<5)return '<div class="entry"><b>Poucos dados</b><p class="small" style="margin:6px 0 0">Registre pelo menos 5 rodadas para gerar a análise.</p></div>';
@@ -528,25 +543,31 @@ function entryAnalysis(){
  let rz=0;if(q.length>=8&&n1&&n2){const N=q.length,ex=1+2*n1*n2/N,vr=2*n1*n2*(2*n1*n2-N)/(N*N*(N-1));rz=vr>0?(runs-ex)/Math.sqrt(vr):0}
  const pat=q.length<8?'dados insuficientes':rz<=-1.65?'repetindo mais que o normal':rz>=1.65?'alternando mais que o normal':'dentro do normal';
  const lvl=az<1?0:az<1.65?1:2,tag=['Sem vantagem: diferença normal do acaso','Leve desvio: ainda comum no acaso','Desvio incomum, mas não prevê a próxima rodada'][lvl];
- let sig=lead&&lvl>0?lead:null,txt,why;
- if(!sig){txt='Sem entrada clara';why='Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
- else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+').'}
+ const rd=roadSignal(a);let sig=lead&&lvl>0?lead:null,txt,why,tag2=tag,lvl2=lvl;
+ if(rd){tag2=rd.sig?(rd.sc[rd.sig]===3?'Os 3 gráficos derivados concordam':'Maioria dos gráficos derivados ('+rd.sc[rd.sig]+' de 3)'):'Gráficos derivados divididos';lvl2=rd.sig&&rd.sc[rd.sig]===3?1:0;
+  if(rd.sig){sig=rd.sig;txt='Gráficos apontam: '+(sig==='b'?'P • Azul':'B • Vermelho');why=rd.sc[sig]+' de 3 gráficos derivados favorecem '+labels[sig]+' ('+rd.sc[sig==='b'?'r':'b']+' favorecem a outra cor).'}
+  else{sig=null;txt='Gráficos divididos';why='Os gráficos derivados empatam entre Azul e Vermelho: sem entrada clara.'}}
+ else if(!sig){txt='Sem entrada clara';why='Poucos dados para os gráficos. Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
+ else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+'). Poucos dados para os gráficos.'}
+ const cell=e=>e==='r'?'<span class="rgc"><em class="e r"></em>repete</span>':e==='b'?'<span class="rgc"><em class="e b"></em>quebra</span>':'<span class="rgc none">—</span>';
+ const rgHtml=rd?`<div class="rg"><div class="rgh"><b>Leitura dos gráficos</b><span><em class="e r"></em>repete <em class="e b"></em>quebra</span></div><div class="rgt"><span></span><span>Se sair Azul (P)</span><span>Se sair Vermelho (B)</span></div>${rd.rows.map(r=>`<div class="rgr"><span class="rgn">${r.name}</span>${cell(r.ent.b)}${cell(r.ent.r)}</div>`).join('')}<div class="rgs">Favorecem: <b class="cb">Azul ${rd.sc.b}/3</b> • <b class="cr">Vermelho ${rd.sc.r}/3</b></div></div>`:'';
  const dot=sig?`<span class="dot ${sig}">${L[sig]}</span>`:'<span class="dot" style="background:#9aa9c0">—</span>';
  const wins=[w10,w20,w50].filter((w,i,arr)=>w.m&&(i===0||w.m!==arr[i-1].m));
  const wrow=w=>{const pb=w.m?100*w.b/w.m:50;return `<div class="wr2"><span class="wl2">Últimas ${w.m}</span><div class="wbar"><i class="b" style="width:${pb}%"></i><i class="r" style="width:${100-pb}%"></i></div><span class="wn2"><b class="cb">${w.b}</b><em>×</em><b class="cr">${w.r}</b></span></div>`};
  const lc=last==='b'?'cb':last==='r'?'cr':'ct';
  return `<div class="entry"><div class="sig">${dot}<div><b>${txt}</b><span>${why}</span></div></div>
- <span class="chip w${lvl}">${tag}</span>
+ <span class="chip w${lvl2}">${tag2}</span>
+ ${rgHtml}
  <div class="wins"><div class="wh"><span></span><span class="lg"><i class="b"></i>Azul ${L.b}</span><span class="lg"><i class="r"></i>Vermelho ${L.r}</span></div>${wins.map(wrow).join('')}</div>
  <div class="tiles"><div><i>Último</i><b class="${lc}">${labels[last]} • ${st}×</b></div><div><i>Desvio (z)</i><b>${m.z.toFixed(2)}</b><small>incomum a partir de 1.65</small></div><div><i>Sequência</i><b>${pat}</b></div><div><i>Empates</i><b>${pct(a.filter(v=>v==='t').length,n)}</b></div></div>
- <div class="notice"><b>Próxima rodada: chance praticamente igual</b> para Azul e Vermelho (sem contar empates), seja qual for o histórico. A análise mostra se o que saiu foge do acaso, mas não prevê o resultado. A casa tem vantagem: aposte só o que pode perder.</div></div>`}
+ <div class="notice"><b>Próxima rodada: chance praticamente igual</b> para Azul e Vermelho (sem contar empates), seja qual for o histórico. Os gráficos descrevem padrões que já aconteceram; eles não mudam a chance da próxima rodada. A casa tem vantagem: aposte só o que pode perder.</div></div>`}
 let rndLock={k:null,v:null};
 const rndKey=()=>key()+':'+records.filter(x=>x.game===key()).length;
 const PIPS={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[0,2],[2,0],[2,2]],5:[[0,0],[0,2],[1,1],[2,0],[2,2]],6:[[0,0],[1,0],[2,0],[0,2],[1,2],[2,2]]};
 function dieSvg(face,v,size,idle){const f=v==='r'?['#ff6a64','#c92a31']:v==='t'?['#3fcf8e','#13995a']:['#4b8fff','#1b55d6'],id='dg'+Math.random().toString(36).slice(2,7);
  return `<svg class="d ${idle||''}" width="${size}" height="${size}" viewBox="0 0 44 44"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset="1" stop-color="${f[1]}"/></linearGradient></defs><rect x="2" y="2" width="40" height="40" rx="10" fill="url(#${id})" stroke="rgba(0,0,0,.18)"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.6" fill="#fff"/>`).join('')}</svg>`}
 let rolling=false;
-function rndCard(v,w,tot,face,fresh,lv,iv,p,t){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b><div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div></div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
+function rndCard(v,w,tot,face,fresh,lv,iv,p,t,rd){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b>${rd&&rd.sig?`<div class="rch" title="Quantos dos 3 gráficos derivados favorecem cada cor"><span class="b">Azul <strong>${rd.sc.b}/3</strong></span><span class="r">Vermelho <strong>${rd.sc.r}/3</strong></span><span class="g">GRÁFICOS</span></div>`:`<div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div>`}</div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
 const FRASES={a:['Segue fluxo','Vai fluxo','Fluxo forte','Mantém ritmo','Siga tendência'],c:['Contra maré','Quebra padrão','Vira jogo'],n:['Sem tendência','Mesa neutra']};
 function frase(v,nt){const w=summarize(nt.slice(-10)),l=w.b>w.r?'b':w.r>w.b?'r':null,g=l?(l===v?'a':'c'):'n',L2=FRASES[g];return L2[Math.floor(Math.random()*L2.length)]}
 function tieSignal(){const a=records.filter(x=>x.game===key()).map(x=>x.v),n=a.length;if(n<12)return null;
@@ -577,12 +598,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn')||rolling)r
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
- if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t);sfxLand(rndLock.v,true);return}
- const v=Math.random()*tot<w.b?'b':'r',f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt),t:tieSignal()};rolling=true;sfxRoll(dur,v);
+ if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd);sfxLand(rndLock.v,true);return}
+ const rd=roadSignal(records.filter(x=>x.game===key()).map(x=>x.v)),v=(rd&&rd.sig)?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt),t:tieSignal(),rd};rolling=true;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);
- setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t)},dur)});
+ setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd)},dur)});
 
 const BCOL=[['#4b8fff','#1b55d6'],['#ff6a64','#c92a31'],['#3fcf8e','#13995a']];
 function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);return `<svg viewBox="0 0 44 44" width="24" height="24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="3" y="3" width="38" height="38" rx="9" fill="url(#${id})" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.8" fill="#fff"/>`).join('')}</svg>`}
