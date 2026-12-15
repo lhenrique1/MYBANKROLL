@@ -394,6 +394,43 @@ body{background:#cfe3fb!important}
 .btn.neon.gn[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(47,174,143,.25),0 2px 8px rgba(47,174,143,.35)}
 @keyframes iaspark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(18deg)}}
 @media (prefers-reduced-motion:reduce){.btn.neon.gn .ic{animation:none}}
+#iaPanel{margin-top:6px!important}
+#iaPanel .iab{padding:7px 10px;border-radius:10px;background:#fafbfe}
+#iaPanel .iahead{gap:8px;margin-bottom:5px}#iaPanel .iahead .dot{width:22px;height:22px;font-size:10px}
+#iaPanel .iahead b{font-size:11px;letter-spacing:.3px}#iaPanel .iahead span:not(.dot){font-size:9.5px;margin-top:0}
+#iaPanel .iabar{height:5px}#iaPanel .ialg{font-size:9px;margin:3px 0 5px}
+#iaPanel .iadet{border-top:1px solid #eef2f9;padding-top:5px}
+#iaPanel .iadet summary{cursor:pointer;list-style:none;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:4px;user-select:none}
+#iaPanel .iadet summary::-webkit-details-marker{display:none}
+#iaPanel .iadet summary::after{content:"▾";font-size:9px;transition:transform .2s}#iaPanel .iadet[open] summary::after{transform:rotate(180deg)}
+#iaPanel .iat{margin-top:5px;font-size:8px;padding:3px 0}#iaPanel .iar{padding:3px 0;font-size:10px}
+#iaPanel .iad{width:15px;height:15px;font-size:8px}#iaPanel .iaw{height:4px}#iaPanel .iah{font-size:9px}
+#iaPanel .iabt{margin-top:6px;padding-top:6px;font-size:9.5px;line-height:1.4}
+#iaPanel:not([hidden]) .iab{animation:iain .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes iain{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.iabar{position:relative}.iabar i{transition:width .85s cubic-bezier(.2,.9,.3,1)}
+.iabar::after{content:"";position:absolute;top:0;left:-40%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:iasweep 3.4s ease-in-out infinite}
+@keyframes iasweep{0%,55%{left:-40%}100%{left:130%}}
+.dotw{position:relative;display:inline-flex;flex:none}
+.iahead .dot.b{animation:iaglowb 2.2s ease-out infinite}.iahead .dot.r{animation:iaglowr 2.2s ease-out infinite}
+@keyframes iaglowb{0%{box-shadow:0 0 0 0 rgba(59,120,234,.55)}70%,100%{box-shadow:0 0 0 10px rgba(59,120,234,0)}}
+@keyframes iaglowr{0%{box-shadow:0 0 0 0 rgba(212,81,79,.55)}70%,100%{box-shadow:0 0 0 10px rgba(212,81,79,0)}}
+.spk{position:absolute;font-style:normal;font-size:8px;color:#e0a82e;opacity:0;pointer-events:none;animation:iaspk 2.6s ease-in-out infinite}
+.spk.s1{top:-4px;right:-5px}.spk.s2{bottom:-3px;left:-6px;animation-delay:.9s;font-size:7px}.spk.s3{top:2px;left:-8px;animation-delay:1.7s;font-size:6px}
+@keyframes iaspk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(40deg)}70%{opacity:0;transform:scale(.6) rotate(80deg)}}
+.cu{font-style:normal;font-variant-numeric:tabular-nums}
+.iadet[open] .iar{animation:iarow .38s ease-out both;animation-delay:var(--d,0ms)}
+.iadet[open] .iaw i{animation:iagrow .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:var(--d,0ms);transform-origin:left}
+.iadet[open] .iad{animation:iapop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d,0ms) + 120ms)}
+@keyframes iarow{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes iagrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes iapop{from{transform:scale(0)}to{transform:scale(1)}}
+.iab.think{display:flex;align-items:center;gap:10px;padding:12px 14px;position:relative;overflow:hidden;font-size:11px;color:var(--muted);font-weight:600}
+.thk{display:inline-flex;gap:4px}.thk i{width:7px;height:7px;border-radius:50%;background:#8a7cc9;animation:iathk .9s ease-in-out infinite}
+.thk i:nth-child(2){animation-delay:.15s;background:#3b78ea}.thk i:nth-child(3){animation-delay:.3s;background:#d4514f}
+@keyframes iathk{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+.scan{position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(138,124,201,.22),transparent);animation:iasweep 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){#iaPanel .iab,.iabar::after,.iahead .dot,.spk,.iadet[open] .iar,.iadet[open] .iaw i,.iadet[open] .iad,.thk i,.scan{animation:none!important}.iabar i{transition:none}}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -404,7 +441,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="grid">
 <section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
 </section>
-<section class="card span12 compact" id="actsec"><div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon gn" id="iaBtn" aria-expanded="false" aria-label="Mini IA"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>IA</span></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
+<section class="card span12 compact" id="actsec"><div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon gn" id="iaBtn" aria-expanded="false" aria-label="SIC IA"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>IA</span></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
 <div id="rndOut"></div>
 <details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
 <div id="entryPanel" hidden style="margin-top:12px"></div>
@@ -572,7 +609,7 @@ function entryAnalysis(){
  else if(!sig){txt='Sem entrada clara';why='Poucos dados para os gráficos. Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
  else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+'). Poucos dados para os gráficos.'}
  const cell=e=>e==='r'?'<span class="rgc"><em class="e r"></em>repete</span>':e==='b'?'<span class="rgc"><em class="e b"></em>quebra</span>':'<span class="rgc none">—</span>';
- const iaM=iaModel(a),iaLine=iaM?`<div class="iaq"><b>Mini IA</b> ${iaM.pred?`vê <b class="${iaM.pred==='b'?'cb':'cr'}">${labels[iaM.pred]}</b> (voto ${Math.round((iaM.pred==='b'?iaM.pb:1-iaM.pb)*100)}%)`:'sem voto claro'} <span>• teste: ${iaM.bt.hit} de ${iaM.bt.n} (${iaM.bt.n?(100*iaM.bt.hit/iaM.bt.n).toFixed(0):0}%)</span></div>`:'';
+ const iaM=iaModel(a),iaLine=iaM?`<div class="iaq"><b>SIC IA</b> ${iaM.pred?`vê <b class="${iaM.pred==='b'?'cb':'cr'}">${labels[iaM.pred]}</b> (voto ${Math.round((iaM.pred==='b'?iaM.pb:1-iaM.pb)*100)}%)`:'sem voto claro'} <span>• teste: ${iaM.bt.hit} de ${iaM.bt.n} (${iaM.bt.n?(100*iaM.bt.hit/iaM.bt.n).toFixed(0):0}%)</span></div>`:'';
  const rgHtml=rd?`<div class="rg"><div class="rgh"><b>Leitura dos gráficos</b><span><em class="e r"></em>repete <em class="e b"></em>quebra</span></div><div class="rgt"><span></span><span>Se sair Azul (P)</span><span>Se sair Vermelho (B)</span></div>${rd.rows.map(r=>`<div class="rgr"><span class="rgn">${r.name}</span>${cell(r.ent.b)}${cell(r.ent.r)}</div>`).join('')}<div class="rgs">Favorecem: <b class="cb">Azul ${rd.sc.b}/3</b> • <b class="cr">Vermelho ${rd.sc.r}/3</b></div></div>`:'';
  const dot=sig?`<span class="dot ${sig}">${L[sig]}</span>`:'<span class="dot" style="background:#9aa9c0">—</span>';
  const wins=[w10,w20,w50].filter((w,i,arr)=>w.m&&(i===0||w.m!==arr[i-1].m));
@@ -672,14 +709,14 @@ function renderRoads(){
   setRoad(id,roadSvg(dp,cell,30,(p)=>{const it=d[dp.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2,c=col(it.c);
    return kind==='o'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.32}" fill="none" stroke="${c}" stroke-width="1.6"/>`:kind==='d'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.3}" fill="${c}"/>`:`<line x1="${p.x*cell+2}" y1="${p.y*cell+cell-2}" x2="${p.x*cell+cell-2}" y2="${p.y*cell+2}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`}))};
  mk(1,'#rEye','o');mk(2,'#rSmall','d');mk(3,'#rRoach','s')}
-const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'Mini IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
+const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
 document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(!b)return;const t=b.dataset.t;
  document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.rpane').forEach(p=>{p.hidden=p.dataset.p!==t;if(!p.hidden)p.querySelectorAll('.rbox').forEach(r=>r.scrollLeft=r.scrollWidth)});
  $('#rcap').textContent=RCAP[t]});
 
 const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio'];
-let iaCache={k:'',v:null};
+let iaCache={k:'',v:null},iaDet=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('iadet'))iaDet=e.target.open},true);
 function iaExperts(a){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]||null,vt=[],rs=roadSignal(a);
  [0,1,2].forEach(i=>{let v=null;if(rs){const e=rs.rows[i].ent;if(e.b==='r'&&e.r!=='r')v='b';else if(e.r==='r'&&e.b!=='r')v='r'}vt.push(v)});
  vt.push(last);vt.push(last?(last==='b'?'r':'b'):null);
@@ -696,16 +733,22 @@ function iaModel(a){const key=a.join('');if(iaCache.k===key)return iaCache.v;
   vt.forEach((v,j)=>{if(!v)return;tries[j]++;if(v===a[i])hits[j]++;else w[j]*=.93});w=w.map(x=>Math.max(x,.01));const t=w.reduce((x,y)=>x+y,0);w=w.map(x=>x/t)}
  const vt=iaExperts(a),{sb,sr}=sc(vt),pb=(sb+sr)?sb/(sb+sr):.5,pred=sb>sr?'b':sr>sb?'r':null,z=bn?(bh-bn/2)/Math.sqrt(bn/4):0;
  const v={votes:vt,w,hits,tries,pred,pb,bt:{n:bn,hit:bh,z}};iaCache={k:key,v};return v}
-function iaVerdict(bt){if(bt.n<20)return'poucos testes ainda';return bt.z>=1.65?'acima do acaso (pode ser sorte)':bt.z<=-1.65?'abaixo do acaso':'dentro do acaso'}
-function renderIA(){const box=$('#iaBox');if(!box)return;const a=records.filter(x=>x.game===key()).map(x=>x.v),m=iaModel(a);
- if(!m){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 12 resultados (sem contar empates) para a mini IA analisar os gráficos.</div>';return}
- const dc=v=>v?`<i class="iad ${v}">${L[v]}</i>`:'<i class="iad n">—</i>',pb=Math.round(m.pb*100),pr=m.pred?(m.pred==='b'?pb:100-pb):50;
- const head=m.pred?`<div class="iahead"><span class="dot ${m.pred}">${L[m.pred]}</span><div><b>Mini IA vê: ${labels[m.pred]} (${L[m.pred]})</b><span>Força do voto ${pr}% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>Mini IA: sem voto claro</b><span>Os especialistas estão empatados.</span></div></div>`;
- const rows=IA_NAMES.map((n,j)=>{const hr=m.tries[j]?Math.round(100*m.hits[j]/m.tries[j]):null;return `<div class="iar"><span class="ian">${n}</span>${dc(m.votes[j])}<span class="iaw"><i style="width:${Math.round(m.w[j]*100*2.5)}%"></i></span><span class="iah">${hr===null?'—':hr+'%'}</span></div>`}).join('');
+function iaVerdict(bt){if(bt.n<20)return'poucos testes ainda';return bt.z>=1.65?'acima do acaso':bt.z<=-1.65?'abaixo do acaso':'dentro do acaso'}
+let iaFresh=false,iaThinking=false;
+function renderIA(){const box=$('#iaBox');if(!box)return;
+ if(iaThinking){box.innerHTML='<div class="iab think"><div class="thk"><i></i><i></i><i></i></div><span>Analisando os gráficos…</span><div class="scan"></div></div>';return}
+ const a=records.filter(x=>x.game===key()).map(x=>x.v),m=iaModel(a);
+ if(!m){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 12 resultados (sem contar empates) para a SIC IA analisar os gráficos.</div>';return}
+ const dc=v=>v?`<i class="iad ${v}">${L[v]}</i>`:'<i class="iad n">—</i>',pb=Math.round(m.pb*100),pr=m.pred?(m.pred==='b'?pb:100-pb):50,fr=iaFresh;
+ const head=m.pred?`<div class="iahead"><span class="dotw"><span class="dot ${m.pred}">${L[m.pred]}</span><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></span><div><b>SIC IA vê: ${labels[m.pred]} (${L[m.pred]})</b><span>Força do voto <em class="cu" data-v="${pr}">${fr?50:pr}</em>% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>SIC IA: sem voto claro</b><span>Os especialistas estão empatados.</span></div></div>`;
+ const rows=IA_NAMES.map((n,j)=>{const hr=m.tries[j]?Math.round(100*m.hits[j]/m.tries[j]):null;return `<div class="iar" style="--d:${j*45}ms"><span class="ian">${n}</span>${dc(m.votes[j])}<span class="iaw"><i style="width:${Math.round(m.w[j]*100*2.5)}%"></i></span><span class="iah">${hr===null?'—':hr+'%'}</span></div>`}).join('');
  const bt=m.bt,rate=bt.n?(100*bt.hit/bt.n).toFixed(1):'0.0',ci=bt.n?(100*Math.sqrt(.25/bt.n)).toFixed(1):'0';
- box.innerHTML=`<div class="iab">${head}<div class="iabar"><i class="b" style="width:${pb}%"></i><i class="r" style="width:${100-pb}%"></i></div><div class="ialg"><span class="cb">Azul ${pb}%</span><span class="cr">Vermelho ${100-pb}%</span></div>
- <div class="iat"><span>Especialista</span><span>Voto</span><span>Peso</span><span>Acerto</span></div>${rows}
- <div class="iabt"><b>Teste no seu histórico:</b> a IA teria acertado <b>${bt.hit} de ${bt.n}</b> (${rate}%). Ao acaso seria 50% ± ${ci}. Resultado: <b>${iaVerdict(bt)}</b>.</div></div>`}
+ box.innerHTML=`<div class="iab">${head}<div class="iabar"><i class="b" style="width:${fr?50:pb}%"></i><i class="r" style="width:${fr?50:100-pb}%"></i></div><div class="ialg"><span class="cb">Azul <em class="cu" data-v="${pb}">${fr?50:pb}</em>%</span><span class="cr">Vermelho <em class="cu" data-v="${100-pb}">${fr?50:100-pb}</em>%</span></div>
+ <details class="iadet"${iaDet?' open':''}><summary>Especialistas</summary><div class="iat"><span>Especialista</span><span>Voto</span><span>Peso</span><span>Acerto</span></div>${rows}</details>
+ <div class="iabt">Teste: <b>${bt.hit} de ${bt.n}</b> (${Math.round(+rate)}%) • <b>${iaVerdict(bt)}</b></div></div>`;
+ if(fr){iaFresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const bb=box.querySelector('.iabar i.b'),rr=box.querySelector('.iabar i.r');if(bb){bb.style.width=pb+'%';rr.style.width=(100-pb)+'%'}}));
+  box.querySelectorAll('.cu').forEach(el=>{const t=+el.dataset.v,t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/750),e=1-Math.pow(1-p,3);el.textContent=Math.round(50+(t-50)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}
+
 function renderScore(){
  const bets=records.filter(x=>x.game===key()&&x.bet),hit=bets.filter(x=>x.bet===x.v).length,neu=bets.filter(x=>x.v==='t'&&x.bet!=='t').length,miss=bets.length-hit-neu,dec=hit+miss;
  const res=bets.map(x=>x.bet===x.v?'w':x.v==='t'?'t':'l');
@@ -726,7 +769,7 @@ function renderScore(){
  <div class="cnote">Empates não contam. Com poucos sorteios, a diferença entre as cores é só acaso.</div>`}
 
 function renderEntry(){{const u=$('#undo');if(u)u.disabled=!records.some(x=>x.game===key())}renderScore();renderRoads();{const ip=$('#iaPanel');if(ip){ip.hidden=!iaOpen;const ib=$('#iaBtn');if(ib)ib.setAttribute('aria-expanded',iaOpen);if(iaOpen)renderIA()}}if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryTxt').textContent=entryOpen?'Ocultar análise':'Ver análise';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
-$('#iaBtn').onclick=()=>{iaOpen=!iaOpen;renderEntry()};
+$('#iaBtn').onclick=()=>{iaOpen=!iaOpen;if(iaOpen){iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry()};
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
 </script></body></html>
