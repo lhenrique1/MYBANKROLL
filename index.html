@@ -431,6 +431,17 @@ body{background:#cfe3fb!important}
 @keyframes iathk{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
 .scan{position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(138,124,201,.22),transparent);animation:iasweep 1.1s linear infinite}
 @media (prefers-reduced-motion:reduce){#iaPanel .iab,.iabar::after,.iahead .dot,.spk,.iadet[open] .iar,.iadet[open] .iaw i,.iadet[open] .iad,.thk i,.scan{animation:none!important}.iabar i{transition:none}}
+.numpick{display:flex;gap:3px;margin:0 0 8px;justify-content:space-between}
+.numpick .nc{flex:1 1 0;min-width:0;height:26px;padding:0;border:1px solid var(--line);background:#f4f7fc;color:var(--muted);border-radius:8px;font:inherit;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .1s,background .15s,color .15s}
+.numpick .nc:active{transform:scale(.92)}.numpick .nc.on{background:#16223a;border-color:#16223a;color:#fff;box-shadow:0 2px 6px rgba(22,34,58,.35)}
+.bmode{display:inline-flex;gap:2px;background:#eef2f9;border-radius:10px;padding:2px;margin:0 0 8px}
+.bmode button{border:0;background:transparent;font:inherit;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);padding:4px 10px;border-radius:8px;cursor:pointer}
+.bmode button.on{background:#fff;color:#1f63d6;box-shadow:0 1px 3px rgba(20,30,60,.15)}
+.invb{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;background:#fff1e0;border:1px solid #f3c77a;color:#9a5b00;font-size:8.5px;font-weight:800;letter-spacing:.4px;vertical-align:1px;animation:invpulse 1.8s ease-in-out infinite}
+@keyframes invpulse{0%,100%{box-shadow:0 0 0 0 rgba(243,160,40,.45)}50%{box-shadow:0 0 0 4px rgba(243,160,40,0)}}
+.iainv{margin:2px 0 6px;padding:5px 8px;border-radius:8px;background:#fff8ec;border:1px dashed #f0c987;color:#8a5a00;font-size:9.5px;line-height:1.4}
+.rch .g.inv{background:#fff1e0;border-color:#f3c77a;color:#9a5b00}
+@media (prefers-reduced-motion:reduce){.invb{animation:none}}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -439,7 +450,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="addbar" id="addbar" hidden><input id="newGame" maxlength="30" placeholder="Nome do jogo (ex: Bac Bo)" autocomplete="off"><button class="btn ok" id="addGameOk">Adicionar</button><button class="btn" id="addGameNo" aria-label="Cancelar">✕</button></div>
 <main>
 <div class="grid">
-<section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
+<section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="numpick" id="numpick" aria-label="Número da rodada (opcional)"></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
 </section>
 <section class="card span12 compact" id="actsec"><div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon gn" id="iaBtn" aria-expanded="false" aria-label="SIC IA"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>IA</span></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
 <div id="rndOut"></div>
@@ -450,7 +461,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 </section>
 <section class="card span12 compact" id="roads"><div class="rhead"><div class="mlabel" style="margin:0 0 0 2px">Gráficos</div><div class="tabs" id="rtabs"><button class="on" data-t="big">Big Road</button><button data-t="bead">Bolinhas</button><button data-t="der">Derivados</button></div></div>
 <div class="rpane" data-p="big"><div class="rbox" id="rBig"></div></div>
-<div class="rpane" data-p="bead" hidden><div class="rbox" id="rBead"></div></div>
+<div class="rpane" data-p="bead" hidden><div class="bmode"><button class="on" data-m="l">Letras</button><button data-m="n">Números</button></div><div class="rbox" id="rBead"></div></div>
 <div class="rpane" data-p="der" hidden><div class="rlabel">Big Eye Boy</div><div class="rbox" id="rEye"></div><div class="rlabel">Small Road</div><div class="rbox" id="rSmall"></div><div class="rlabel">Cockroach</div><div class="rbox" id="rRoach"></div></div>
 <div class="small rcap" id="rcap">Azul e vermelho em colunas de sequência. Traço verde = empate.</div></section>
 <section class="card span12 dist"><h2>Distribuição do histórico completo</h2><div class="metrics">
@@ -512,8 +523,13 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
 const EMO_W=['🎯','🤩','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
 function pickNo(p,k){let e;do{e=p[Math.floor(Math.random()*p.length)]}while(e===lastEmo[k]&&p.length>1);lastEmo[k]=e;return e}
+let selNum=null;
+function renderNumPick(){const el=$('#numpick');if(!el)return;if(!el.children.length){for(let n=2;n<=12;n++){const b=document.createElement('button');b.type='button';b.className='nc';b.dataset.n=n;b.textContent=n;el.appendChild(b)}}
+ el.querySelectorAll('.nc').forEach(b=>b.classList.toggle('on',+b.dataset.n===selNum))}
+document.addEventListener('click',e=>{const b=e.target.closest('#numpick .nc');if(!b)return;const n=+b.dataset.n;selNum=selNum===n?null:n;renderNumPick()});
+const numBucket=n=>n<=6?'L':n<=8?'M':'H';
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
- records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual'});save();
+ records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual',n:selNum});selNum=null;renderNumPick();save();
  if(!bet&&$('#rndOut .rres'))$('#rndOut').innerHTML='';
  if(bet){const o=$('#rndOut'),st=v==='t'?'tie':bet===v?'win':'lose',tx=st==='win'?'GANHOU':st==='lose'?'PERDEU':'EMPATE';
   const pool=st==='win'?EMO_W:st==='lose'?EMO_L:['➖'],emo=pickNo(pool,st),ianim=st==='win'?'w'+Math.floor(Math.random()*4):st==='lose'?'l'+Math.floor(Math.random()*4):'';
@@ -583,7 +599,7 @@ $('#game').onchange=()=>{try{localStorage.setItem(SKEY,$('#game').value)}catch(e
 $('#reset').onclick=()=>{$('#rconfTxt').textContent='Apagar todo o histórico de "'+key()+'"? Os outros jogos não serão afetados e isso não pode ser desfeito.';$('#rconf').hidden=false};
 $('#rconfNo').onclick=()=>{$('#rconf').hidden=true};
 $('#rconfYes').onclick=()=>{records=records.filter(x=>x.game!==key());$('#rconf').hidden=true;save()};
-$('#export').onclick=()=>{const rows=[['jogo','resultado','aposta','data'],...records.filter(x=>x.game===key()).map(x=>[x.game,labels[x.v],x.bet?labels[x.bet]:'',x.at])];
+$('#export').onclick=()=>{const rows=[['jogo','resultado','numero','aposta','data'],...records.filter(x=>x.game===key()).map(x=>[x.game,labels[x.v],x.n||'',x.bet?labels[x.bet]:'',x.at])];
  const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n'),a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sic-analyzer-'+key().toLowerCase().replaceAll(' ','-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function roadSignal(a){const nt=a.filter(v=>v!=='t');if(nt.length<8)return null;
@@ -609,7 +625,7 @@ function entryAnalysis(){
  else if(!sig){txt='Sem entrada clara';why='Poucos dados para os gráficos. Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
  else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+'). Poucos dados para os gráficos.'}
  const cell=e=>e==='r'?'<span class="rgc"><em class="e r"></em>repete</span>':e==='b'?'<span class="rgc"><em class="e b"></em>quebra</span>':'<span class="rgc none">—</span>';
- const iaM=iaModel(a),iaLine=iaM?`<div class="iaq"><b>SIC IA</b> ${iaM.pred?`vê <b class="${iaM.pred==='b'?'cb':'cr'}">${labels[iaM.pred]}</b> (voto ${Math.round((iaM.pred==='b'?iaM.pb:1-iaM.pb)*100)}%)`:'sem voto claro'} <span>• teste: ${iaM.bt.hit} de ${iaM.bt.n} (${iaM.bt.n?(100*iaM.bt.hit/iaM.bt.n).toFixed(0):0}%)</span></div>`:'';
+ const iaM=iaModel(a,rs.map(x=>x.n||null)),iaLine=iaM?`<div class="iaq"><b>SIC IA</b> ${iaM.pred?`vê <b class="${iaM.pred==='b'?'cb':'cr'}">${labels[iaM.pred]}</b> (voto ${Math.round((iaM.pred==='b'?iaM.pb:1-iaM.pb)*100)}%${iaM.inv?' • ↺ contrário':''})`:'sem voto claro'} <span>• teste: ${iaM.bt.hit} de ${iaM.bt.n} (${iaM.bt.n?(100*iaM.bt.hit/iaM.bt.n).toFixed(0):0}%)</span></div>`:'';
  const rgHtml=rd?`<div class="rg"><div class="rgh"><b>Leitura dos gráficos</b><span><em class="e r"></em>repete <em class="e b"></em>quebra</span></div><div class="rgt"><span></span><span>Se sair Azul (P)</span><span>Se sair Vermelho (B)</span></div>${rd.rows.map(r=>`<div class="rgr"><span class="rgn">${r.name}</span>${cell(r.ent.b)}${cell(r.ent.r)}</div>`).join('')}<div class="rgs">Favorecem: <b class="cb">Azul ${rd.sc.b}/3</b> • <b class="cr">Vermelho ${rd.sc.r}/3</b></div></div>`:'';
  const dot=sig?`<span class="dot ${sig}">${L[sig]}</span>`:'<span class="dot" style="background:#9aa9c0">—</span>';
  const wins=[w10,w20,w50].filter((w,i,arr)=>w.m&&(i===0||w.m!==arr[i-1].m));
@@ -627,7 +643,7 @@ const PIPS={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[0,2],[2,0]
 function dieSvg(face,v,size,idle){const f=v==='r'?['#ff6a64','#c92a31']:v==='t'?['#3fcf8e','#13995a']:['#4b8fff','#1b55d6'],id='dg'+Math.random().toString(36).slice(2,7);
  return `<svg class="d ${idle||''}" width="${size}" height="${size}" viewBox="0 0 44 44"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset="1" stop-color="${f[1]}"/></linearGradient></defs><rect x="2" y="2" width="40" height="40" rx="10" fill="url(#${id})" stroke="rgba(0,0,0,.18)"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.6" fill="#fff"/>`).join('')}</svg>`}
 let rolling=false;
-function rndCard(v,w,tot,face,fresh,lv,iv,p,t,rd){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b>${rd&&rd.sig?`<div class="rch" title="Quantos dos 3 gráficos derivados favorecem cada cor"><span class="b">Azul <strong>${rd.sc.b}/3</strong></span><span class="r">Vermelho <strong>${rd.sc.r}/3</strong></span><span class="g">GRÁFICOS</span></div>`:`<div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div>`}</div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
+function rndCard(v,w,tot,face,fresh,lv,iv,p,t,rd){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b>${rd&&rd.sig&&rd.kind==='ia'?`<div class="rch" title="Voto ponderado dos especialistas da SIC IA"><span class="b">Azul <strong>${Math.round(rd.pb*100)}%</strong></span><span class="r">Vermelho <strong>${100-Math.round(rd.pb*100)}%</strong></span><span class="g${rd.inv?' inv':''}">SIC IA${rd.inv?' ↺':''}</span></div>`:rd&&rd.sig?`<div class="rch" title="Quantos dos 3 gráficos derivados favorecem cada cor"><span class="b">Azul <strong>${rd.sc.b}/3</strong></span><span class="r">Vermelho <strong>${rd.sc.r}/3</strong></span><span class="g">GRÁFICOS</span></div>`:`<div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div>`}</div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
 const FRASES={a:['Segue fluxo','Vai fluxo','Fluxo forte','Mantém ritmo','Siga tendência'],c:['Contra maré','Quebra padrão','Vira jogo'],n:['Sem tendência','Mesa neutra']};
 function frase(v,nt){const w=summarize(nt.slice(-10)),l=w.b>w.r?'b':w.r>w.b?'r':null,g=l?(l===v?'a':'c'):'n',L2=FRASES[g];return L2[Math.floor(Math.random()*L2.length)]}
 function tieSignal(){const a=records.filter(x=>x.game===key()).map(x=>x.v),n=a.length;if(n<12)return null;
@@ -659,7 +675,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn')||rolling)r
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
  if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd);sfxLand(rndLock.v,true);return}
- const rd=roadSignal(records.filter(x=>x.game===key()).map(x=>x.v)),v=(rd&&rd.sig)?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:frase(v,nt),t:tieSignal(),rd};rolling=true;sfxRoll(dur,v);
+ const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd};rolling=true;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);
@@ -676,6 +692,7 @@ function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);r
 document.querySelectorAll('.big').forEach(b=>{b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),650)});
  b.addEventListener('click',()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
 $('#soundBtn').onclick=()=>setSound(!SOUND);setSound(SOUND);
+renderNumPick();
 let entryOpen=false,iaOpen=false;
 
 const CB='#3b78ea',CR='#d4514f',CT='#2fa36b',GL='#e6ecf6';
@@ -694,13 +711,15 @@ function roadSvg(pos,cell,minCols,draw){const mx=Math.max(minCols-1,...pos.map(p
  for(let j=0;j<=6;j++)g+=`<line x1="0" y1="${j*cell}" x2="${w}" y2="${j*cell}" stroke="${GL}"/>`;
  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${g}${pos.map(draw).join('')}</svg>`}
 function setRoad(id,html){const b=$(id);if(!b)return;b.innerHTML=html;b.scrollLeft=b.scrollWidth}
-function renderRoads(){
+let beadNum=false;try{beadNum=localStorage.getItem('sic_bead_mode')==='n'}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('.bmode button');if(!b)return;beadNum=b.dataset.m==='n';try{localStorage.setItem('sic_bead_mode',beadNum?'n':'l')}catch(x){}renderRoads()});
+function renderRoads(){document.querySelectorAll('.bmode button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='n')===beadNum));
  const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),col=c=>c==='b'?CB:CR;
  // bead plate
- {const cell=22,items=a.map((v,i)=>({v,x:Math.floor(i/6),y:i%6})),mx=Math.max(14,...items.map(p=>p.x)),w=(mx+1)*cell,h=6*cell;let g='';
+ {const cell=22,items=a.map((v,i)=>({v,n:rs[i].n,x:Math.floor(i/6),y:i%6})),mx=Math.max(14,...items.map(p=>p.x)),w=(mx+1)*cell,h=6*cell;let g='';
   for(let i=0;i<=mx+1;i++)g+=`<line x1="${i*cell}" y1="0" x2="${i*cell}" y2="${h}" stroke="${GL}"/>`;for(let j=0;j<=6;j++)g+=`<line x1="0" y1="${j*cell}" x2="${w}" y2="${j*cell}" stroke="${GL}"/>`;
   const f={b:CB,r:CR,t:CT};
-  setRoad('#rBead',`<svg width="${w}" height="${h}">${g}${items.map(p=>`<circle cx="${p.x*cell+cell/2}" cy="${p.y*cell+cell/2}" r="9" fill="${f[p.v]}"/><text x="${p.x*cell+cell/2}" y="${p.y*cell+cell/2+3.5}" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="inherit">${L[p.v]}</text>`).join('')}</svg>`)}
+  setRoad('#rBead',`<svg width="${w}" height="${h}">${g}${items.map(p=>`<circle cx="${p.x*cell+cell/2}" cy="${p.y*cell+cell/2}" r="9" fill="${f[p.v]}"/><text x="${p.x*cell+cell/2}" y="${p.y*cell+cell/2+3.5}" font-size="${beadNum&&p.n>=10?8.5:10}" font-weight="800" text-anchor="middle" fill="#fff" font-family="inherit">${beadNum?(p.n||'·'):L[p.v]}</text>`).join('')}</svg>`)}
  const br=bigRoad(a),pos=layoutRoad(br.seq);
  {const cell=20;setRoad('#rBig',roadSvg(pos,cell,16,(p,i)=>{const it=br.seq[pos.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2;let t='';
    if(it.t){t=`<line x1="${p.x*cell+4}" y1="${p.y*cell+cell-4}" x2="${p.x*cell+cell-4}" y2="${p.y*cell+4}" stroke="${CT}" stroke-width="2"/>`+(it.t>1?`<text x="${p.x*cell+cell-4}" y="${p.y*cell+cell-2}" font-size="8" font-weight="800" fill="${CT}" text-anchor="end" font-family="inherit">${it.t}</text>`:'')}
@@ -709,41 +728,46 @@ function renderRoads(){
   setRoad(id,roadSvg(dp,cell,30,(p)=>{const it=d[dp.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2,c=col(it.c);
    return kind==='o'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.32}" fill="none" stroke="${c}" stroke-width="1.6"/>`:kind==='d'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.3}" fill="${c}"/>`:`<line x1="${p.x*cell+2}" y1="${p.y*cell+cell-2}" x2="${p.x*cell+cell-2}" y2="${p.y*cell+2}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`}))};
  mk(1,'#rEye','o');mk(2,'#rSmall','d');mk(3,'#rRoach','s')}
-const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
+const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita. Troque entre Letras e Números acima.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
 document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(!b)return;const t=b.dataset.t;
  document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.rpane').forEach(p=>{p.hidden=p.dataset.p!==t;if(!p.hidden)p.querySelectorAll('.rbox').forEach(r=>r.scrollLeft=r.scrollWidth)});
  $('#rcap').textContent=RCAP[t]});
 
-const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio'];
+const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio','Nº faixa','Nº exato'];
 let iaCache={k:'',v:null},iaDet=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('iadet'))iaDet=e.target.open},true);
-function iaExperts(a){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]||null,vt=[],rs=roadSignal(a);
+function iaExperts(a,nm){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]||null,vt=[],rs=roadSignal(a);
  [0,1,2].forEach(i=>{let v=null;if(rs){const e=rs.rows[i].ent;if(e.b==='r'&&e.r!=='r')v='b';else if(e.r==='r'&&e.b!=='r')v='r'}vt.push(v)});
  vt.push(last);vt.push(last?(last==='b'?'r':'b'):null);
  let mv=null;for(let k=3;k>=1&&!mv;k--){if(n<=k+3)continue;const ctx=nt.slice(n-k).join(''),c={b:0,r:0};for(let i=k;i<n;i++){if(nt.slice(i-k,i).join('')===ctx)c[nt[i]]++}if(c.b+c.r>=3&&c.b!==c.r)mv=c.b>c.r?'b':'r'}
  vt.push(mv);
  const w=nt.slice(-20),wb=w.filter(v=>v==='b').length,wr=w.length-wb;
- vt.push(wb===wr?null:(wb>wr?'b':'r'));vt.push(wb===wr?null:(wb>wr?'r':'b'));return vt}
-function iaModel(a){const key=a.join('');if(iaCache.k===key)return iaCache.v;
+ vt.push(wb===wr?null:(wb>wr?'b':'r'));vt.push(wb===wr?null:(wb>wr?'r':'b'));
+ {const p=a.length-1,num=nm&&nm[p];let bv=null,ev=null;if(num){const cb={b:0,r:0},ce={b:0,r:0};for(let i=0;i<p;i++){const x=nm[i];if(!x||a[i+1]==='t')continue;if(numBucket(x)===numBucket(num))cb[a[i+1]]++;if(x===num)ce[a[i+1]]++}
+  if(cb.b+cb.r>=3&&cb.b!==cb.r)bv=cb.b>cb.r?'b':'r';if(ce.b+ce.r>=3&&ce.b!==ce.r)ev=ce.b>ce.r?'b':'r'}
+  vt.push(bv);vt.push(ev)}
+ return vt}
+function iaModel(a,nm){nm=nm||a.map(()=>null);const key=a.join('')+'|'+nm.join(',');if(iaCache.k===key)return iaCache.v;
  if(a.filter(v=>v!=='t').length<12){iaCache={k:key,v:null};return null}
- const m=IA_NAMES.length;let w=Array(m).fill(1/m);const hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0;
+ const m=IA_NAMES.length;let w=Array(m).fill(1/m);const hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0,rb=0,rbh=0;const rawRes=[],opp=c=>c==='b'?'r':'b',invNow=()=>{const win=rawRes.slice(-10);return win.length>=8&&win.filter(x=>x).length/win.length<=.3};
  const sc=(vt)=>{let sb=0,sr=0;vt.forEach((v,j)=>{if(v==='b')sb+=w[j];else if(v==='r')sr+=w[j]});return{sb,sr}};
  for(let i=Math.max(0,a.length-220);i<a.length;i++){if(a[i]==='t')continue;const pre=a.slice(0,i);if(pre.filter(v=>v!=='t').length<8)continue;
-  const vt=iaExperts(pre),{sb,sr}=sc(vt),pred=sb>sr?'b':sr>sb?'r':null;if(pred){bn++;if(pred===a[i])bh++}
+  const vt=iaExperts(pre,nm.slice(0,i)),{sb,sr}=sc(vt),raw=sb>sr?'b':sr>sb?'r':null;if(raw){const pred=invNow()?opp(raw):raw;bn++;if(pred===a[i])bh++;rb++;if(raw===a[i])rbh++;rawRes.push(raw===a[i]?1:0)}
   vt.forEach((v,j)=>{if(!v)return;tries[j]++;if(v===a[i])hits[j]++;else w[j]*=.93});w=w.map(x=>Math.max(x,.01));const t=w.reduce((x,y)=>x+y,0);w=w.map(x=>x/t)}
- const vt=iaExperts(a),{sb,sr}=sc(vt),pb=(sb+sr)?sb/(sb+sr):.5,pred=sb>sr?'b':sr>sb?'r':null,z=bn?(bh-bn/2)/Math.sqrt(bn/4):0;
- const v={votes:vt,w,hits,tries,pred,pb,bt:{n:bn,hit:bh,z}};iaCache={k:key,v};return v}
+ const vt=iaExperts(a,nm),{sb,sr}=sc(vt),pbRaw=(sb+sr)?sb/(sb+sr):.5,raw=sb>sr?'b':sr>sb?'r':null,inv=!!raw&&invNow(),pred=raw?(inv?opp(raw):raw):null,pb=inv?1-pbRaw:pbRaw,rw=rawRes.slice(-10),recent={hits:rw.filter(x=>x).length,n:rw.length},z=bn?(bh-bn/2)/Math.sqrt(bn/4):0;
+ const v={votes:vt,w,hits,tries,pred,pb,inv,raw,recent,bt:{n:bn,hit:bh,z},braw:{n:rb,hit:rbh}};iaCache={k:key,v};return v}
 function iaVerdict(bt){if(bt.n<20)return'poucos testes ainda';return bt.z>=1.65?'acima do acaso':bt.z<=-1.65?'abaixo do acaso':'dentro do acaso'}
 let iaFresh=false,iaThinking=false;
 function renderIA(){const box=$('#iaBox');if(!box)return;
  if(iaThinking){box.innerHTML='<div class="iab think"><div class="thk"><i></i><i></i><i></i></div><span>Analisando os gráficos…</span><div class="scan"></div></div>';return}
- const a=records.filter(x=>x.game===key()).map(x=>x.v),m=iaModel(a);
+ const rg=records.filter(x=>x.game===key()),a=rg.map(x=>x.v),m=iaModel(a,rg.map(x=>x.n||null));
  if(!m){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 12 resultados (sem contar empates) para a SIC IA analisar os gráficos.</div>';return}
  const dc=v=>v?`<i class="iad ${v}">${L[v]}</i>`:'<i class="iad n">—</i>',pb=Math.round(m.pb*100),pr=m.pred?(m.pred==='b'?pb:100-pb):50,fr=iaFresh;
- const head=m.pred?`<div class="iahead"><span class="dotw"><span class="dot ${m.pred}">${L[m.pred]}</span><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></span><div><b>SIC IA vê: ${labels[m.pred]} (${L[m.pred]})</b><span>Força do voto <em class="cu" data-v="${pr}">${fr?50:pr}</em>% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>SIC IA: sem voto claro</b><span>Os especialistas estão empatados.</span></div></div>`;
+ const head=m.pred?`<div class="iahead"><span class="dotw"><span class="dot ${m.pred}">${L[m.pred]}</span><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></span><div><b>SIC IA vê: ${labels[m.pred]} (${L[m.pred]})${m.inv?' <span class="invb">↺ CONTRÁRIO</span>':''}</b><span>Força do voto <em class="cu" data-v="${pr}">${fr?50:pr}</em>% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>SIC IA: sem voto claro</b><span>Os especialistas estão empatados.</span></div></div>`;
  const rows=IA_NAMES.map((n,j)=>{const hr=m.tries[j]?Math.round(100*m.hits[j]/m.tries[j]):null;return `<div class="iar" style="--d:${j*45}ms"><span class="ian">${n}</span>${dc(m.votes[j])}<span class="iaw"><i style="width:${Math.round(m.w[j]*100*2.5)}%"></i></span><span class="iah">${hr===null?'—':hr+'%'}</span></div>`}).join('');
  const bt=m.bt,rate=bt.n?(100*bt.hit/bt.n).toFixed(1):'0.0',ci=bt.n?(100*Math.sqrt(.25/bt.n)).toFixed(1):'0';
  box.innerHTML=`<div class="iab">${head}<div class="iabar"><i class="b" style="width:${fr?50:pb}%"></i><i class="r" style="width:${fr?50:100-pb}%"></i></div><div class="ialg"><span class="cb">Azul <em class="cu" data-v="${pb}">${fr?50:pb}</em>%</span><span class="cr">Vermelho <em class="cu" data-v="${100-pb}">${fr?50:100-pb}</em>%</span></div>
+ ${m.inv?`<div class="iainv">↺ Modo contrário: a IA acertou só ${m.recent.hits} dos últimos ${m.recent.n} votos, então o voto foi invertido (original: ${labels[m.raw]}). Isso não muda a chance real da próxima rodada.</div>`:''}
  <details class="iadet"${iaDet?' open':''}><summary>Especialistas</summary><div class="iat"><span>Especialista</span><span>Voto</span><span>Peso</span><span>Acerto</span></div>${rows}</details>
  <div class="iabt">Teste: <b>${bt.hit} de ${bt.n}</b> (${Math.round(+rate)}%) • <b>${iaVerdict(bt)}</b></div></div>`;
  if(fr){iaFresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const bb=box.querySelector('.iabar i.b'),rr=box.querySelector('.iabar i.r');if(bb){bb.style.width=pb+'%';rr.style.width=(100-pb)+'%'}}));
