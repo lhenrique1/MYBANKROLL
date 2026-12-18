@@ -442,6 +442,26 @@ body{background:#cfe3fb!important}
 .iainv{margin:2px 0 6px;padding:5px 8px;border-radius:8px;background:#fff8ec;border:1px dashed #f0c987;color:#8a5a00;font-size:9.5px;line-height:1.4}
 .rch .g.inv{background:#fff1e0;border-color:#f3c77a;color:#9a5b00}
 @media (prefers-reduced-motion:reduce){.invb{animation:none}}
+.mhead{gap:8px}.mhead .undo{margin-left:auto}
+.autob{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#f4f7fc;color:var(--muted);font:inherit;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:4px 10px;border-radius:20px;cursor:pointer;line-height:1;transition:background .2s,color .2s,border-color .2s}
+.autob i{width:7px;height:7px;border-radius:50%;background:#b7c1d3;display:inline-block;transition:background .2s}
+.autob.on{background:#e7f7ee;border-color:#8fd3ae;color:#12905a}.autob.on i{background:#2fa36b;animation:autop 1.6s ease-out infinite}
+@keyframes autop{0%{box-shadow:0 0 0 0 rgba(47,163,107,.55)}70%,100%{box-shadow:0 0 0 6px rgba(47,163,107,0)}}
+.rwhy{margin-top:6px;padding:7px 10px;border-radius:10px;background:#fafbfe;border:1px solid var(--line);animation:iain .4s ease-out both}
+.rwh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}.rwh b{font-size:10.5px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.3px}
+.rwh .cl{font-size:8.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:1px 7px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.rwh .cl.alta{background:#e7f7ee;border-color:#8fd3ae;color:#12905a}.rwh .cl.média{background:#fff8ec;border-color:#f0c987;color:#8a5a00}
+.rwhy p{margin:0;font-size:9.5px;line-height:1.45;color:var(--muted)}.rwhy .rwn{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-style:italic;color:#8a5a00}
+@media (prefers-reduced-motion:reduce){.autob.on i,.rwhy{animation:none}}
+.npop{margin-top:8px;padding:7px 8px 6px;border-radius:12px;background:#f4f7fc;border:1px solid var(--line);animation:npin .28s cubic-bezier(.2,.9,.3,1) both}
+.npop[hidden]{display:none}
+@keyframes npin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nph{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.nps{border:0;background:transparent;color:#1f63d6;font:inherit;font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:2px 6px;border-radius:8px}
+.numpick{margin:0}
+.npbar{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#3b78ea,#8a7cc9);margin-top:6px;transform-origin:left;animation:npbar 8s linear forwards}
+@keyframes npbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.npop,.npbar{animation:none}}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -450,7 +470,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="addbar" id="addbar" hidden><input id="newGame" maxlength="30" placeholder="Nome do jogo (ex: Bac Bo)" autocomplete="off"><button class="btn ok" id="addGameOk">Adicionar</button><button class="btn" id="addGameNo" aria-label="Cancelar">✕</button></div>
 <main>
 <div class="grid">
-<section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="numpick" id="numpick" aria-label="Número da rodada (opcional)"></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div>
+<section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="autob" id="autoBtn" aria-pressed="false" title="Depois de cada resultado, o sorteio e a SIC IA rodam sozinhos"><i></i>Auto</button><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div><div class="npop" id="npop" hidden><div class="nph"><span>Nº que saiu (opcional)</span><button type="button" class="nps" id="npSkip">Pular</button></div><div class="numpick" id="numpick"></div><i class="npbar"></i></div>
 </section>
 <section class="card span12 compact" id="actsec"><div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon gn" id="iaBtn" aria-expanded="false" aria-label="SIC IA"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>IA</span></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
 <div id="rndOut"></div>
@@ -523,18 +543,23 @@ function makeReport(rs,a,c,n,lg,streak,last){
  'Obs.: resultados passados não preveem a próxima rodada.'].join('\n')}
 const EMO_W=['🎯','🤩','🔥','👏','💎','🚀','⭐','🍀','💪'],EMO_L=['😅','😬','💥','🫠','😮‍💨','🥶','🤏','🙃','😤'],lastEmo={};
 function pickNo(p,k){let e;do{e=p[Math.floor(Math.random()*p.length)]}while(e===lastEmo[k]&&p.length>1);lastEmo[k]=e;return e}
-let selNum=null;
-function renderNumPick(){const el=$('#numpick');if(!el)return;if(!el.children.length){for(let n=2;n<=12;n++){const b=document.createElement('button');b.type='button';b.className='nc';b.dataset.n=n;b.textContent=n;el.appendChild(b)}}
- el.querySelectorAll('.nc').forEach(b=>b.classList.toggle('on',+b.dataset.n===selNum))}
-document.addEventListener('click',e=>{const b=e.target.closest('#numpick .nc');if(!b)return;const n=+b.dataset.n;selNum=selNum===n?null:n;renderNumPick()});
+let pendingRec=null,npT=null;
+function hideNumPick(){clearTimeout(npT);pendingRec=null;const p=$('#npop');if(p)p.hidden=true}
+function renderNumPick(){const el=$('#numpick');if(!el||el.children.length)return;for(let n=2;n<=12;n++){const b=document.createElement('button');b.type='button';b.className='nc';b.dataset.n=n;b.textContent=n;el.appendChild(b)}}
+function showNumPick(rec){pendingRec=rec;renderNumPick();const p=$('#npop');if(!p)return;p.querySelectorAll('.nc').forEach(x=>x.classList.remove('on'));p.hidden=false;const bar=p.querySelector('.npbar');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';clearTimeout(npT);npT=setTimeout(hideNumPick,8000)}
+document.addEventListener('click',e=>{const sk=e.target.closest('#npSkip');if(sk){hideNumPick();return}const b=e.target.closest('#numpick .nc');if(!b||!pendingRec)return;pendingRec.n=+b.dataset.n;b.classList.add('on');clearTimeout(npT);npT=setTimeout(hideNumPick,220);save()});
 const numBucket=n=>n<=6?'L':n<=8?'M':'H';
+let autoMode=false,autoT=null;try{autoMode=localStorage.getItem('sic_auto')==='1'}catch(e){}
+function setAuto(on){autoMode=on;try{localStorage.setItem('sic_auto',on?'1':'0')}catch(e){}const b=$('#autoBtn');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ if(on){if(!iaOpen){iaOpen=true;iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry();if(rndLock.k!==rndKey())doDraw()}else clearTimeout(autoT)}
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
- records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual',n:selNum});selNum=null;renderNumPick();save();
+ records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual',n:null});showNumPick(records[records.length-1]);save();
  if(!bet&&$('#rndOut .rres'))$('#rndOut').innerHTML='';
  if(bet){const o=$('#rndOut'),st=v==='t'?'tie':bet===v?'win':'lose',tx=st==='win'?'GANHOU':st==='lose'?'PERDEU':'EMPATE';
   const pool=st==='win'?EMO_W:st==='lose'?EMO_L:['➖'],emo=pickNo(pool,st),ianim=st==='win'?'w'+Math.floor(Math.random()*4):st==='lose'?'l'+Math.floor(Math.random()*4):'';
   let fx='';if(st==='win'){const cs=['#3b78ea','#d4514f','#34a56f','#f5b83d'];for(let i=0;i<18;i++){const an=Math.random()*Math.PI*2,d=40+Math.random()*90;fx+=`<i class="cf" style="--dx:${Math.round(Math.cos(an)*d*1.6)}px;--dy:${Math.round(Math.sin(an)*d*.7-10)}px;--r:${Math.round(Math.random()*540-270)}deg;background:${cs[i%4]};animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`}}
-  o.innerHTML=`<div class="rres ${st}">${fx}<span class="ri ${ianim}">${emo}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio ${dieSvg(fb,bet,16)}<strong>${labels[bet]}</strong></span><span>Saiu ${dieSvg(1+Math.floor(Math.random()*6),v,16)}<strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}}
+  o.innerHTML=`<div class="rres ${st}">${fx}<span class="ri ${ianim}">${emo}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio ${dieSvg(fb,bet,16)}<strong>${labels[bet]}</strong></span><span>Saiu ${dieSvg(1+Math.floor(Math.random()*6),v,16)}<strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}
+ if(autoMode){clearTimeout(autoT);autoT=setTimeout(()=>{if(autoMode&&!rolling)doDraw()},bet?2800:1000)}}
 function draw(){const c=$('#canvas');if(!img)return;c.width=off.width;c.height=off.height;const x=c.getContext('2d');x.drawImage(off,0,0);
  if(rect&&rect.w>0){x.strokeStyle='#ffd166';x.lineWidth=3;x.strokeRect(rect.x,rect.y,rect.w,rect.h);x.fillStyle='#ffd16622';x.fillRect(rect.x,rect.y,rect.w,rect.h)}}
 function load(f){const u=URL.createObjectURL(f),im=new Image();
@@ -581,7 +606,7 @@ $('#copyrep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repo
 $('#dlrep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#report').textContent],{type:'text/plain;charset=utf-8'}));a.download='relatorio-'+key().toLowerCase().replaceAll(' ','-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#clearp').onclick=()=>{pending=[];showPending()};
 $('#commit').onclick=()=>{const g=key(),t=new Date().toISOString();records.push(...pending.map(v=>({game:g,v,at:t,source:'image'})));pending=[];showPending();save();msg('Resultados adicionados ao histórico e salvos neste dispositivo.')};
-$('#undo').onclick=()=>{for(let i=records.length-1;i>=0;i--)if(records[i].game===key()){records.splice(i,1);save();return}};
+$('#undo').onclick=()=>{hideNumPick();for(let i=records.length-1;i>=0;i--)if(records[i].game===key()){records.splice(i,1);save();return}};
 const GKEY='sic_games_v1',SKEY='sic_game_sel_v1',BASE=[],DEF='Geral';
 let customGames=[];try{customGames=JSON.parse(localStorage.getItem(GKEY)||'[]').filter(x=>typeof x==='string'&&x.trim())}catch(e){}
 function fillGames(sel){const g=$('#game');g.innerHTML='';(customGames.length?customGames:[DEF]).forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;g.appendChild(o)});
@@ -595,7 +620,7 @@ $('#addGameBtn').onclick=()=>{const b=$('#addbar');b.hidden=!b.hidden;if(!b.hidd
 $('#addGameOk').onclick=addGame;$('#addGameNo').onclick=()=>{$('#newGame').value='';$('#addbar').hidden=true};
 $('#newGame').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addGame()}if(e.key==='Escape')$('#addGameNo').click()});
 fillGames();
-$('#game').onchange=()=>{try{localStorage.setItem(SKEY,$('#game').value)}catch(e){}render()};
+$('#game').onchange=()=>{hideNumPick();try{localStorage.setItem(SKEY,$('#game').value)}catch(e){}render()};
 $('#reset').onclick=()=>{$('#rconfTxt').textContent='Apagar todo o histórico de "'+key()+'"? Os outros jogos não serão afetados e isso não pode ser desfeito.';$('#rconf').hidden=false};
 $('#rconfNo').onclick=()=>{$('#rconf').hidden=true};
 $('#rconfYes').onclick=()=>{records=records.filter(x=>x.game!==key());$('#rconf').hidden=true;save()};
@@ -643,7 +668,7 @@ const PIPS={1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[0,2],[2,0]
 function dieSvg(face,v,size,idle){const f=v==='r'?['#ff6a64','#c92a31']:v==='t'?['#3fcf8e','#13995a']:['#4b8fff','#1b55d6'],id='dg'+Math.random().toString(36).slice(2,7);
  return `<svg class="d ${idle||''}" width="${size}" height="${size}" viewBox="0 0 44 44"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset="1" stop-color="${f[1]}"/></linearGradient></defs><rect x="2" y="2" width="40" height="40" rx="10" fill="url(#${id})" stroke="rgba(0,0,0,.18)"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.6" fill="#fff"/>`).join('')}</svg>`}
 let rolling=false;
-function rndCard(v,w,tot,face,fresh,lv,iv,p,t,rd){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b>${rd&&rd.sig&&rd.kind==='ia'?`<div class="rch" title="Voto ponderado dos especialistas da SIC IA"><span class="b">Azul <strong>${Math.round(rd.pb*100)}%</strong></span><span class="r">Vermelho <strong>${100-Math.round(rd.pb*100)}%</strong></span><span class="g${rd.inv?' inv':''}">SIC IA${rd.inv?' ↺':''}</span></div>`:rd&&rd.sig?`<div class="rch" title="Quantos dos 3 gráficos derivados favorecem cada cor"><span class="b">Azul <strong>${rd.sc.b}/3</strong></span><span class="r">Vermelho <strong>${rd.sc.r}/3</strong></span><span class="g">GRÁFICOS</span></div>`:`<div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div>`}</div>${p?`<span class="rtag">${p}</span>`:''}</div>`}
+function rndCard(v,w,tot,face,fresh,lv,iv,p,t,rd,why){return `<div class="rcard ${v}"><span class="dwrap ${fresh?'land l'+lv:''}">${dieSvg(face,v,30,'i'+iv)}</span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio <svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${t?`<span class="tietag">+ Empate ${t}</span>`:''}</span><b class="rn">${labels[v]} <small>(${L[v]})</small></b>${rd&&rd.sig&&rd.kind==='ia'?`<div class="rch" title="Voto ponderado dos especialistas da SIC IA"><span class="b">Azul <strong>${Math.round(rd.pb*100)}%</strong></span><span class="r">Vermelho <strong>${100-Math.round(rd.pb*100)}%</strong></span><span class="g${rd.inv?' inv':''}">SIC IA${rd.inv?' ↺':''}</span></div>`:rd&&rd.sig?`<div class="rch" title="Quantos dos 3 gráficos derivados favorecem cada cor"><span class="b">Azul <strong>${rd.sc.b}/3</strong></span><span class="r">Vermelho <strong>${rd.sc.r}/3</strong></span><span class="g">GRÁFICOS</span></div>`:`<div class="rch"><span class="b">Azul <strong>${pct(w.b,tot)}</strong></span><span class="r">Vermelho <strong>${pct(w.r,tot)}</strong></span></div>`}</div>${p?`<span class="rtag">${p}</span>`:''}</div>${why||''}`}
 const FRASES={a:['Segue fluxo','Vai fluxo','Fluxo forte','Mantém ritmo','Siga tendência'],c:['Contra maré','Quebra padrão','Vira jogo'],n:['Sem tendência','Mesa neutra']};
 function frase(v,nt){const w=summarize(nt.slice(-10)),l=w.b>w.r?'b':w.r>w.b?'r':null,g=l?(l===v?'a':'c'):'n',L2=FRASES[g];return L2[Math.floor(Math.random()*L2.length)]}
 function tieSignal(){const a=records.filter(x=>x.game===key()).map(x=>x.v),n=a.length;if(n<12)return null;
@@ -670,16 +695,26 @@ function sfxClick(){const c=audio();if(!c)return;const t=c.currentTime+.005;sTon
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('#rndBtn'))return;sfxClick()},true);
 function setSound(on){SOUND=on;try{localStorage.setItem('sic_sound',on?'1':'0')}catch(e){}const b=$('#soundBtn');if(b){b.textContent=on?'🔊 Som ligado':'🔇 Som desligado';b.classList.toggle('off',!on)}if(on)audio()}
 const rnd=n=>Math.floor(Math.random()*n);
-document.addEventListener('click',e=>{if(!e.target.closest('#rndBtn')||rolling)return;
+function whyHtml(v,im,rr){const nm=labels[v];let lines=[],lvl='baixa';
+ if(im&&im.pred){const vs=im.votes.filter(Boolean),nv=vs.length,same=vs.filter(x=>x===im.raw).length;
+  if(im.inv){lines.push(`Os especialistas votaram ${labels[im.raw]} (${same} de ${nv}), mas a SIC IA acertou só ${im.recent.hits} dos últimos ${im.recent.n} votos. Por isso o modo contrário inverteu a escolha para ${nm}.`)}
+  else{lines.push(`${same} de ${nv} especialistas da SIC IA votaram ${nm}.`);const sh=same/nv;lvl=sh>=.7?'alta':sh>=.55?'média':'baixa'}
+  if(rr)lines.push(`Gráficos derivados: ${rr.sc[v]} de 3 favorecem ${nm}.`);
+  lines.push(`Teste no seu histórico: ${im.bt.hit} de ${im.bt.n} (${im.bt.n?Math.round(100*im.bt.hit/im.bt.n):0}%), ${iaVerdict(im.bt)}.`)}
+ else if(rr&&rr.sig){lines.push(`Poucos dados para a SIC IA. ${rr.sc[v]} de 3 gráficos derivados favorecem ${nm}.`);lvl=rr.sc[v]===3?'média':'baixa'}
+ else lines.push('Poucos dados: a escolha seguiu a frequência das últimas rodadas.');
+ return `<div class="rwhy"><div class="rwh"><b>Por que ${nm}?</b><span class="cl ${lvl}">Concordância ${lvl}</span></div><p>${lines.join(' ')}</p><p class="rwn">Isto explica a escolha, mas não indica um bom momento para apostar dinheiro: cada rodada é independente e a casa tem vantagem.</p></div>`}
+function doDraw(){if(rolling)return;
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
- if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd);sfxLand(rndLock.v,true);return}
- const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd};rolling=true;sfxRoll(dur,v);
+ if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd,rndLock.why);sfxLand(rndLock.v,true);return}
+ const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd,why:whyHtml(v,im,rr)};rolling=true;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);
- setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd)},dur)});
+ setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd,rndLock.why)},dur)}
+document.addEventListener('click',e=>{if(e.target.closest('#rndBtn'))doDraw()});
 
 const BCOL=[['#4b8fff','#1b55d6'],['#ff6a64','#c92a31'],['#3fcf8e','#13995a']];
 function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);return `<svg viewBox="0 0 44 44" width="24" height="24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="3" y="3" width="38" height="38" rx="9" fill="url(#${id})" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.8" fill="#fff"/>`).join('')}</svg>`}
@@ -692,6 +727,7 @@ function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);r
 document.querySelectorAll('.big').forEach(b=>{b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),650)});
  b.addEventListener('click',()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
 $('#soundBtn').onclick=()=>setSound(!SOUND);setSound(SOUND);
+$('#autoBtn').onclick=()=>setAuto(!autoMode);{const ab=$('#autoBtn');ab.classList.toggle('on',autoMode);ab.setAttribute('aria-pressed',autoMode)}
 renderNumPick();
 let entryOpen=false,iaOpen=false;
 
