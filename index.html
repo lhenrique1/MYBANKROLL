@@ -462,6 +462,57 @@ body{background:#cfe3fb!important}
 .npbar{display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,#3b78ea,#8a7cc9);margin-top:6px;transform-origin:left;animation:npbar 8s linear forwards}
 @keyframes npbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.npop,.npbar{animation:none}}
+.autoB,.autob{touch-action:manipulation}
+.autofloat{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(22,34,58,.94);color:#fff;font:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:9px 14px 9px 12px;border-radius:24px;box-shadow:0 6px 18px rgba(10,20,45,.4);cursor:pointer;backdrop-filter:blur(6px);touch-action:manipulation}
+.autofloat[hidden]{display:none}
+.autofloat i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:autop 1.6s ease-out infinite}
+.autofloat b{font-weight:800;color:#ffb4b0;padding-left:8px;border-left:1px solid rgba(255,255,255,.25)}
+.autofloat:active{transform:translateX(-50%) scale(.96)}
+@media (prefers-reduced-motion:reduce){.autofloat i{animation:none}}
+.nmw{display:flex;flex-direction:column;gap:7px}
+.nmlast,.nmc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.nmt,.nmh{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}.nmh b{color:var(--text);font-size:11px}
+.nmrow{display:flex;align-items:center;gap:3px;flex-wrap:nowrap;overflow:hidden}.nma{font-style:normal;font-size:10px;color:var(--muted)}
+.nmd{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}.nmd.b{background:#3b78ea}.nmd.r{background:#d4514f}.nmd.t{background:#34a56f}
+.nmm{font-size:10.5px;color:var(--muted);line-height:1.4}.nmm b{color:var(--text)}
+.nmchs{display:flex;gap:5px;margin:5px 0 6px;flex-wrap:wrap}.nmch{font-size:11px;font-weight:800;color:var(--text);background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:2px 9px}.nmch em{font-style:normal;font-weight:600;color:var(--muted);font-size:10px}
+.nmbar{display:flex;height:6px;border-radius:4px;overflow:hidden;background:#eef2f9}.nmbar i{display:block;height:100%}.nmbar i.b{background:#3b78ea}.nmbar i.t{background:#34a56f}.nmbar i.r{background:#d4514f}
+.nmlg{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;margin:3px 0 0}.ct{color:#12905a}
+.nmr{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:10px;color:var(--muted);line-height:1.4}.nmr b{color:var(--text)}
+.nhist{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;align-items:end;height:70px;margin:4px 0 7px}
+.nhb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;gap:2px}
+.nhb i{display:block;width:100%;background:linear-gradient(180deg,#8a7cc9,#6c5fa8);border-radius:4px 4px 0 0;min-height:2px}
+.nhb b{font-size:8.5px;color:var(--muted);font-weight:700;position:absolute;top:-1px;width:100%;text-align:center;display:none}.nhb span{font-size:9px;font-weight:700;color:var(--muted)}
+/* ===== explicações mais legíveis ===== */
+:root{--exp:#3c4f70}
+#iaPanel .iahead b{font-size:12.5px}
+#iaPanel .iahead span:not(.dot){font-size:11.5px;color:var(--exp);line-height:1.4}
+#iaPanel .ialg{font-size:11px}
+#iaPanel .iadet summary{font-size:10.5px;color:var(--exp)}
+#iaPanel .iat{font-size:9.5px}#iaPanel .iar{font-size:11.5px}#iaPanel .iah{font-size:10.5px}
+#iaPanel .iabt{font-size:11.5px;line-height:1.5;color:var(--exp)}#iaPanel .iabt b{color:var(--text)}
+#iaPanel .iainv,.iainv{font-size:11.5px;line-height:1.5;padding:7px 10px;color:#7a4d00}
+.rwhy{padding:9px 12px}
+.rwh b{font-size:12.5px}.rwh .cl{font-size:10px;padding:2px 9px}
+.rwhy p{font-size:11.5px;line-height:1.55;color:var(--exp)}
+.rwhy .rwn{font-size:11px;line-height:1.5;color:#7a4d00}
+.rcap{font-size:12px!important;line-height:1.5;color:var(--exp)}
+.cnote{font-size:11px!important;line-height:1.5;color:var(--exp)}
+.nmm{font-size:11.5px;color:var(--exp)}.nmm b{color:var(--text)}.nmr{font-size:11px;line-height:1.5;color:var(--exp)}
+.nmh,.nmt{font-size:10.5px}.nmlg{font-size:10.5px}
+.entry .notice{font-size:12px;line-height:1.5}
+.iaq{font-size:12.5px}.iaq span{font-size:11.5px;color:var(--exp)}
+.score summary{color:var(--text)}
+#scoreBody .ctitle b{font-size:12.5px}.cc .cm{font-size:10.5px;color:var(--exp)}
+/* ===== quadro "Por que esta cor?" bem visível ===== */
+.rwhy{background:#fff;border:1.5px solid #c9d6ec;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(30,60,120,.08)}
+.rwh{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rwh b{font-size:14px;letter-spacing:.3px}.rwh .cl{font-size:11px;padding:3px 10px}
+.rwl{display:flex;flex-direction:column;gap:6px}
+.rwhy p{font-size:13px;line-height:1.55;color:#22314d;margin:0}.rwhy p b{color:#0f1b33;font-weight:800}
+.rwhy .wc.b{color:#1f63d6}.rwhy .wc.r{color:#d02f35}
+.rwhy .rwn{margin-top:9px;padding:8px 10px;border-radius:8px;background:#fff6e5;border:0;border-left:3px solid #f0a93a;font-size:12.5px;line-height:1.5;font-style:normal;color:#6b4300}
+.rwhy .rwn b{color:#5a3700}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
 </style></head>
@@ -479,10 +530,11 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div id="iaPanel" hidden style="margin-top:10px"><div id="iaBox"></div></div></section>
 <section class="card span12 compact"><div class="mlabel">Histórico recente (mais novo primeiro)</div><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
 </section>
-<section class="card span12 compact" id="roads"><div class="rhead"><div class="mlabel" style="margin:0 0 0 2px">Gráficos</div><div class="tabs" id="rtabs"><button class="on" data-t="big">Big Road</button><button data-t="bead">Bolinhas</button><button data-t="der">Derivados</button></div></div>
+<section class="card span12 compact" id="roads"><div class="rhead"><div class="mlabel" style="margin:0 0 0 2px">Gráficos</div><div class="tabs" id="rtabs"><button class="on" data-t="big">Big Road</button><button data-t="bead">Bolinhas</button><button data-t="der">Derivados</button><button data-t="num">Nº</button></div></div>
 <div class="rpane" data-p="big"><div class="rbox" id="rBig"></div></div>
 <div class="rpane" data-p="bead" hidden><div class="bmode"><button class="on" data-m="l">Letras</button><button data-m="n">Números</button></div><div class="rbox" id="rBead"></div></div>
 <div class="rpane" data-p="der" hidden><div class="rlabel">Big Eye Boy</div><div class="rbox" id="rEye"></div><div class="rlabel">Small Road</div><div class="rbox" id="rSmall"></div><div class="rlabel">Cockroach</div><div class="rbox" id="rRoach"></div></div>
+<div class="rpane" data-p="num" hidden><div id="numBox"></div></div>
 <div class="small rcap" id="rcap">Azul e vermelho em colunas de sequência. Traço verde = empate.</div></section>
 <section class="card span12 dist"><h2>Distribuição do histórico completo</h2><div class="metrics">
 <div class="metric mb"><span class="ml" id="blueLabel">AZUL • P</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
@@ -505,6 +557,7 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <div class="rconf" id="rconf" hidden><p id="rconfTxt"></p><div class="actions grid2"><button class="btn danger solid" id="rconfYes">Sim, apagar</button><button class="btn" id="rconfNo">Cancelar</button></div></div></section>
 </div></main>
 <footer>MEGA ANALYSES v1.2 • Os dados ficam salvos neste navegador/dispositivo. Não é afiliado às plataformas de jogos.</footer>
+<button class="autofloat" id="autoFloat" type="button" hidden aria-label="Desligar o modo Auto"><i></i>Auto ligado <b>Desligar</b></button>
 <script>
 const $=s=>document.querySelector(s),KEY='sic_records_v1';
 let records=[];try{records=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x&&['b','r','t'].includes(x.v))}catch(e){}
@@ -551,7 +604,8 @@ document.addEventListener('click',e=>{const sk=e.target.closest('#npSkip');if(sk
 const numBucket=n=>n<=6?'L':n<=8?'M':'H';
 let autoMode=false,autoT=null;try{autoMode=localStorage.getItem('sic_auto')==='1'}catch(e){}
 function setAuto(on){autoMode=on;try{localStorage.setItem('sic_auto',on?'1':'0')}catch(e){}const b=$('#autoBtn');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
- if(on){if(!iaOpen){iaOpen=true;iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry();if(rndLock.k!==rndKey())doDraw()}else clearTimeout(autoT)}
+ if(on){if(!iaOpen){iaOpen=true;iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry();if(rndLock.k!==rndKey())doDraw(true)}else{clearTimeout(autoT);if(autoDrawing&&rolling){clearTimeout(drawT);clearInterval(drawI);rolling=false;autoDrawing=false;rndLock={k:null,v:null};sfxStop();const o=$('#rndOut');if(o)o.innerHTML=''}}
+ const af=$('#autoFloat');if(af)af.hidden=!on}
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
  records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual',n:null});showNumPick(records[records.length-1]);save();
  if(!bet&&$('#rndOut .rres'))$('#rndOut').innerHTML='';
@@ -559,7 +613,7 @@ function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?
   const pool=st==='win'?EMO_W:st==='lose'?EMO_L:['➖'],emo=pickNo(pool,st),ianim=st==='win'?'w'+Math.floor(Math.random()*4):st==='lose'?'l'+Math.floor(Math.random()*4):'';
   let fx='';if(st==='win'){const cs=['#3b78ea','#d4514f','#34a56f','#f5b83d'];for(let i=0;i<18;i++){const an=Math.random()*Math.PI*2,d=40+Math.random()*90;fx+=`<i class="cf" style="--dx:${Math.round(Math.cos(an)*d*1.6)}px;--dy:${Math.round(Math.sin(an)*d*.7-10)}px;--r:${Math.round(Math.random()*540-270)}deg;background:${cs[i%4]};animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`}}
   o.innerHTML=`<div class="rres ${st}">${fx}<span class="ri ${ianim}">${emo}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio ${dieSvg(fb,bet,16)}<strong>${labels[bet]}</strong></span><span>Saiu ${dieSvg(1+Math.floor(Math.random()*6),v,16)}<strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}
- if(autoMode){clearTimeout(autoT);autoT=setTimeout(()=>{if(autoMode&&!rolling)doDraw()},bet?2800:1000)}}
+ if(autoMode){clearTimeout(autoT);autoT=setTimeout(()=>{if(autoMode&&!rolling)doDraw(true)},bet?2800:1000)}}
 function draw(){const c=$('#canvas');if(!img)return;c.width=off.width;c.height=off.height;const x=c.getContext('2d');x.drawImage(off,0,0);
  if(rect&&rect.w>0){x.strokeStyle='#ffd166';x.lineWidth=3;x.strokeRect(rect.x,rect.y,rect.w,rect.h);x.fillStyle='#ffd16622';x.fillRect(rect.x,rect.y,rect.w,rect.h)}}
 function load(f){const u=URL.createObjectURL(f),im=new Image();
@@ -681,12 +735,14 @@ function audio(){if(!SOUND)return null;try{if(!AC){AC=new(window.AudioContext||w
  if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function sNoise(t,dur,vol,f,q,type){const s=AC.createBufferSource();s.buffer=NB;const fl=AC.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q||1;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(MG);s.start(t,Math.random()*.3,dur+.02)}
 function sTone(t,f,dur,vol,type,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MG);o.start(t);o.stop(t+dur+.05)}
+let sfxLandT=null;
+function sfxStop(){clearTimeout(sfxLandT);if(MG){MG.gain.cancelScheduledValues(0);MG.gain.value=0;setTimeout(()=>{MG.gain.value=.3},80)}}
 function sfxRoll(ms,v){const c=audio();if(!c)return;const t0=c.currentTime+.02,D=ms/1000,k=Math.floor(Math.random()*4);let t=0,gap;
  if(k===0){gap=.05;while(t<D-.15){sNoise(t0+t,.05,.55*(1-t/D*.5),2500+Math.random()*3000,2);t+=gap;gap*=1.07}}
  else if(k===1){gap=.085;let i=0;while(t<D-.15){sNoise(t0+t,.07,i++%2?.3:.5,7000,.7,'highpass');t+=gap}}
  else if(k===2){gap=.17;while(t<D-.15){sTone(t0+t,170,.1,.55,'sine',60);sNoise(t0+t,.03,.25,1500,1);t+=gap;gap*=.93}}
  else{gap=.07;while(t<D-.15){sTone(t0+t,700+Math.random()*900,.05,.09,'square');t+=gap}}
- setTimeout(()=>sfxLand(v),ms)}
+ sfxLandT=setTimeout(()=>sfxLand(v),ms)}
 function sfxLand(v,soft){const c=audio();if(!c)return;const t=c.currentTime+.01,m=soft?.6:1;
  sTone(t,150,.12,.5*m,'sine',55);sNoise(t,.04,.3*m,1800,1);
  if(v==='b'){sTone(t+.06,880,.4,.32*m,'triangle');sTone(t+.2,1320,.55,.28*m,'triangle');sNoise(t+.2,.15,.06*m,9000,.8,'highpass')}
@@ -695,26 +751,26 @@ function sfxClick(){const c=audio();if(!c)return;const t=c.currentTime+.005;sTon
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('#rndBtn'))return;sfxClick()},true);
 function setSound(on){SOUND=on;try{localStorage.setItem('sic_sound',on?'1':'0')}catch(e){}const b=$('#soundBtn');if(b){b.textContent=on?'🔊 Som ligado':'🔇 Som desligado';b.classList.toggle('off',!on)}if(on)audio()}
 const rnd=n=>Math.floor(Math.random()*n);
-function whyHtml(v,im,rr){const nm=labels[v];let lines=[],lvl='baixa';
+function whyHtml(v,im,rr){const nm=labels[v],cb=c=>`<b class="wc ${c}">${labels[c]}</b>`,me=cb(v);let lines=[],lvl='baixa';
  if(im&&im.pred){const vs=im.votes.filter(Boolean),nv=vs.length,same=vs.filter(x=>x===im.raw).length;
-  if(im.inv){lines.push(`Os especialistas votaram ${labels[im.raw]} (${same} de ${nv}), mas a SIC IA acertou só ${im.recent.hits} dos últimos ${im.recent.n} votos. Por isso o modo contrário inverteu a escolha para ${nm}.`)}
-  else{lines.push(`${same} de ${nv} especialistas da SIC IA votaram ${nm}.`);const sh=same/nv;lvl=sh>=.7?'alta':sh>=.55?'média':'baixa'}
-  if(rr)lines.push(`Gráficos derivados: ${rr.sc[v]} de 3 favorecem ${nm}.`);
-  lines.push(`Teste no seu histórico: ${im.bt.hit} de ${im.bt.n} (${im.bt.n?Math.round(100*im.bt.hit/im.bt.n):0}%), ${iaVerdict(im.bt)}.`)}
- else if(rr&&rr.sig){lines.push(`Poucos dados para a SIC IA. ${rr.sc[v]} de 3 gráficos derivados favorecem ${nm}.`);lvl=rr.sc[v]===3?'média':'baixa'}
- else lines.push('Poucos dados: a escolha seguiu a frequência das últimas rodadas.');
- return `<div class="rwhy"><div class="rwh"><b>Por que ${nm}?</b><span class="cl ${lvl}">Concordância ${lvl}</span></div><p>${lines.join(' ')}</p><p class="rwn">Isto explica a escolha, mas não indica um bom momento para apostar dinheiro: cada rodada é independente e a casa tem vantagem.</p></div>`}
-function doDraw(){if(rolling)return;
+  if(im.inv){lines.push(`Os especialistas votaram ${cb(im.raw)} (<b>${same} de ${nv}</b>), mas a SIC IA acertou só <b>${im.recent.hits} dos últimos ${im.recent.n}</b> votos. Por isso o <b>modo contrário</b> inverteu a escolha para ${me}.`)}
+  else{lines.push(`<b>${same} de ${nv}</b> especialistas da SIC IA votaram ${me}.`);const sh=same/nv;lvl=sh>=.7?'alta':sh>=.55?'média':'baixa'}
+  if(rr)lines.push(`Gráficos derivados: <b>${rr.sc[v]} de 3</b> favorecem ${me}.`);
+  lines.push(`Teste no seu histórico: <b>${im.bt.hit} de ${im.bt.n}</b> (${im.bt.n?Math.round(100*im.bt.hit/im.bt.n):0}%), <b>${iaVerdict(im.bt)}</b>.`)}
+ else if(rr&&rr.sig){lines.push(`Poucos dados para a SIC IA. <b>${rr.sc[v]} de 3</b> gráficos derivados favorecem ${me}.`);lvl=rr.sc[v]===3?'média':'baixa'}
+ else lines.push('Poucos dados: a escolha seguiu a <b>frequência das últimas rodadas</b>.');
+ return `<div class="rwhy"><div class="rwh"><b>Por que ${nm}?</b><span class="cl ${lvl}">Concordância ${lvl}</span></div><div class="rwl">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="rwn">Isto explica a escolha, mas <b>não indica um bom momento para apostar dinheiro</b>: cada rodada é independente e a casa tem vantagem.</p></div>`}
+function doDraw(fromAuto){if(rolling)return;
  const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
  const k=rndKey(),locked=rndLock.k===k;
  if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd,rndLock.why);sfxLand(rndLock.v,true);return}
- const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd,why:whyHtml(v,im,rr)};rolling=true;sfxRoll(dur,v);
+ const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd,why:whyHtml(v,im,rr)};rolling=true;autoDrawing=!!fromAuto;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
- tick();const iid=setInterval(tick,120);
- setTimeout(()=>{clearInterval(iid);rolling=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd,rndLock.why)},dur)}
-document.addEventListener('click',e=>{if(e.target.closest('#rndBtn'))doDraw()});
+ tick();const iid=setInterval(tick,120);drawI=iid;
+ drawT=setTimeout(()=>{clearInterval(iid);rolling=false;autoDrawing=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd,rndLock.why)},dur)}
+document.addEventListener('click',e=>{if(e.target.closest('#rndBtn'))doDraw(false)});
 
 const BCOL=[['#4b8fff','#1b55d6'],['#ff6a64','#c92a31'],['#3fcf8e','#13995a']];
 function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);return `<svg viewBox="0 0 44 44" width="24" height="24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect x="3" y="3" width="38" height="38" rx="9" fill="url(#${id})" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${PIPS[face].map(p=>`<circle cx="${11+p[0]*11}" cy="${11+p[1]*11}" r="3.8" fill="#fff"/>`).join('')}</svg>`}
@@ -727,7 +783,7 @@ function btnDieSvg(face,c){const id='bd'+Math.random().toString(36).slice(2,6);r
 document.querySelectorAll('.big').forEach(b=>{b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),650)});
  b.addEventListener('click',()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})});
 $('#soundBtn').onclick=()=>setSound(!SOUND);setSound(SOUND);
-$('#autoBtn').onclick=()=>setAuto(!autoMode);{const ab=$('#autoBtn');ab.classList.toggle('on',autoMode);ab.setAttribute('aria-pressed',autoMode)}
+$('#autoBtn').onclick=()=>setAuto(!autoMode);$('#autoFloat').onclick=()=>setAuto(false);{const ab=$('#autoBtn');ab.classList.toggle('on',autoMode);ab.setAttribute('aria-pressed',autoMode);$('#autoFloat').hidden=!autoMode}
 renderNumPick();
 let entryOpen=false,iaOpen=false;
 
@@ -749,7 +805,7 @@ function roadSvg(pos,cell,minCols,draw){const mx=Math.max(minCols-1,...pos.map(p
 function setRoad(id,html){const b=$(id);if(!b)return;b.innerHTML=html;b.scrollLeft=b.scrollWidth}
 let beadNum=false;try{beadNum=localStorage.getItem('sic_bead_mode')==='n'}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('.bmode button');if(!b)return;beadNum=b.dataset.m==='n';try{localStorage.setItem('sic_bead_mode',beadNum?'n':'l')}catch(x){}renderRoads()});
-function renderRoads(){document.querySelectorAll('.bmode button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='n')===beadNum));
+function renderRoads(){{const np=document.querySelector('.rpane[data-p="num"]');if(np&&!np.hidden)renderNums()}document.querySelectorAll('.bmode button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='n')===beadNum));
  const rs=records.filter(x=>x.game===key()),a=rs.map(x=>x.v),col=c=>c==='b'?CB:CR;
  // bead plate
  {const cell=22,items=a.map((v,i)=>({v,n:rs[i].n,x:Math.floor(i/6),y:i%6})),mx=Math.max(14,...items.map(p=>p.x)),w=(mx+1)*cell,h=6*cell;let g='';
@@ -764,13 +820,19 @@ function renderRoads(){document.querySelectorAll('.bmode button').forEach(b=>b.c
   setRoad(id,roadSvg(dp,cell,30,(p)=>{const it=d[dp.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2,c=col(it.c);
    return kind==='o'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.32}" fill="none" stroke="${c}" stroke-width="1.6"/>`:kind==='d'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.3}" fill="${c}"/>`:`<line x1="${p.x*cell+2}" y1="${p.y*cell+cell-2}" x2="${p.x*cell+cell-2}" y2="${p.y*cell+2}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`}))};
  mk(1,'#rEye','o');mk(2,'#rSmall','d');mk(3,'#rRoach','s')}
-const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita. Troque entre Letras e Números acima.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
+const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita. Troque entre Letras e Números acima.',num:'Números que saíram, o que veio depois deles e se as sequências de números se repetiram.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
 document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(!b)return;const t=b.dataset.t;
  document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.rpane').forEach(p=>{p.hidden=p.dataset.p!==t;if(!p.hidden)p.querySelectorAll('.rbox').forEach(r=>r.scrollLeft=r.scrollWidth)});
- $('#rcap').textContent=RCAP[t]});
+ $('#rcap').textContent=RCAP[t];if(t==='num')renderNums()});
 
-const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio','Nº faixa','Nº exato'];
+function numNext(a,nm,p,order){if(!nm||p<order-1)return null;const ctx=[];for(let j=p-order+1;j<=p;j++){if(!nm[j])return null;ctx.push(nm[j])}
+ const c={b:0,r:0,t:0},nums={};let cases=0;
+ for(let i=order-1;i<p;i++){let ok=true;for(let j=0;j<order;j++){if(nm[i-order+1+j]!==ctx[j]){ok=false;break}}if(!ok)continue;cases++;c[a[i+1]]++;const x=nm[i+1];if(x)nums[x]=(nums[x]||0)+1}
+ return{ctx,cases,c,nums}}
+function numVote(st){return st&&st.c.b+st.c.r>=2&&st.c.b!==st.c.r?(st.c.b>st.c.r?'b':'r'):null}
+function numRuleTest(a,nm,order){let n=0,hit=0;for(let p=order-1;p<a.length-1;p++){if(a[p+1]==='t')continue;const v=numVote(numNext(a,nm,p,order));if(!v)continue;n++;if(v===a[p+1])hit++}return{n,hit,z:n?(hit-n/2)/Math.sqrt(n/4):0}}
+const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio','Nº faixa','Nº exato','Nº sequência'];
 let iaCache={k:'',v:null},iaDet=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('iadet'))iaDet=e.target.open},true);
 function iaExperts(a,nm){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]||null,vt=[],rs=roadSignal(a);
  [0,1,2].forEach(i=>{let v=null;if(rs){const e=rs.rows[i].ent;if(e.b==='r'&&e.r!=='r')v='b';else if(e.r==='r'&&e.b!=='r')v='r'}vt.push(v)});
@@ -782,6 +844,7 @@ function iaExperts(a,nm){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]|
  {const p=a.length-1,num=nm&&nm[p];let bv=null,ev=null;if(num){const cb={b:0,r:0},ce={b:0,r:0};for(let i=0;i<p;i++){const x=nm[i];if(!x||a[i+1]==='t')continue;if(numBucket(x)===numBucket(num))cb[a[i+1]]++;if(x===num)ce[a[i+1]]++}
   if(cb.b+cb.r>=3&&cb.b!==cb.r)bv=cb.b>cb.r?'b':'r';if(ce.b+ce.r>=3&&ce.b!==ce.r)ev=ce.b>ce.r?'b':'r'}
   vt.push(bv);vt.push(ev)}
+ vt.push(nm?numVote(numNext(a,nm,a.length-1,2)):null);
  return vt}
 function iaModel(a,nm){nm=nm||a.map(()=>null);const key=a.join('')+'|'+nm.join(',');if(iaCache.k===key)return iaCache.v;
  if(a.filter(v=>v!=='t').length<12){iaCache={k:key,v:null};return null}
@@ -809,6 +872,24 @@ function renderIA(){const box=$('#iaBox');if(!box)return;
  if(fr){iaFresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const bb=box.querySelector('.iabar i.b'),rr=box.querySelector('.iabar i.r');if(bb){bb.style.width=pb+'%';rr.style.width=(100-pb)+'%'}}));
   box.querySelectorAll('.cu').forEach(el=>{const t=+el.dataset.v,t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/750),e=1-Math.pow(1-p,3);el.textContent=Math.round(50+(t-50)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}
 
+function renderNums(){const box=$('#numBox');if(!box)return;const rg=records.filter(x=>x.game===key()),a=rg.map(x=>x.v),nm=rg.map(x=>x.n||null),withN=nm.filter(Boolean).length;
+ if(withN<8){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 8 resultados com número (toque em P, T ou B e escolha o número) para analisar os números.</div>';return}
+ const p=a.length-1,dot=(v,n)=>`<span class="nmd ${v}">${n||'·'}</span>`,lastChips=a.slice(-5).map((v,i,arr)=>dot(v,nm[a.length-arr.length+i])).join('<i class="nma">→</i>');
+ const col={b:'Azul',r:'Vermelho',t:'Empate'};
+ const card=(order)=>{const st=numNext(a,nm,p,order),rt=numRuleTest(a,nm,order);const head=st?(order===1?`Depois do <b>${st.ctx[0]}</b>`:`Depois de <b>${st.ctx.join(' → ')}</b>`):(order===1?'Depois do último número':'Depois dos 2 últimos números');
+  if(!st)return `<div class="nmc"><div class="nmh">${head}</div><div class="nmm">Último resultado sem número.</div></div>`;
+  const tot=st.cases,top=Object.entries(st.nums).sort((x,y)=>y[1]-x[1]).slice(0,3),dec=st.c.b+st.c.r;
+  const chips=top.length?top.map(([n,c])=>`<span class="nmch">${n} <em>×${c}</em></span>`).join(''):'<span class="nmm">—</span>';
+  const bar=tot?`<div class="nmbar"><i class="b" style="width:${100*st.c.b/tot}%"></i><i class="t" style="width:${100*st.c.t/tot}%"></i><i class="r" style="width:${100*st.c.r/tot}%"></i></div><div class="nmlg"><span class="cb">Azul ${st.c.b}</span><span class="ct">Empate ${st.c.t}</span><span class="cr">Vermelho ${st.c.r}</span></div>`:'';
+  const body=tot?`<div class="nmm">Já apareceu <b>${tot}</b> ${tot===1?'vez':'vezes'}. O que veio em seguida:</div><div class="nmchs">${chips}</div>${bar}`:`<div class="nmm">Esse padrão ainda não tinha aparecido antes.</div>`;
+  const rule=rt.n>=5?`<div class="nmr">Regra "repetir a cor que mais veio depois": <b>${rt.hit} de ${rt.n}</b> (${Math.round(100*rt.hit/rt.n)}%) • <b>${iaVerdict({n:rt.n,z:rt.z})}</b></div>`:`<div class="nmr">Poucos casos para testar se esse padrão se repete.</div>`;
+  return `<div class="nmc"><div class="nmh">${head}</div>${body}${rule}</div>`};
+ const cnt={};for(let n=2;n<=12;n++)cnt[n]=0;nm.forEach(x=>{if(x)cnt[x]++});const mx=Math.max(1,...Object.values(cnt));
+ const hist=Object.entries(cnt).map(([n,c])=>`<div class="nhb"><i style="height:${Math.round(100*c/mx)}%"></i><b>${c||''}</b><span>${n}</span></div>`).join('');
+ const l10=nm.slice(-10).filter(Boolean),avg=l10.length?(l10.reduce((x,y)=>x+y,0)/l10.length).toFixed(1):'—',bk={L:0,M:0,H:0};l10.forEach(x=>bk[numBucket(x)]++);
+ box.innerHTML=`<div class="nmw"><div class="nmlast"><span class="nmt">Últimos números</span><div class="nmrow">${lastChips}</div></div>${card(2)}${card(1)}
+ <div class="nmc"><div class="nmh">Números que mais saíram</div><div class="nhist">${hist}</div><div class="nmm">Média dos últimos ${l10.length}: <b>${avg}</b> • baixos (2 a 6): <b>${bk.L}</b> • médios (7 e 8): <b>${bk.M}</b> • altos (9 a 12): <b>${bk.H}</b></div></div>
+ <div class="cnote">Padrões de números do passado não mudam a chance do próximo resultado. O teste acima mostra se eles ajudaram no seu histórico.</div></div>`}
 function renderScore(){
  const bets=records.filter(x=>x.game===key()&&x.bet),hit=bets.filter(x=>x.bet===x.v).length,neu=bets.filter(x=>x.v==='t'&&x.bet!=='t').length,miss=bets.length-hit-neu,dec=hit+miss;
  const res=bets.map(x=>x.bet===x.v?'w':x.v==='t'?'t':'l');
