@@ -600,7 +600,7 @@ let pendingRec=null,npT=null;
 function hideNumPick(){clearTimeout(npT);pendingRec=null;const p=$('#npop');if(p)p.hidden=true}
 function renderNumPick(){const el=$('#numpick');if(!el||el.children.length)return;for(let n=2;n<=12;n++){const b=document.createElement('button');b.type='button';b.className='nc';b.dataset.n=n;b.textContent=n;el.appendChild(b)}}
 function showNumPick(rec){pendingRec=rec;renderNumPick();const p=$('#npop');if(!p)return;p.querySelectorAll('.nc').forEach(x=>x.classList.remove('on'));p.hidden=false;const bar=p.querySelector('.npbar');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';clearTimeout(npT);npT=setTimeout(hideNumPick,8000)}
-document.addEventListener('click',e=>{const sk=e.target.closest('#npSkip');if(sk){hideNumPick();return}const b=e.target.closest('#numpick .nc');if(!b||!pendingRec)return;pendingRec.n=+b.dataset.n;b.classList.add('on');clearTimeout(npT);npT=setTimeout(hideNumPick,220);save()});
+document.addEventListener('click',e=>{const sk=e.target.closest('#npSkip');if(sk){hideNumPick();return}const b=e.target.closest('#numpick .nc');if(!b||!pendingRec)return;pendingRec.n=+b.dataset.n;b.classList.add('on');clearTimeout(npT);npT=setTimeout(hideNumPick,220);save();if(rndLock.k===rndKey()){if(rolling){clearTimeout(drawT);clearInterval(drawI);rolling=false;sfxStop()}rndLock={k:null,v:null};doDraw(autoMode)}});
 const numBucket=n=>n<=6?'L':n<=8?'M':'H';
 let autoMode=false,autoT=null;try{autoMode=localStorage.getItem('sic_auto')==='1'}catch(e){}
 function setAuto(on){autoMode=on;try{localStorage.setItem('sic_auto',on?'1':'0')}catch(e){}const b=$('#autoBtn');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
@@ -751,25 +751,20 @@ function sfxClick(){const c=audio();if(!c)return;const t=c.currentTime+.005;sTon
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('#rndBtn'))return;sfxClick()},true);
 function setSound(on){SOUND=on;try{localStorage.setItem('sic_sound',on?'1':'0')}catch(e){}const b=$('#soundBtn');if(b){b.textContent=on?'🔊 Som ligado':'🔇 Som desligado';b.classList.toggle('off',!on)}if(on)audio()}
 const rnd=n=>Math.floor(Math.random()*n);
-function whyHtml(v,im,rr){const nm=labels[v],cb=c=>`<b class="wc ${c}">${labels[c]}</b>`,me=cb(v);let lines=[],lvl='baixa';
- if(im&&im.pred){const vs=im.votes.filter(Boolean),nv=vs.length,same=vs.filter(x=>x===im.raw).length;
-  if(im.inv){lines.push(`Os especialistas votaram ${cb(im.raw)} (<b>${same} de ${nv}</b>), mas a SIC IA acertou só <b>${im.recent.hits} dos últimos ${im.recent.n}</b> votos. Por isso o <b>modo contrário</b> inverteu a escolha para ${me}.`)}
-  else{lines.push(`<b>${same} de ${nv}</b> especialistas da SIC IA votaram ${me}.`);const sh=same/nv;lvl=sh>=.7?'alta':sh>=.55?'média':'baixa'}
-  if(rr)lines.push(`Gráficos derivados: <b>${rr.sc[v]} de 3</b> favorecem ${me}.`);
-  lines.push(`Teste no seu histórico: <b>${im.bt.hit} de ${im.bt.n}</b> (${im.bt.n?Math.round(100*im.bt.hit/im.bt.n):0}%), <b>${iaVerdict(im.bt)}</b>.`)}
- else if(rr&&rr.sig){lines.push(`Poucos dados para a SIC IA. <b>${rr.sc[v]} de 3</b> gráficos derivados favorecem ${me}.`);lvl=rr.sc[v]===3?'média':'baixa'}
- else lines.push('Poucos dados: a escolha seguiu a <b>frequência das últimas rodadas</b>.');
- return `<div class="rwhy"><div class="rwh"><b>Por que ${nm}?</b><span class="cl ${lvl}">Concordância ${lvl}</span></div><div class="rwl">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="rwn">Isto explica a escolha, mas <b>não indica um bom momento para apostar dinheiro</b>: cada rodada é independente e a casa tem vantagem.</p></div>`}
+function whyHtml(m){const lines=['SINAL: <b>'+sigTxt(m.pred)+'</b>','EMPATE: '+tieTxt(m.tie),'GATILHO: '+m.gat,'GESTÃO: '+m.gest];
+ return `<div class="rwhy"><div class="rwh"><b>${m.pred?'Por que '+labels[m.pred]+'?':'Por que aguardar?'}</b></div><div class="rwl">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="rwn">Isto explica a regra usada, mas <b>não indica um bom momento para apostar dinheiro</b>: cada rodada é independente e a casa tem vantagem. Gale aumenta a perda.</p></div>`}
 function doDraw(fromAuto){if(rolling)return;
- const nt=records.filter(x=>x.game===key()&&x.v!=='t').map(x=>x.v).slice(-20),w=summarize(nt),tot=w.b+w.r,o=$('#rndOut');
+ const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),nm=rg.map(x=>x.n||null),w=summarize(aa.slice(-50)),tot=Math.min(50,aa.length),o=$('#rndOut');
  if(!tot){o.textContent='Registre resultados para sortear.';return}
- const k=rndKey(),locked=rndLock.k===k;
- if(locked){o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,rndLock.rd,rndLock.why);sfxLand(rndLock.v,true);return}
- const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),im=iaModel(aa,rg.map(x=>x.n||null)),rr=roadSignal(aa),rd=(im&&im.pred)?{kind:'ia',sig:im.pred,pb:im.pb,inv:im.inv}:(rr&&rr.sig?{kind:'road',sig:rr.sig,sc:rr.sc}:null),v=rd?rd.sig:(Math.random()*tot<w.b?'b':'r'),f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:(rd&&rd.inv)?'Modo contrário':frase(v,nt),t:tieSignal(),rd,why:whyHtml(v,im,rr)};rolling=true;autoDrawing=!!fromAuto;sfxRoll(dur,v);
+ const k=rndKey();
+ if(rndLock.k===k){if(!rndLock.v){o.innerHTML=rndLock.why;return}o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,null,rndLock.why);sfxLand(rndLock.v,true);return}
+ const m=rulesSignal(aa,nm),v=m.pred,why=whyHtml(m);
+ if(!v){rndLock={k,v:null,why};o.innerHTML=why;return}
+ const f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:m.gat.split(/[:+]/)[0].trim(),t:m.tie.length?'cobrir':null,why};rolling=true;autoDrawing=!!fromAuto;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);drawI=iid;
- drawT=setTimeout(()=>{clearInterval(iid);rolling=false;autoDrawing=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,rndLock.rd,rndLock.why)},dur)}
+ drawT=setTimeout(()=>{clearInterval(iid);rolling=false;autoDrawing=false;if(rndLock.k===rndKey())o.innerHTML=rndCard(v,w,tot,f,true,lv,iv,rndLock.p,rndLock.t,null,rndLock.why)},dur)}
 document.addEventListener('click',e=>{if(e.target.closest('#rndBtn'))doDraw(false)});
 
 const BCOL=[['#4b8fff','#1b55d6'],['#ff6a64','#c92a31'],['#3fcf8e','#13995a']];
@@ -820,7 +815,7 @@ function renderRoads(){{const np=document.querySelector('.rpane[data-p="num"]');
   setRoad(id,roadSvg(dp,cell,30,(p)=>{const it=d[dp.indexOf(p)],cx=p.x*cell+cell/2,cy=p.y*cell+cell/2,c=col(it.c);
    return kind==='o'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.32}" fill="none" stroke="${c}" stroke-width="1.6"/>`:kind==='d'?`<circle cx="${cx}" cy="${cy}" r="${cell*0.3}" fill="${c}"/>`:`<line x1="${p.x*cell+2}" y1="${p.y*cell+cell-2}" x2="${p.x*cell+cell-2}" y2="${p.y*cell+2}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`}))};
  mk(1,'#rEye','o');mk(2,'#rSmall','d');mk(3,'#rRoach','s')}
-const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita. Troque entre Letras e Números acima.',num:'Números que saíram, o que veio depois deles e se as sequências de números se repetiram.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA local: 8 especialistas votam e os que erram perdem peso. Aprende só com o seu histórico.'};
+const RCAP={big:'Azul e vermelho em colunas de sequência. Traço verde = empate.',bead:'Todos os resultados em ordem, de cima para baixo e da esquerda para a direita. Troque entre Letras e Números acima.',num:'Números que saíram, o que veio depois deles e se as sequências de números se repetiram.',der:'Vermelho = o padrão se repete • Azul = o padrão quebra. Eye (círculos), Small (pontos), Cockroach (traços).',ia:'SIC IA: aplica as regras de tendência, bolinhas, números, surf, quebra e empate. Sem padrão claro ou com conflito, manda aguardar.'};
 document.addEventListener('click',e=>{const b=e.target.closest('#rtabs button');if(!b)return;const t=b.dataset.t;
  document.querySelectorAll('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.rpane').forEach(p=>{p.hidden=p.dataset.p!==t;if(!p.hidden)p.querySelectorAll('.rbox').forEach(r=>r.scrollLeft=r.scrollWidth)});
@@ -832,41 +827,78 @@ function numNext(a,nm,p,order){if(!nm||p<order-1)return null;const ctx=[];for(le
  return{ctx,cases,c,nums}}
 function numVote(st){return st&&st.c.b+st.c.r>=2&&st.c.b!==st.c.r?(st.c.b>st.c.r?'b':'r'):null}
 function numRuleTest(a,nm,order){let n=0,hit=0;for(let p=order-1;p<a.length-1;p++){if(a[p+1]==='t')continue;const v=numVote(numNext(a,nm,p,order));if(!v)continue;n++;if(v===a[p+1])hit++}return{n,hit,z:n?(hit-n/2)/Math.sqrt(n/4):0}}
-const IA_NAMES=['Big Eye Boy','Small Road','Cockroach','Tendência','Reversão','Memória','Maré','Equilíbrio','Nº faixa','Nº exato','Nº sequência'];
+const IA_NAMES=['Tendência %','Cópia (bolinhas)','Espelhamento','Surf','Quebra longa','Rotação','Puxada de número','Números iguais'];
 let iaCache={k:'',v:null},iaDet=false;document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('iadet'))iaDet=e.target.open},true);
-function iaExperts(a,nm){const nt=a.filter(v=>v!=='t'),n=nt.length,last=nt[n-1]||null,vt=[],rs=roadSignal(a);
- [0,1,2].forEach(i=>{let v=null;if(rs){const e=rs.rows[i].ent;if(e.b==='r'&&e.r!=='r')v='b';else if(e.r==='r'&&e.b!=='r')v='r'}vt.push(v)});
- vt.push(last);vt.push(last?(last==='b'?'r':'b'):null);
- let mv=null;for(let k=3;k>=1&&!mv;k--){if(n<=k+3)continue;const ctx=nt.slice(n-k).join(''),c={b:0,r:0};for(let i=k;i<n;i++){if(nt.slice(i-k,i).join('')===ctx)c[nt[i]]++}if(c.b+c.r>=3&&c.b!==c.r)mv=c.b>c.r?'b':'r'}
- vt.push(mv);
- const w=nt.slice(-20),wb=w.filter(v=>v==='b').length,wr=w.length-wb;
- vt.push(wb===wr?null:(wb>wr?'b':'r'));vt.push(wb===wr?null:(wb>wr?'r':'b'));
- {const p=a.length-1,num=nm&&nm[p];let bv=null,ev=null;if(num){const cb={b:0,r:0},ce={b:0,r:0};for(let i=0;i<p;i++){const x=nm[i];if(!x||a[i+1]==='t')continue;if(numBucket(x)===numBucket(num))cb[a[i+1]]++;if(x===num)ce[a[i+1]]++}
-  if(cb.b+cb.r>=3&&cb.b!==cb.r)bv=cb.b>cb.r?'b':'r';if(ce.b+ce.r>=3&&ce.b!==ce.r)ev=ce.b>ce.r?'b':'r'}
-  vt.push(bv);vt.push(ev)}
- vt.push(nm?numVote(numNext(a,nm,a.length-1,2)):null);
- return vt}
+const opp=c=>c==='b'?'r':'b';
+function tieRule(a,nm){const why=[],n=a.length;if(!n)return why;
+ const br=bigRoad(a),c=br.cols;
+ if(a[n-1]==='t')why.push('duplo empate, ficha baixa');
+ if(c.length&&c[c.length-1].length>=5)why.push('sequência longa');
+ if(c.length>=3&&c.slice(-3).every(col=>col.every(x=>!x.t)))why.push('3 colunas sem empate');
+ const i=n-1,row=i%6,x=nm[i];
+ if(x){[[1,row>=1,row>=2],[6,i>=6,i>=12],[7,row>=1&&i>=7,row>=2&&i>=14],[5,row<=4&&i>=5,row<=3&&i>=10]].forEach(([s,ok1,ok2])=>{const y=ok1?nm[i-s]:null;if(!y)return;
+   if(y===x)why.push('números iguais '+x+'-'+x);else if(x-y===1){const z=ok2?nm[i-2*s]:null;why.push('crescente '+(z===y-1?z+'-':'')+y+'-'+x)}})}
+ return [...new Set(why)]}
+function rulesSignal(a,nm){
+ const nt=a.filter(v=>v!=='t'),win=summarize(a.slice(-50)),tn=Math.min(50,a.length);
+ const votes=IA_NAMES.map(()=>null),out={votes,pred:null,gat:'',gest:'—',tie:tieRule(a,nm),diff:0};
+ if(nt.length<8){out.gat='Poucos dados: registre pelo menos 8 resultados sem contar empates';return out}
+ const diff=Math.round(100*(win.b-win.r)/tn),dom=Math.abs(diff)>=10?(diff>0?'b':'r'):null;out.diff=diff;votes[0]=dom;
+ const L=bigRoad(a).cols.map(c=>c.length),m=L.length,cur=L[m-1],done=L.slice(0,-1),d=done.length,last=nt[nt.length-1],go=t=>cur<t?last:cur===t?opp(last):null;
+ /* cópia direta: as 2 últimas colunas fechadas já apareceram antes */
+ if(d>=3)for(let i=d-3;i>=0;i--)if(done[i]===done[d-2]&&done[i+1]===done[d-1]){votes[1]=go(done[i+2]);break}
+ /* cópia invertida: X-Y virando Y-X */
+ if(!votes[1]&&d>=3){const [x,y,z]=done.slice(-3);if(y===z&&x!==y)votes[1]=go(x)}
+ if(!votes[1]&&d>=2){const [x,y]=done.slice(-2);if(x!==y&&x>1&&y>1)votes[1]=go(y)}
+ /* espelhamento: duplos 2-2-2 e escadinhas */
+ if(d>=2&&done[d-1]===2&&done[d-2]===2)votes[2]=go(2);
+ else if(d>=3){const s=done[d-1]-done[d-2];if(Math.abs(s)===1&&done[d-2]-done[d-3]===s&&done[d-1]+s>0)votes[2]=go(done[d-1]+s)}
+ /* surf: o padrão quebrou continuando na mesma cor */
+ let surfN=0;if(d>=2&&done[d-1]===done[d-2]){const k=done[d-1];if((k>=2||(d>=3&&done[d-3]===1))&&cur>k){surfN=k;votes[3]=last}}
+ if(!surfN&&(cur===5||cur===6))votes[4]=opp(last);
+ /* rotação: cor atrasada dando sinal de retorno */
+ const r20=summarize(nt.slice(-20));if(nt.length>=20&&!dom&&cur===2&&(last==='b'?r20.b:r20.r)<=7)votes[5]=last;
+ /* números */
+ const p=a.length-1,x=nm[p];
+ if(x){const rel=[];for(let i=p-1;i>=0&&rel.length<3;i--)if(nm[i]===x&&a[i]!=='t'&&a[i+1]!=='t')rel.push(a[i]===a[i+1]);
+  if(a[p]!=='t'&&rel.length>=2&&rel.every(v=>v===rel[0]))votes[6]=rel[0]?a[p]:opp(a[p]);
+  if(p>=1&&nm[p-1]===x&&a[p]===a[p-1]&&a[p]!=='t')votes[7]=a[p]}
+ const uni=l=>{const s=[...new Set(l.filter(Boolean))];return s.length>1?'x':s[0]||null},nums=uni([votes[6],votes[7]]);
+ const set=(c,gat,gest)=>{out.pred=c;out.gat=gat;out.gest=gest;return out},wait=g=>{out.gat=g;return out};
+ if(surfN)return set(votes[3],'Surf: quebrou o '+surfN+'-'+surfN+(cur>surfN+1?' (já deu Win, abaixe a mão)':' (abaixe a mão após o 1º Win)'),'0 Gale (mão fixa no Surf)');
+ let c,gat,gest;
+ if(votes[4]){c=votes[4];gat='Quebra longa: '+cur+' iguais, entrar no oposto cobrindo o Empate';gest='Até G2'}
+ else{if(cur>=7)return wait('Coluna passou da 6ª casa: não entrar contra');
+  const balls=uni([votes[1],votes[2],votes[5]]);
+  if(balls==='x')return wait('Conflito entre os padrões das bolinhas');
+  if(!balls)return wait('Sem padrão claro nas bolinhas');
+  c=balls;gat=[votes[1]&&'Cópia nas bolinhas',votes[2]&&'Espelhamento',votes[5]&&'Rotação'].filter(Boolean).join(' + ');gest=votes[2]?'Até G1':'Até G2'}
+ if(nums==='x'||(nums&&nums!==c))return wait('Conflito: gráfico de números contra as bolinhas');
+ if(dom&&c!==dom)return wait('Padrão aponta contra a cor dominante ('+Math.abs(diff)+'%)');
+ if(!dom&&nums!==c)return wait('Mesa equilibrada: falta o gráfico de números confirmar');
+ if(nums)gat+=' + Números';if(dom)gat+=' a favor da tendência';
+ return set(c,gat,gest)}
 function iaModel(a,nm){nm=nm||a.map(()=>null);const key=a.join('')+'|'+nm.join(',');if(iaCache.k===key)return iaCache.v;
- if(a.filter(v=>v!=='t').length<12){iaCache={k:key,v:null};return null}
- const m=IA_NAMES.length;let w=Array(m).fill(1/m);const hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0,rb=0,rbh=0;const rawRes=[],opp=c=>c==='b'?'r':'b',invNow=()=>{const win=rawRes.slice(-10);return win.length>=8&&win.filter(x=>x).length/win.length<=.3};
- const sc=(vt)=>{let sb=0,sr=0;vt.forEach((v,j)=>{if(v==='b')sb+=w[j];else if(v==='r')sr+=w[j]});return{sb,sr}};
- for(let i=Math.max(0,a.length-220);i<a.length;i++){if(a[i]==='t')continue;const pre=a.slice(0,i);if(pre.filter(v=>v!=='t').length<8)continue;
-  const vt=iaExperts(pre,nm.slice(0,i)),{sb,sr}=sc(vt),raw=sb>sr?'b':sr>sb?'r':null;if(raw){const pred=invNow()?opp(raw):raw;bn++;if(pred===a[i])bh++;rb++;if(raw===a[i])rbh++;rawRes.push(raw===a[i]?1:0)}
-  vt.forEach((v,j)=>{if(!v)return;tries[j]++;if(v===a[i])hits[j]++;else w[j]*=.93});w=w.map(x=>Math.max(x,.01));const t=w.reduce((x,y)=>x+y,0);w=w.map(x=>x/t)}
- const vt=iaExperts(a,nm),{sb,sr}=sc(vt),pbRaw=(sb+sr)?sb/(sb+sr):.5,raw=sb>sr?'b':sr>sb?'r':null,inv=!!raw&&invNow(),pred=raw?(inv?opp(raw):raw):null,pb=inv?1-pbRaw:pbRaw,rw=rawRes.slice(-10),recent={hits:rw.filter(x=>x).length,n:rw.length},z=bn?(bh-bn/2)/Math.sqrt(bn/4):0;
- const v={votes:vt,w,hits,tries,pred,pb,inv,raw,recent,bt:{n:bn,hit:bh,z},braw:{n:rb,hit:rbh}};iaCache={k:key,v};return v}
+ if(a.filter(v=>v!=='t').length<8){iaCache={k:key,v:null};return null}
+ const m=IA_NAMES.length,hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0;
+ for(let i=Math.max(0,a.length-220);i<a.length;i++){if(a[i]==='t')continue;const s=rulesSignal(a.slice(0,i),nm.slice(0,i));
+  if(s.pred){bn++;if(s.pred===a[i])bh++}s.votes.forEach((v,j)=>{if(!v)return;tries[j]++;if(v===a[i])hits[j]++})}
+ const s=rulesSignal(a,nm),act=s.votes.filter(Boolean),pb=act.length?act.filter(v=>v==='b').length/act.length:.5;
+ const v={...s,w:s.votes.map(x=>x&&x===s.pred?.4:0),hits,tries,pb,bt:{n:bn,hit:bh,z:bn?(bh-bn/2)/Math.sqrt(bn/4):0}};iaCache={k:key,v};return v}
 function iaVerdict(bt){if(bt.n<20)return'poucos testes ainda';if(bt.z>=2&&bt.n>=30)return'acima do acaso';if(bt.z>=1)return'indício fraco';return bt.z<=-1.65?'abaixo do acaso':'dentro do acaso'}
+const tieTxt=t=>t.length?'COBRIR EMPATE ('+t.join(', ')+')':'NÃO COBRIR';
+const sigTxt=c=>c?'ENTRAR NO '+labels[c].toUpperCase():'AGUARDAR';
 let iaFresh=false,iaThinking=false;
 function renderIA(){const box=$('#iaBox');if(!box)return;
  if(iaThinking){box.innerHTML='<div class="iab think"><div class="thk"><i></i><i></i><i></i></div><span>Analisando os gráficos…</span><div class="scan"></div></div>';return}
  const rg=records.filter(x=>x.game===key()),a=rg.map(x=>x.v),m=iaModel(a,rg.map(x=>x.n||null));
- if(!m){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 12 resultados (sem contar empates) para a SIC IA analisar os gráficos.</div>';return}
+ if(!m){box.innerHTML='<div class="small" style="text-align:center;padding:14px 8px">Registre pelo menos 8 resultados (sem contar empates) para a SIC IA analisar os gráficos.</div>';return}
  const dc=v=>v?`<i class="iad ${v}">${L[v]}</i>`:'<i class="iad n">—</i>',pb=Math.round(m.pb*100),pr=m.pred?(m.pred==='b'?pb:100-pb):50,fr=iaFresh;
- const head=m.pred?`<div class="iahead"><span class="dotw"><span class="dot ${m.pred}">${L[m.pred]}</span><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></span><div><b>SIC IA vê: ${labels[m.pred]} (${L[m.pred]})${m.inv?' <span class="invb">↺ CONTRÁRIO</span>':''}</b><span>Concordância <em class="cu" data-v="${pr}">${fr?50:pr}</em>% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>SIC IA: sem voto claro</b><span>Os especialistas estão empatados.</span></div></div>`;
+ const head=m.pred?`<div class="iahead"><span class="dotw"><span class="dot ${m.pred}">${L[m.pred]}</span><i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i></span><div><b>SIC IA vê: ${labels[m.pred]} (${L[m.pred]})</b><span>Concordância <em class="cu" data-v="${pr}">${fr?50:pr}</em>% • ${m.votes.filter(Boolean).length} de ${IA_NAMES.length} especialistas votando</span></div></div>`:`<div class="iahead"><span class="dot" style="background:#9aa9c0">—</span><div><b>SIC IA: AGUARDAR</b><span>${m.gat}</span></div></div>`;
  const rows=IA_NAMES.map((n,j)=>{const hr=m.tries[j]?Math.round(100*m.hits[j]/m.tries[j]):null;return `<div class="iar" style="--d:${j*45}ms"><span class="ian">${n}</span>${dc(m.votes[j])}<span class="iaw"><i style="width:${Math.round(m.w[j]*100*2.5)}%"></i></span><span class="iah">${hr===null?'—':hr+'%'}</span></div>`}).join('');
  const bt=m.bt,rate=bt.n?(100*bt.hit/bt.n).toFixed(1):'0.0',ci=bt.n?(100*Math.sqrt(.25/bt.n)).toFixed(1):'0';
  box.innerHTML=`<div class="iab">${head}<div class="iabar"><i class="b" style="width:${fr?50:pb}%"></i><i class="r" style="width:${fr?50:100-pb}%"></i></div><div class="ialg"><span class="cb">Azul <em class="cu" data-v="${pb}">${fr?50:pb}</em>%</span><span class="cr">Vermelho <em class="cu" data-v="${100-pb}">${fr?50:100-pb}</em>%</span></div>
- ${m.inv?`<div class="iainv">↺ Modo contrário: a IA acertou só ${m.recent.hits} dos últimos ${m.recent.n} votos, então o voto foi invertido (original: ${labels[m.raw]}). Isso não muda a chance real da próxima rodada.</div>`:''}
+ <div class="iainv">SINAL: <b>${sigTxt(m.pred)}</b><br>EMPATE: ${tieTxt(m.tie)}<br>GATILHO: ${m.gat}<br>GESTÃO: ${m.gest}</div>
  <details class="iadet"${iaDet?' open':''}><summary>Especialistas</summary><div class="iat"><span>Especialista</span><span>Voto</span><span>Peso</span><span>Acerto</span></div>${rows}</details>
  <div class="iabt">Teste: <b>${bt.hit} de ${bt.n}</b> (${Math.round(+rate)}%) • <b>${iaVerdict(bt)}</b></div></div>`;
  if(fr){iaFresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const bb=box.querySelector('.iabar i.b'),rr=box.querySelector('.iabar i.r');if(bb){bb.style.width=pb+'%';rr.style.width=(100-pb)+'%'}}));
