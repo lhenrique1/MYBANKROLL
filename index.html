@@ -867,16 +867,20 @@ function rulesSignal(a,nm){
  const set=(c,gat,gest)=>{out.pred=c;out.gat=gat;out.gest=gest;return out},wait=g=>{out.gat=g;return out};
  if(surfN)return set(votes[3],'Surf: quebrou o '+surfN+'-'+surfN+(cur>surfN+1?' (já deu Win, abaixe a mão)':' (abaixe a mão após o 1º Win)'),'0 Gale (mão fixa no Surf)');
  let c,gat,gest;
- if(votes[4]){c=votes[4];gat='Quebra longa: '+cur+' iguais, entrar no oposto cobrindo o Empate';gest='Até G2'}
+ if(votes[4]){c=votes[4];gat='Quebra longa: '+cur+' iguais, entrar no oposto cobrindo o Empate';gest='Até G1'}
  else{if(cur>=7)return wait('Coluna passou da 6ª casa: não entrar contra');
+  if(!x)return wait('Marque o número do último resultado');
+  if(nums==='x')return wait('Conflito entre os sinais dos números');
+  if(!nums)return wait('O número '+x+' ainda não mostrou padrão de puxada');
   const balls=uni([votes[1],votes[2],votes[5]]);
-  if(balls==='x')return wait('Conflito entre os padrões das bolinhas');
-  if(!balls)return wait('Sem padrão claro nas bolinhas');
-  c=balls;gat=[votes[1]&&'Cópia nas bolinhas',votes[2]&&'Espelhamento',votes[5]&&'Rotação'].filter(Boolean).join(' + ');gest=votes[2]?'Até G1':'Até G2'}
+  c=nums;gat=[votes[6]&&'Puxada do número '+x,votes[7]&&'Números iguais '+x+'-'+x].filter(Boolean).join(' + ');gest='Até G1';
+  if(balls&&balls!==c)return wait('Conflito: bolinhas contra o gráfico de números');
+  if(balls)gat+=' + Bolinhas'}
  if(nums==='x'||(nums&&nums!==c))return wait('Conflito: gráfico de números contra as bolinhas');
  if(dom&&c!==dom)return wait('Padrão aponta contra a cor dominante ('+Math.abs(diff)+'%)');
- if(!dom&&nums!==c)return wait('Mesa equilibrada: falta o gráfico de números confirmar');
- if(nums)gat+=' + Números';if(dom)gat+=' a favor da tendência';
+ if(!dom&&!votes[4]&&uni([votes[1],votes[2],votes[5]])!==c)return wait('Mesa equilibrada: falta as bolinhas confirmarem os números');
+ if(!dom&&votes[4]&&nums!==c)return wait('Mesa equilibrada: falta o gráfico de números confirmar');
+ if(dom)gat+=' a favor da tendência';
  return set(c,gat,gest)}
 function iaModel(a,nm){nm=nm||a.map(()=>null);const key=a.join('')+'|'+nm.join(',');if(iaCache.k===key)return iaCache.v;
  if(a.filter(v=>v!=='t').length<8){iaCache={k:key,v:null};return null}
