@@ -604,7 +604,7 @@ document.addEventListener('click',e=>{const sk=e.target.closest('#npSkip');if(sk
 const numBucket=n=>n<=6?'L':n<=8?'M':'H';
 let autoMode=false,autoT=null;try{autoMode=localStorage.getItem('sic_auto')==='1'}catch(e){}
 function setAuto(on){autoMode=on;try{localStorage.setItem('sic_auto',on?'1':'0')}catch(e){}const b=$('#autoBtn');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
- if(on){if(!iaOpen){iaOpen=true;iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry();if(rndLock.k!==rndKey())doDraw(true)}else{clearTimeout(autoT);if(autoDrawing&&rolling){clearTimeout(drawT);clearInterval(drawI);rolling=false;autoDrawing=false;rndLock={k:null,v:null};sfxStop();const o=$('#rndOut');if(o)o.innerHTML=''}}
+ if(on){if(!iaOpen){iaOpen=true;iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},250)}renderEntry();if(rndLock.k!==rndKey())doDraw(true)}else{clearTimeout(autoT);if(autoDrawing&&rolling){clearTimeout(drawT);clearInterval(drawI);rolling=false;autoDrawing=false;rndLock={k:null,v:null};sfxStop();const o=$('#rndOut');if(o)o.innerHTML=''}}
  const af=$('#autoFloat');if(af)af.hidden=!on}
 function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?rndLock:null,bet=lock?lock.v:null,fb=lock&&lock.f?lock.f:1+Math.floor(Math.random()*6);
  records.push({game:key(),v,at:new Date().toISOString(),bet,source:'manual',n:null});showNumPick(records[records.length-1]);save();
@@ -613,7 +613,7 @@ function add(v){const lock=(typeof rndLock!=='undefined'&&rndLock.k===rndKey())?
   const pool=st==='win'?EMO_W:st==='lose'?EMO_L:['➖'],emo=pickNo(pool,st),ianim=st==='win'?'w'+Math.floor(Math.random()*4):st==='lose'?'l'+Math.floor(Math.random()*4):'';
   let fx='';if(st==='win'){const cs=['#3b78ea','#d4514f','#34a56f','#f5b83d'];for(let i=0;i<18;i++){const an=Math.random()*Math.PI*2,d=40+Math.random()*90;fx+=`<i class="cf" style="--dx:${Math.round(Math.cos(an)*d*1.6)}px;--dy:${Math.round(Math.sin(an)*d*.7-10)}px;--r:${Math.round(Math.random()*540-270)}deg;background:${cs[i%4]};animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`}}
   o.innerHTML=`<div class="rres ${st}">${fx}<span class="ri ${ianim}">${emo}</span><div class="rb"><b>${tx}</b><div class="rc"><span>Sorteio ${dieSvg(fb,bet,16)}<strong>${labels[bet]}</strong></span><span>Saiu ${dieSvg(1+Math.floor(Math.random()*6),v,16)}<strong>${labels[v]}</strong></span></div>${st==='tie'?'<em>Neutro, não conta no placar</em>':''}</div></div>`}
- if(autoMode){clearTimeout(autoT);autoT=setTimeout(()=>{if(autoMode&&!rolling)doDraw(true)},bet?2800:1000)}}
+ if(autoMode){clearTimeout(autoT);autoT=setTimeout(()=>{if(autoMode&&!rolling)doDraw(true)},bet?1600:500)}}
 function draw(){const c=$('#canvas');if(!img)return;c.width=off.width;c.height=off.height;const x=c.getContext('2d');x.drawImage(off,0,0);
  if(rect&&rect.w>0){x.strokeStyle='#ffd166';x.lineWidth=3;x.strokeRect(rect.x,rect.y,rect.w,rect.h);x.fillStyle='#ffd16622';x.fillRect(rect.x,rect.y,rect.w,rect.h)}}
 function load(f){const u=URL.createObjectURL(f),im=new Image();
@@ -760,7 +760,7 @@ function doDraw(fromAuto){if(rolling)return;
  if(rndLock.k===k){if(!rndLock.v){o.innerHTML=rndLock.why;return}o.innerHTML=rndCard(rndLock.v,w,tot,rndLock.f||1+rnd(6),false,0,rndLock.i||0,rndLock.p,rndLock.t,null,rndLock.why);sfxLand(rndLock.v,true);return}
  const m=rulesSignal(aa,nm),v=m.pred,why=whyHtml(m);
  if(!v){rndLock={k,v:null,why};o.innerHTML=why;return}
- const f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=1000+rnd(700);rndLock={k,v,f,i:iv,p:m.gat.split(/[:+]/)[0].trim(),t:m.tie.length?'cobrir':null,why};rolling=true;autoDrawing=!!fromAuto;sfxRoll(dur,v);
+ const f=1+rnd(6),rv=rnd(6),lv=rnd(4),iv=rnd(4),dur=350+rnd(200);rndLock={k,v,f,i:iv,p:m.gat.split(/[:+]/)[0].trim(),t:m.tie.length?'cobrir':null,why};rolling=true;autoDrawing=!!fromAuto;sfxRoll(dur,v);
  o.innerHTML=`<div class="rcard rolling"><span class="dwrap roll r${rv}" id="rdie"></span><div class="rinfo"><span class="rt"><svg class="ic2" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12L3.5 7.3M12 12l8.5-5.2M12 12v9.5"/></svg> Sorteio</span><b class="rn">Sorteando…</b></div></div>`;
  let n=0;const col=['b','r'],tick=()=>{const d=$('#rdie');if(d)d.innerHTML=dieSvg(1+rnd(6),col[n++%2],30,'')};
  tick();const iid=setInterval(tick,120);drawI=iid;
@@ -859,10 +859,10 @@ function rulesSignal(a,nm){
  /* rotação: cor atrasada dando sinal de retorno */
  const r20=summarize(nt.slice(-20));if(nt.length>=20&&!dom&&cur===2&&(last==='b'?r20.b:r20.r)<=7)votes[5]=last;
  /* números */
- const p=a.length-1,x=nm[p];
- if(x){const rel=[];for(let i=p-1;i>=0&&rel.length<3;i--)if(nm[i]===x&&a[i]!=='t'&&a[i+1]!=='t')rel.push(a[i]===a[i+1]);
-  if(a[p]!=='t'&&rel.length>=2&&rel.every(v=>v===rel[0]))votes[6]=rel[0]?a[p]:opp(a[p]);
-  if(p>=1&&nm[p-1]===x&&a[p]===a[p-1]&&a[p]!=='t')votes[7]=a[p]}
+ const nn=nm.filter((_,i)=>a[i]!=='t'),p=nt.length-1,x=nn[p];
+ if(x){const rel=[];for(let i=p-1;i>=0&&rel.length<3;i--)if(nn[i]===x)rel.push(nt[i]===nt[i+1]);
+  if(rel.length>=2&&rel.every(v=>v===rel[0]))votes[6]=rel[0]?last:opp(last);
+  if(nn[p-1]===x&&nt[p-1]===last)votes[7]=last}
  const uni=l=>{const s=[...new Set(l.filter(Boolean))];return s.length>1?'x':s[0]||null},nums=uni([votes[6],votes[7]]);
  const set=(c,gat,gest)=>{out.pred=c;out.gat=gat;out.gest=gest;return out},wait=g=>{out.gat=g;return out};
  if(surfN)return set(votes[3],'Surf: quebrou o '+surfN+'-'+surfN+(cur>surfN+1?' (já deu Win, abaixe a mão)':' (abaixe a mão após o 1º Win)'),'0 Gale (mão fixa no Surf)');
@@ -946,7 +946,7 @@ function renderScore(){
  <div class="cnote">Empates não contam. Com poucos sorteios, a diferença entre as cores é só acaso.</div>`}
 
 function renderEntry(){{const u=$('#undo');if(u)u.disabled=!records.some(x=>x.game===key())}renderScore();renderRoads();{const ip=$('#iaPanel');if(ip){ip.hidden=!iaOpen;const ib=$('#iaBtn');if(ib)ib.setAttribute('aria-expanded',iaOpen);if(iaOpen)renderIA()}}if(rndLock.k!==rndKey()&&!$('#rndOut .rres'))$('#rndOut').innerHTML='';const p=$('#entryPanel');p.hidden=!entryOpen;$('#entryTxt').textContent=entryOpen?'Ocultar análise':'Ver análise';$('#entryBtn').setAttribute('aria-expanded',entryOpen);if(entryOpen)p.innerHTML=entryAnalysis()}
-$('#iaBtn').onclick=()=>{iaOpen=!iaOpen;if(iaOpen){iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},750)}renderEntry()};
+$('#iaBtn').onclick=()=>{iaOpen=!iaOpen;if(iaOpen){iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},250)}renderEntry()};
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
 </script></body></html>
