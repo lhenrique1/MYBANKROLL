@@ -515,7 +515,47 @@ body{background:#cfe3fb!important}
 .rwhy .rwn b{color:#5a3700}
 footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}header{padding:14px 18px}.metrics{gap:7px}.metric{padding:10px}.metric .mp{font-size:23px}.metric .ml{font-size:10px;letter-spacing:.2px}.metric .mn{font-size:12px;padding:2px 7px}.metric .mn::after{content:""}}
-</style></head>
+</style><style>
+#dashBox .dk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#dashBox .dk>div,#dashBox .dc{border:1px solid rgba(127,140,170,.25);border-radius:14px;padding:10px}
+#dashBox small{display:block;font-size:11px;font-weight:700;opacity:.65;text-transform:uppercase}
+#dashBox .dk b{display:block;font-size:24px}
+#dashBox .dc{margin-top:8px}
+#dashBox .bars{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;height:130px;margin-top:8px}
+#dashBox .bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;min-width:0}
+#dashBox .bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+#dashBox .pie{display:flex;align-items:center;gap:18px;margin-top:8px;font-size:13px;line-height:1.9}
+#dashBox .ring{width:110px;height:110px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,transparent 33px,#000 34px);mask:radial-gradient(circle,transparent 33px,#000 34px)}
+#dashBox .pie i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+</style>
+<style>.btn.neon::after,.big::after{display:none!important;animation:none!important}</style>
+<style id="fichas">
+.big{height:47px!important;min-height:0!important;padding:0!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:rgba(30, 50, 90, 0.22) 0px 2px 8px 0px, rgba(255, 255, 255, 0.55) 0px 1px 0px 0px inset!important;line-height:1.15;display:flex!important;flex-direction:column;justify-content:center;align-items:center}
+</style>
+<style>
+#dashBox{line-height:1.3}
+#dashBox .dk{grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+#dashBox .dk>div{padding:6px 4px;text-align:center;border-radius:10px}
+#dashBox .dk small{font-size:9px;min-height:24px}
+#dashBox .dk b{font-size:15px}
+#dashBox .dk span{display:none}
+#dashBox .dc{margin-top:5px;padding:7px 9px;border-radius:10px;line-height:1.4!important;font-size:12px!important}
+#dashBox small{font-size:10px}
+#dashBox .bars{height:62px;margin-top:3px}
+#dashBox .bars i{max-height:30px}
+#dashBox .pie{margin-top:4px;gap:12px;font-size:12px;line-height:1.5}
+#dashBox .ring{width:56px;height:56px;-webkit-mask:radial-gradient(circle,transparent 16px,#000 17px);mask:radial-gradient(circle,transparent 16px,#000 17px)}
+#dashBox p{margin:2px 0 0!important;font-size:12px!important}
+</style>
+<style id="bege">
+:root{--panel2:#e8e3d9;--line:#d5cec0}
+body{background:#d6e6fa!important}
+header{background:#eeeae1f2!important}
+.card{background:#eeeae1!important}
+.card input,.card select,.card textarea,header select,header button,.autob,.undob,.tabs button.on{background-color:#f6f3ec!important}
+#undo,#npop,#scoreSum,#scoreBody,#rtabs,#rBig,.metric.mb,.metric.mr,.metric.mt,.window,#report,#drop,#soundBtn{background:#f6f3ec!important}
+</style>
+</head>
 <body>
 <header><div class="brand"><div class="logo">◉</div><div><h1>MEGA ANALYSES</h1><small>Estatística, histórico e frequências</small></div></div><div class="gamesel"><select id="game" aria-label="Jogo"><option>Geral</option></select><button class="plus" id="addGameBtn" aria-label="Adicionar jogo" title="Adicionar jogo">＋</button></div></header>
 <div class="addbar" id="addbar" hidden><input id="newGame" maxlength="30" placeholder="Nome do jogo (ex: Bac Bo)" autocomplete="off"><button class="btn ok" id="addGameOk">Adicionar</button><button class="btn" id="addGameNo" aria-label="Cancelar">✕</button></div>
@@ -528,14 +568,15 @@ footer{max-width:1180px;margin:auto;padding:0 18px 30px;color:var(--muted);font-
 <details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
 <div id="entryPanel" hidden style="margin-top:12px"></div>
 <div id="iaPanel" hidden style="margin-top:10px"><div id="iaBox"></div></div></section>
-<section class="card span12 compact"><div class="mlabel">Histórico recente (mais novo primeiro)</div><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
-</section>
 <section class="card span12 compact" id="roads"><div class="rhead"><div class="mlabel" style="margin:0 0 0 2px">Gráficos</div><div class="tabs" id="rtabs"><button class="on" data-t="big">Big Road</button><button data-t="bead">Bolinhas</button><button data-t="der">Derivados</button><button data-t="num">Nº</button></div></div>
 <div class="rpane" data-p="big"><div class="rbox" id="rBig"></div></div>
 <div class="rpane" data-p="bead" hidden><div class="bmode"><button class="on" data-m="l">Letras</button><button data-m="n">Números</button></div><div class="rbox" id="rBead"></div></div>
 <div class="rpane" data-p="der" hidden><div class="rlabel">Big Eye Boy</div><div class="rbox" id="rEye"></div><div class="rlabel">Small Road</div><div class="rbox" id="rSmall"></div><div class="rlabel">Cockroach</div><div class="rbox" id="rRoach"></div></div>
 <div class="rpane" data-p="num" hidden><div id="numBox"></div></div>
 <div class="small rcap" id="rcap">Azul e vermelho em colunas de sequência. Traço verde = empate.</div></section>
+<section class="card span12 compact" id="dash"><div class="mlabel">Painel</div><div id="dashBox"></div></section>
+<section class="card span12 compact"><div class="mlabel">Histórico recente (mais novo primeiro)</div><div class="history" id="history"></div><div class="small" id="historyEmpty">Nenhum resultado cadastrado.</div>
+</section>
 <section class="card span12 dist"><h2>Distribuição do histórico completo</h2><div class="metrics">
 <div class="metric mb"><span class="ml" id="blueLabel">AZUL • P</span><em class="mp blue" id="bluePct">0%</em><strong class="mn" id="blueN">0</strong></div>
 <div class="metric mr"><span class="ml" id="redLabel">VERMELHO • B</span><em class="mp red" id="redPct">0%</em><strong class="mn" id="redN">0</strong></div>
@@ -703,6 +744,7 @@ function entryAnalysis(){
   else{sig=null;txt='Gráficos divididos';why='Os gráficos derivados empatam entre Azul e Vermelho: sem entrada clara.'}}
  else if(!sig){txt='Sem entrada clara';why='Poucos dados para os gráficos. Azul e vermelho estão equilibrados nas últimas '+m.m+' (sem empates).'}
  else{txt='Referência: '+(lead==='b'?'P • Azul':'B • Vermelho');why=labels[lead]+' lidera as últimas '+m.m+' ('+m[lead]+' a '+m[lead==='b'?'r':'b']+'). Poucos dados para os gráficos.'}
+ const sm=rulesSignal(a,rs.map(x=>x.n||null));sig=sm.pred;txt=sigTxt(sm.pred);why=sm.gat+'. Empate: '+tieTxt(sm.tie)+'.';tag2='Gestão: '+sm.gest;lvl2=0;
  const cell=e=>e==='r'?'<span class="rgc"><em class="e r"></em>repete</span>':e==='b'?'<span class="rgc"><em class="e b"></em>quebra</span>':'<span class="rgc none">—</span>';
  const iaM=iaModel(a,rs.map(x=>x.n||null)),iaLine=iaM?`<div class="iaq"><b>SIC IA</b> ${iaM.pred?`vê <b class="${iaM.pred==='b'?'cb':'cr'}">${labels[iaM.pred]}</b> (concordância ${Math.round((iaM.pred==='b'?iaM.pb:1-iaM.pb)*100)}%${iaM.inv?' • ↺ contrário':''})`:'sem voto claro'} <span>• teste: ${iaM.bt.hit} de ${iaM.bt.n} (${iaM.bt.n?(100*iaM.bt.hit/iaM.bt.n).toFixed(0):0}%)</span></div>`:'';
  const rgHtml=rd?`<div class="rg"><div class="rgh"><b>Leitura dos gráficos</b><span><em class="e r"></em>repete <em class="e b"></em>quebra</span></div><div class="rgt"><span></span><span>Se sair Azul (P)</span><span>Se sair Vermelho (B)</span></div>${rd.rows.map(r=>`<div class="rgr"><span class="rgn">${r.name}</span>${cell(r.ent.b)}${cell(r.ent.r)}</div>`).join('')}<div class="rgs">Favorecem: <b class="cb">Azul ${rd.sc.b}/3</b> • <b class="cr">Vermelho ${rd.sc.r}/3</b></div></div>`:'';
@@ -751,7 +793,7 @@ function sfxClick(){const c=audio();if(!c)return;const t=c.currentTime+.005;sTon
 document.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b||b.disabled||b.closest('#rndBtn'))return;sfxClick()},true);
 function setSound(on){SOUND=on;try{localStorage.setItem('sic_sound',on?'1':'0')}catch(e){}const b=$('#soundBtn');if(b){b.textContent=on?'🔊 Som ligado':'🔇 Som desligado';b.classList.toggle('off',!on)}if(on)audio()}
 const rnd=n=>Math.floor(Math.random()*n);
-function whyHtml(m){const lines=['SINAL: <b>'+sigTxt(m.pred)+'</b>','EMPATE: '+tieTxt(m.tie),'GATILHO: '+m.gat,'GESTÃO: '+m.gest];
+function whyHtml(m){const lines=['SINAL: <b>'+sigTxt(m.pred)+'</b>','EMPATE: '+tieTxt(m.tie),'GATILHO: '+m.gat,'GESTÃO: '+m.gest,'MEGA SIC BAC (chance real de toda rodada): Azul 44,4% • Vermelho 44,4% • Empate 11,3%'];if(m.tie.length)lines.push('Empate paga 6:1 sem multiplicador e sai cerca de 1 vez a cada 9 rodadas, com ou sem gatilho');
  return `<div class="rwhy"><div class="rwh"><b>${m.pred?'Por que '+labels[m.pred]+'?':'Por que aguardar?'}</b></div><div class="rwl">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="rwn">Isto explica a regra usada, mas <b>não indica um bom momento para apostar dinheiro</b>: cada rodada é independente e a casa tem vantagem. Gale aumenta a perda.</p></div>`}
 function doDraw(fromAuto){if(rolling)return;
  const rg=records.filter(x=>x.game===key()),aa=rg.map(x=>x.v),nm=rg.map(x=>x.n||null),w=summarize(aa.slice(-50)),tot=Math.min(50,aa.length),o=$('#rndOut');
@@ -884,11 +926,12 @@ function rulesSignal(a,nm){
  return set(c,gat,gest)}
 function iaModel(a,nm){nm=nm||a.map(()=>null);const key=a.join('')+'|'+nm.join(',');if(iaCache.k===key)return iaCache.v;
  if(a.filter(v=>v!=='t').length<8){iaCache={k:key,v:null};return null}
- const m=IA_NAMES.length,hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0;
- for(let i=Math.max(0,a.length-220);i<a.length;i++){if(a[i]==='t')continue;const s=rulesSignal(a.slice(0,i),nm.slice(0,i));
+ const m=IA_NAMES.length,hits=Array(m).fill(0),tries=Array(m).fill(0);let bh=0,bn=0,bt=0;
+ for(let i=Math.max(0,a.length-220);i<a.length;i++){const s=rulesSignal(a.slice(0,i),nm.slice(0,i));
+  if(a[i]==='t'){if(s.pred)bt++;continue}
   if(s.pred){bn++;if(s.pred===a[i])bh++}s.votes.forEach((v,j)=>{if(!v)return;tries[j]++;if(v===a[i])hits[j]++})}
  const s=rulesSignal(a,nm),act=s.votes.filter(Boolean),pb=act.length?act.filter(v=>v==='b').length/act.length:.5;
- const v={...s,w:s.votes.map(x=>x&&x===s.pred?.4:0),hits,tries,pb,bt:{n:bn,hit:bh,z:bn?(bh-bn/2)/Math.sqrt(bn/4):0}};iaCache={k:key,v};return v}
+ const v={...s,w:s.votes.map(x=>x&&x===s.pred?.4:0),hits,tries,pb,bt:{n:bn,hit:bh,t:bt,saldo:bh-(bn-bh)-bt,z:bn?(bh-bn/2)/Math.sqrt(bn/4):0}};iaCache={k:key,v};return v}
 function iaVerdict(bt){if(bt.n<20)return'poucos testes ainda';if(bt.z>=2&&bt.n>=30)return'acima do acaso';if(bt.z>=1)return'indício fraco';return bt.z<=-1.65?'abaixo do acaso':'dentro do acaso'}
 const tieTxt=t=>t.length?'COBRIR EMPATE ('+t.join(', ')+')':'NÃO COBRIR';
 const sigTxt=c=>c?'ENTRAR NO '+labels[c].toUpperCase():'AGUARDAR';
@@ -904,7 +947,7 @@ function renderIA(){const box=$('#iaBox');if(!box)return;
  box.innerHTML=`<div class="iab">${head}<div class="iabar"><i class="b" style="width:${fr?50:pb}%"></i><i class="r" style="width:${fr?50:100-pb}%"></i></div><div class="ialg"><span class="cb">Azul <em class="cu" data-v="${pb}">${fr?50:pb}</em>%</span><span class="cr">Vermelho <em class="cu" data-v="${100-pb}">${fr?50:100-pb}</em>%</span></div>
  <div class="iainv">SINAL: <b>${sigTxt(m.pred)}</b><br>EMPATE: ${tieTxt(m.tie)}<br>GATILHO: ${m.gat}<br>GESTÃO: ${m.gest}</div>
  <details class="iadet"${iaDet?' open':''}><summary>Especialistas</summary><div class="iat"><span>Especialista</span><span>Voto</span><span>Peso</span><span>Acerto</span></div>${rows}</details>
- <div class="iabt">Teste: <b>${bt.hit} de ${bt.n}</b> (${Math.round(+rate)}%) • <b>${iaVerdict(bt)}</b></div></div>`;
+ <div class="iabt">Teste: <b>${bt.hit} de ${bt.n}</b> (${Math.round(+rate)}%) • <b>${iaVerdict(bt)}</b><br>Erros: ${bt.n-bt.hit} • Empates: ${bt.t} • Saldo sem Gale: <b>${bt.saldo>0?'+':''}${bt.saldo} fichas</b></div></div>`;
  if(fr){iaFresh=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{const bb=box.querySelector('.iabar i.b'),rr=box.querySelector('.iabar i.r');if(bb){bb.style.width=pb+'%';rr.style.width=(100-pb)+'%'}}));
   box.querySelectorAll('.cu').forEach(el=>{const t=+el.dataset.v,t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/750),e=1-Math.pow(1-p,3);el.textContent=Math.round(50+(t-50)*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}
 
@@ -949,4 +992,30 @@ function renderEntry(){{const u=$('#undo');if(u)u.disabled=!records.some(x=>x.ga
 $('#iaBtn').onclick=()=>{iaOpen=!iaOpen;if(iaOpen){iaThinking=true;iaFresh=true;setTimeout(()=>{iaThinking=false;renderEntry()},250)}renderEntry()};
 $('#entryBtn').onclick=()=>{entryOpen=!entryOpen;renderEntry()};
 render();
-</script></body></html>
+</script><script>
+function evalSignals(a,nm){const by={},r={n:0,first:0,wins:0,saldo:0,run:0,worst:0,open:0};
+ for(let i=Math.max(0,a.length-220);i<a.length;i++){const m=rulesSignal(a.slice(0,i),nm.slice(0,i));if(!m.pred)continue;
+  const g1=m.gest.includes('G1');let win=a[i]===m.pred,first=win,u=win?1:-1;
+  if(!win&&g1){if(i+1>=a.length){r.open++;break}win=a[i+1]===m.pred;u+=win?2:-2;i++}
+  r.n++;if(first)r.first++;if(win)r.wins++;r.saldo+=u;r.run=win?0:r.run+1;r.worst=Math.max(r.worst,r.run);
+  const k=m.gat.startsWith('Surf')?'Surf':m.gat.startsWith('Quebra')?'Quebra longa':m.gat.startsWith('Puxada')?'Puxada':'Números iguais';
+  const b=by[k]||(by[k]={n:0,w:0,s:0});b.n++;if(win)b.w++;b.s+=u}
+ r.by=by;return r}
+function evalHtml(a,nm){const e=evalSignals(a,nm),sg=v=>(v>0?'+':'')+v,pc=v=>e.n?Math.round(100*v/e.n)+'%':'—';
+ if(!e.n)return '<div class="dc"><small>Avaliação dos sinais</small><p style="margin:6px 0 0;font-size:13px">Ainda não há sinal com resultado para avaliar.</p></div>';
+ const ph=e.first/e.n,z=(ph-.4437)/Math.sqrt(.4437*.5563/e.n);
+ const txt=e.n<30?'Poucos sinais para concluir ('+e.n+' de pelo menos 30).':z>=2?'Acima do esperado pela sorte neste histórico. Ainda pode ser acaso.':z<=-2?'Abaixo do esperado pela sorte.':'Igual ao esperado pela sorte.';
+ return `<div class="dc" style="font-size:13px;line-height:1.7"><small>Avaliação dos sinais (${e.n})</small>Acerto na 1ª: <b>${pc(e.first)}</b> (sorte: 44%)<br>Acerto com G1: <b>${pc(e.wins)}</b><br>Saldo com G1: <b>${sg(e.saldo)} fichas</b><br>Pior sequência de perdas: <b>${e.worst}</b><br>${Object.entries(e.by).map(([k,b])=>k+': '+b.w+'/'+b.n+' • '+sg(b.s)+' fichas').join('<br>')}<br><i>${txt}</i></div>`}
+function renderDash(){const box=document.getElementById('dashBox');if(!box)return;
+ const rg=records.filter(x=>x.game===key()),a=rg.map(x=>x.v),n=a.length,c=summarize(a),m=iaModel(a,rg.map(x=>x.n||null)),bt=m&&m.bt;
+ const pc=v=>n?(100*v/n).toFixed(1).replace('.',',')+'%':'0%';
+ const card=(t,v,sub)=>`<div><small>${t}</small><b>${v}</b><span style="font-size:11px;opacity:.7">${sub}</span></div>`;
+ const q=Array(11).fill(0);rg.forEach(x=>{if(x.n>=2&&x.n<=12)q[x.n-2]++});const tot=q.reduce((s,v)=>s+v,0),mx=Math.max(1,...q);
+ const col=['#3b6fe0','#3fa66b','#8456d8','#e09a2d'],p1=n?100*c.b/n:0,p2=p1+(n?100*c.t/n:0);
+ box.innerHTML=`<div class="dk">${card('Chance por cor','44,4%','Azul ou Vermelho')}${card('Vantagem da casa','1,74%','com multiplicadores')}${card('Perda média','R$ 0,17','a cada R$ 10 em Azul/Vermelho')}${card('Saldo do teste',bt?(bt.saldo>0?'+':'')+bt.saldo:'—',bt?'fichas, sem Gale':'poucos dados')}</div>
+ <div class="dc"><small>Números que saíram (${tot})</small><div class="bars">${q.map((v,i)=>`<div><span>${v||''}</span><i style="height:${30*v/mx}px;background:${col[Math.floor(i/3)]}"></i><span>${i+2}</span></div>`).join('')}</div></div>
+ <div class="dc"><small>Resultados (${n})</small><div class="pie"><div class="ring" style="background:${n?`conic-gradient(#3b6fe0 0 ${p1}%,#3fa66b 0 ${p2}%,#dc4b45 0)`:'#ccd3e0'}"></div><div><i style="background:#3b6fe0"></i>Azul ${pc(c.b)}<br><i style="background:#3fa66b"></i>Empate ${pc(c.t)}<br><i style="background:#dc4b45"></i>Vermelho ${pc(c.r)}</div></div></div>`+evalHtml(a,rg.map(x=>x.n||null))}
+{const h=document.getElementById('history');new MutationObserver(renderDash).observe(h,{childList:true});
+ document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(renderDash,300)});renderDash()}
+</script>
+</body></html>
