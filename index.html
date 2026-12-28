@@ -563,6 +563,10 @@ header{background:#eeeae1f2!important}
 <div class="grid">
 <section class="card span12 compact"><div class="mhead"><div class="mlabel">Registrar</div><button class="autob" id="autoBtn" aria-pressed="false" title="Depois de cada resultado, o sorteio e a SIC IA rodam sozinhos"><i></i>Auto</button><button class="undo" id="undo" aria-label="Desfazer último registro"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Desfazer</span></button></div><div class="manual"><button class="big b" data-add="b">P<small>Azul</small></button><button class="big t" data-add="t">T<small>Empate</small></button><button class="big r" data-add="r">B<small>Vermelho</small></button></div><div class="npop" id="npop" hidden><div class="nph"><span>Nº que saiu (opcional)</span><button type="button" class="nps" id="npSkip">Pular</button></div><div class="numpick" id="numpick"></div><i class="npbar"></i></div>
 </section>
+<section class="card span12 compact" id="cap"><div class="mlabel">Espelhar tela (computador)</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="capOn">Espelhar tela</button><button class="btn" id="capOff" hidden>Parar</button></div>
+<div id="capMsg" style="font-size:13px;margin-top:6px">Clique em Espelhar tela e escolha a janela da mesa.</div>
+<div id="capWrap" hidden style="position:relative;margin-top:8px;cursor:crosshair;touch-action:none;user-select:none"><video id="capVid" muted playsinline style="width:100%;display:block;border-radius:10px"></video><div id="capSel" hidden style="position:absolute;border:2px solid #ffcc00;box-shadow:0 0 0 1px #000;pointer-events:none"></div></div></section>
 <section class="card span12 compact" id="actsec"><div class="btnrow"><button class="btn neon cy" id="entryBtn" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="cbar c1" d="M4 20v-5"/><path class="cbar c2" d="M9.5 20V9"/><path class="cbar c3" d="M15 20v-8"/><path class="cbar c4" d="M20.5 20V4"/><path d="M3 22h18" opacity=".5"/></svg><span id="entryTxt">Ver análise</span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="btn neon gn" id="iaBtn" aria-expanded="false" aria-label="SIC IA"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>IA</span></button><button class="btn neon mg" id="rndBtn"><span class="bdie" id="btnDie"></span><span>Sortear entrada</span></button></div>
 <div id="rndOut"></div>
 <details class="score"><summary id="scoreSum"></summary><div id="scoreBody"></div></details>
@@ -1017,5 +1021,63 @@ function renderDash(){const box=document.getElementById('dashBox');if(!box)retur
  <div class="dc"><small>Resultados (${n})</small><div class="pie"><div class="ring" style="background:${n?`conic-gradient(#3b6fe0 0 ${p1}%,#3fa66b 0 ${p2}%,#dc4b45 0)`:'#ccd3e0'}"></div><div><i style="background:#3b6fe0"></i>Azul ${pc(c.b)}<br><i style="background:#3fa66b"></i>Empate ${pc(c.t)}<br><i style="background:#dc4b45"></i>Vermelho ${pc(c.r)}</div></div></div>`+evalHtml(a,rg.map(x=>x.n||null))}
 {const h=document.getElementById('history');new MutationObserver(renderDash).observe(h,{childList:true});
  document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(renderDash,300)});renderDash()}
+</script>
+<script>
+(()=>{const q=i=>document.getElementById(i),vid=q('capVid'),wrap=q('capWrap'),sel=q('capSel'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+let stream=null,timer=null,area=null,start=null,armed=false,last=null,same=0,calm=0,busy=0;const nome={b:'Azul',r:'Vermelho',t:'Empate'},msg=t=>q('capMsg').textContent=t;
+function stop(){clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;area=null;wrap.hidden=sel.hidden=true;q('capOn').hidden=false;q('capOff').hidden=true;msg('Espelhamento parado.')}
+q('capOn').onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este navegador não permite espelhar. Use Chrome ou Edge no computador.');return}
+ try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){msg('Espelhamento não autorizado.');return}
+ vid.srcObject=stream;await vid.play();wrap.hidden=false;q('capOn').hidden=true;q('capOff').hidden=false;stream.getVideoTracks()[0].onended=stop;
+ msg('Arraste um quadrado onde a cor do vencedor aparece (um lugar que NÃO fica colorido o tempo todo).')};
+q('capOff').onclick=stop;
+const pos=e=>{const r=wrap.getBoundingClientRect(),f=v=>Math.min(1,Math.max(0,v));return[f((e.clientX-r.left)/r.width),f((e.clientY-r.top)/r.height)]};
+const box=(a,b)=>({x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])});
+const draw=a=>{sel.hidden=false;Object.assign(sel.style,{left:100*a.x+'%',top:100*a.y+'%',width:100*a.w+'%',height:100*a.h+'%'})};
+wrap.onpointerdown=e=>{start=pos(e);area=null;clearInterval(timer);wrap.setPointerCapture(e.pointerId)};
+wrap.onpointermove=e=>{if(start)draw(box(start,pos(e)))};
+wrap.onpointerup=e=>{if(!start)return;const a=box(start,pos(e));start=null;if(a.w<.01||a.h<.01){sel.hidden=true;msg('Área muito pequena. Arraste de novo.');return}
+ area=a;draw(a);armed=false;last=null;same=calm=0;clearInterval(timer);timer=setInterval(read,400);msg('Área marcada. Esperando ela ficar sem cor...')};
+function color(){const W=vid.videoWidth,H=vid.videoHeight;if(!W)return undefined;cv.width=cv.height=40;
+ cx.drawImage(vid,area.x*W,area.y*H,area.w*W,area.h*H,0,0,40,40);const d=cx.getImageData(0,0,40,40).data,n={b:0,r:0,t:0};
+ for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],M=Math.max(R,G,B),m=Math.min(R,G,B),c=M-m;if(M<80||c/M<.45)continue;
+  let h=M===R?(G-B)/c:M===G?2+(B-R)/c:4+(R-G)/c;h=(h*60+360)%360;
+  if(h<18||h>=335)n.r++;else if(h>=195&&h<260)n.b++;else if(h>=90&&h<170)n.t++}
+ const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return n[k]/1600>=.35?k:null}
+const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});let TPL=null,nums=[];
+function glyph(on,W,H){const seen=new Uint8Array(W*H),keep=[];
+ for(let i=0;i<W*H;i++){if(!on[i]||seen[i])continue;const st=[i],px=[];seen[i]=1;let edge=false,y0=H,y1=0;
+  while(st.length){const k=st.pop(),x=k%W,y=k/W|0;px.push(k);if(x===0||y===0||x===W-1||y===H-1)edge=true;y0=Math.min(y0,y);y1=Math.max(y1,y);
+   for(const j of [x>0?k-1:-1,x<W-1?k+1:-1,k-W,k+W])if(j>=0&&j<W*H&&on[j]&&!seen[j]){seen[j]=1;st.push(j)}}
+  if(!edge&&y1-y0>=H*.18)keep.push({px,h:y1-y0+1,y:(y0+y1)/2})}
+ if(!keep.length)return null;const big=keep.reduce((a,b)=>b.h>a.h?b:a),all=keep.filter(c=>c.h>big.h*.75&&Math.abs(c.y-big.y)<big.h*.3).flatMap(c=>c.px);
+ let x0=W,x1=0,y0=H,y1=0;for(const k of all){const x=k%W,y=k/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ const w=x1-x0+1,h=y1-y0+1,set=new Set(all),g=new Float32Array(20*28);
+ for(let r=0;r<28;r++)for(let c=0;c<20;c++){let v=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(set.has((y0+((r+(a+.5)/3)/28*h|0))*W+x0+((c+(b+.5)/3)/20*w|0)))v++;g[r*20+c]=v/9}
+ return{g,ar:w/h}}
+function templates(){TPL=[];for(const f of ['Arial','Helvetica','Verdana','Roboto','system-ui','Trebuchet MS'])for(let n=2;n<=12;n++){oc.width=oc.height=96;ox.fillStyle='#000';ox.fillRect(0,0,96,96);ox.fillStyle='#fff';ox.font='bold 52px "'+f+'",sans-serif';ox.textAlign='center';ox.textBaseline='middle';ox.fillText(n,48,50);
+  const d=ox.getImageData(0,0,96,96).data,on=new Uint8Array(9216);for(let i=0;i<9216;i++)on[i]=d[i*4]>128;const t=glyph(on,96,96);if(t)TPL.push({n,...t})}}
+function number(){const W=vid.videoWidth,H=vid.videoHeight,sw=area.w*W,sh=area.h*H,k=96/Math.max(sw,sh),w=Math.max(8,Math.round(sw*k)),h=Math.max(8,Math.round(sh*k));
+ if(!TPL)templates();oc.width=w;oc.height=h;ox.drawImage(vid,area.x*W,area.y*H,sw,sh,0,0,w,h);const d=ox.getImageData(0,0,w,h).data,on=new Uint8Array(w*h);
+ for(let i=0;i<w*h;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];on[i]=Math.min(R,G,B)>170&&Math.max(R,G,B)-Math.min(R,G,B)<70}
+ const q=glyph(on,w,h);if(!q)return null;let best=null,bs=1;
+ for(const t of TPL){let e=0;for(let i=0;i<560;i++)e+=Math.abs(q.g[i]-t.g[i]);e=e/560+Math.abs(q.ar-t.ar)*.35;if(e<bs){bs=e;best=t.n}}
+ return bs<.22?best:null}
+function setNum(n){const bt=[...document.querySelectorAll('#npop button')].find(e=>e.textContent.trim()===String(n));if(bt)bt.click();return !!bt}
+function read(){const c=color();if(c===undefined)return;
+ if(!c){calm++;same=0;last=null;if(calm>=4&&!armed){armed=true;msg('Pronto. Esperando o próximo resultado.')}return}
+ calm=0;same=c===last?same+1:1;if(c!==last)nums=[];last=c;const v=number();if(v)nums.push(v);
+ if(armed&&same>=3){armed=false;add(c);const top=[...new Set(nums)].map(n=>[n,nums.filter(x=>x===n).length]).sort((a,b)=>b[1]-a[1])[0],n=top&&top[1]>=2?top[0]:null;
+  const ok=n&&setNum(n);msg('Registrado: '+nome[c]+(ok?' '+n+'. Confira; se errou, use Desfazer.':'. Não li o número, toque nele.'))}}
+})();
+</script>
+<style>#capTop{width:34px;height:34px;flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}#capOn{display:none!important}</style>
+<script>
+{const sel=document.querySelector('header select'),card=document.getElementById('cap'),on=document.getElementById('capOn');
+ const b=document.createElement('button');b.id='capTop';b.type='button';b.title='Espelhar tela (computador)';b.setAttribute('aria-label',b.title);
+ b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+ sel.parentNode.insertBefore(b,sel);card.hidden=true;
+ b.onclick=()=>{card.hidden=false;on.click();card.scrollIntoView({block:'nearest'})};
+ document.getElementById('capOff').addEventListener('click',()=>{card.hidden=true});}
 </script>
 </body></html>
