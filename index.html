@@ -1029,7 +1029,7 @@ function stop(){clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.s
 q('capOn').onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este navegador não permite espelhar. Use Chrome ou Edge no computador.');return}
  try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){msg('Espelhamento não autorizado.');return}
  vid.srcObject=stream;await vid.play();wrap.hidden=false;q('capOn').hidden=true;q('capOff').hidden=false;stream.getVideoTracks()[0].onended=stop;
- msg('Arraste um quadrado onde a cor do vencedor aparece (um lugar que NÃO fica colorido o tempo todo).')};
+ msg('Durante as apostas (lugar ainda vazio), arraste um quadrado justo onde a bolinha do resultado aparece.')};
 q('capOff').onclick=stop;
 const pos=e=>{const r=wrap.getBoundingClientRect(),f=v=>Math.min(1,Math.max(0,v));return[f((e.clientX-r.left)/r.width),f((e.clientY-r.top)/r.height)]};
 const box=(a,b)=>({x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])});
@@ -1037,13 +1037,18 @@ const draw=a=>{sel.hidden=false;Object.assign(sel.style,{left:100*a.x+'%',top:10
 wrap.onpointerdown=e=>{start=pos(e);area=null;clearInterval(timer);wrap.setPointerCapture(e.pointerId)};
 wrap.onpointermove=e=>{if(start)draw(box(start,pos(e)))};
 wrap.onpointerup=e=>{if(!start)return;const a=box(start,pos(e));start=null;if(a.w<.01||a.h<.01){sel.hidden=true;msg('Área muito pequena. Arraste de novo.');return}
- area=a;draw(a);armed=false;last=null;same=calm=0;clearInterval(timer);timer=setInterval(read,400);msg('Área marcada. Esperando ela ficar sem cor...')};
+ area=a;base=null;dirty=false;draw(a);armed=false;last=null;same=calm=0;clearInterval(timer);timer=setInterval(read,400);msg('Área marcada. Aguarde...')};
+let base=null,dirty=false,seen='';
 function color(){const W=vid.videoWidth,H=vid.videoHeight;if(!W)return undefined;cv.width=cv.height=40;
- cx.drawImage(vid,area.x*W,area.y*H,area.w*W,area.h*H,0,0,40,40);const d=cx.getImageData(0,0,40,40).data,n={b:0,r:0,t:0};
- for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],M=Math.max(R,G,B),m=Math.min(R,G,B),c=M-m;if(M<80||c/M<.45)continue;
-  let h=M===R?(G-B)/c:M===G?2+(B-R)/c:4+(R-G)/c;h=(h*60+360)%360;
-  if(h<18||h>=335)n.r++;else if(h>=195&&h<260)n.b++;else if(h>=90&&h<170)n.t++}
- const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return n[k]/1600>=.35?k:null}
+ cx.drawImage(vid,area.x*W,area.y*H,area.w*W,area.h*H,0,0,40,40);const d=cx.getImageData(0,0,40,40).data,n={b:0,r:0,t:0},all={b:0,r:0,t:0};let ch=0;
+ const first=!base;if(first)base=d.slice();
+ for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],M=Math.max(R,G,B),c=M-Math.min(R,G,B),dif=Math.abs(R-base[i])+Math.abs(G-base[i+1])+Math.abs(B-base[i+2])>70;if(dif)ch++;
+  if(M<70||c/M<.35)continue;let h=M===R?(G-B)/c:M===G?2+(B-R)/c:4+(R-G)/c;h=(h*60+360)%360;
+  const k=h<25||h>=320?'r':h>=190&&h<265?'b':h>=75&&h<175?'t':null;if(k){all[k]++;if(dif)n[k]++}}
+ if(first)dirty=Math.max(all.b,all.r)>=320;
+ if(dirty){if(ch>=480){base=d.slice();dirty=false}return null}
+ const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];seen='mudou '+Math.round(ch/16)+'% • '+(n[k]?nome[k]+' '+Math.round(n[k]/16)+'%':'sem cor nova');
+ return n[k]>=288?k:null}
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});let TPL=null,nums=[];
 function glyph(on,W,H){const seen=new Uint8Array(W*H),keep=[];
  for(let i=0;i<W*H;i++){if(!on[i]||seen[i])continue;const st=[i],px=[];seen[i]=1;let edge=false,y0=H,y1=0;
@@ -1064,7 +1069,8 @@ function number(){const W=vid.videoWidth,H=vid.videoHeight,sw=area.w*W,sh=area.h
  for(const t of TPL){let e=0;for(let i=0;i<560;i++)e+=Math.abs(q.g[i]-t.g[i]);e=e/560+Math.abs(q.ar-t.ar)*.35;if(e<bs){bs=e;best=t.n}}
  return bs<.22?best:null}
 function setNum(n){const bt=[...document.querySelectorAll('#npop button')].find(e=>e.textContent.trim()===String(n));if(bt)bt.click();return !!bt}
-function read(){const c=color();if(c===undefined)return;
+function live(){let e=q('capLive');if(!e){e=document.createElement('div');e.id='capLive';e.style.cssText='font-size:12px;opacity:.7';q('capMsg').after(e)}e.textContent=dirty?'Marcou com a bolinha na tela: esperando ela sumir.':'Vendo agora: '+seen+(armed?' • pronto':' • aguardando ficar vazio')}
+function read(){const c=color();if(c===undefined){msg('Sem imagem da janela. Ela não pode estar minimizada.');return}live();
  if(!c){calm++;same=0;last=null;if(calm>=4&&!armed){armed=true;msg('Pronto. Esperando o próximo resultado.')}return}
  calm=0;same=c===last?same+1:1;if(c!==last)nums=[];last=c;const v=number();if(v)nums.push(v);
  if(armed&&same>=3){armed=false;add(c);const top=[...new Set(nums)].map(n=>[n,nums.filter(x=>x===n).length]).sort((a,b)=>b[1]-a[1])[0],n=top&&top[1]>=2?top[0]:null;
