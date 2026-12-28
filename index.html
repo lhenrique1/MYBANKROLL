@@ -1023,58 +1023,85 @@ function renderDash(){const box=document.getElementById('dashBox');if(!box)retur
  document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(renderDash,300)});renderDash()}
 </script>
 <script>
-(()=>{const q=i=>document.getElementById(i),vid=q('capVid'),wrap=q('capWrap'),sel=q('capSel'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-let stream=null,timer=null,area=null,start=null,armed=false,last=null,same=0,calm=0,busy=0;const nome={b:'Azul',r:'Vermelho',t:'Empate'},msg=t=>q('capMsg').textContent=t;
-function stop(){clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;area=null;wrap.hidden=sel.hidden=true;q('capOn').hidden=false;q('capOff').hidden=true;msg('Espelhamento parado.')}
-q('capOn').onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este navegador não permite espelhar. Use Chrome ou Edge no computador.');return}
- try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){msg('Espelhamento não autorizado.');return}
- vid.srcObject=stream;await vid.play();wrap.hidden=false;q('capOn').hidden=true;q('capOff').hidden=false;stream.getVideoTracks()[0].onended=stop;
- msg('Durante as apostas (lugar ainda vazio), arraste um quadrado justo onde a bolinha do resultado aparece.')};
-q('capOff').onclick=stop;
+(()=>{const q=i=>document.getElementById(i),vid=q('capVid'),wrap=q('capWrap'),sel=q('capSel'),nome={b:'Azul',r:'Vermelho',t:'Empate'},msg=t=>q('capMsg').textContent=t;
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true}),oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});
+const MINPX=12,N=80,KEY='capRoi';let stream=null,worker=null,area=null,drag=null,base=null,armed=false,calm=0,same=0,last=null,nums=[],lastReg=0,lastHash='',why='',lines=[],TPL=null;
+/* diagnóstico */
+const tools=document.createElement('div');tools.style.cssText='font-size:12px;margin-top:6px';
+tools.innerHTML='<label><input type="checkbox" id="capNeed" checked> Só registrar quando ler o número (ignora pop-ups)</label> <button class="btn" id="capCal" type="button">Recalibrar vazio</button><div id="capLive" style="opacity:.75;margin-top:4px"></div><details><summary>Diagnóstico</summary><pre id="capLog" style="max-height:150px;overflow:auto;white-space:pre-wrap;font-size:11px"></pre></details>';
+q('capMsg').after(tools);
+function log(t){const l=new Date().toLocaleTimeString('pt-BR')+' '+t;console.log('[espelho] '+l);lines.unshift(l);lines.length=Math.min(lines.length,60);q('capLog').textContent=lines.join('\n')}
+function reason(t){if(t!==why){why=t;log(t)}}
+const px=a=>[Math.round(a.w*vid.videoWidth),Math.round(a.h*vid.videoHeight)];
+function draw(a){sel.hidden=false;Object.assign(sel.style,{left:100*a.x+'%',top:100*a.y+'%',width:100*a.w+'%',height:100*a.h+'%'})}
+function reset(){base=null;armed=false;calm=same=0;last=null;nums=[]}
+function setArea(a){area=a;reset();draw(a);try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}const [w,h]=px(a);log('ROI '+w+'x'+h+' px (vídeo '+vid.videoWidth+'x'+vid.videoHeight+')');msg('Área marcada. Arraste dentro para mover, o canto amarelo para redimensionar.')}
+/* seleção: nunca descarta a área válida por um clique */
+const grip=document.createElement('i');grip.style.cssText='position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#ffcc00;border:1px solid #000';sel.appendChild(grip);
 const pos=e=>{const r=wrap.getBoundingClientRect(),f=v=>Math.min(1,Math.max(0,v));return[f((e.clientX-r.left)/r.width),f((e.clientY-r.top)/r.height)]};
-const box=(a,b)=>({x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])});
-const draw=a=>{sel.hidden=false;Object.assign(sel.style,{left:100*a.x+'%',top:100*a.y+'%',width:100*a.w+'%',height:100*a.h+'%'})};
-wrap.onpointerdown=e=>{start=pos(e);area=null;clearInterval(timer);wrap.setPointerCapture(e.pointerId)};
-wrap.onpointermove=e=>{if(start)draw(box(start,pos(e)))};
-wrap.onpointerup=e=>{if(!start)return;const a=box(start,pos(e));start=null;if(a.w<.01||a.h<.01){sel.hidden=true;msg('Área muito pequena. Arraste de novo.');return}
- area=a;base=null;dirty=false;draw(a);armed=false;last=null;same=calm=0;clearInterval(timer);timer=setInterval(read,400);msg('Área marcada. Aguarde...')};
-let base=null,dirty=false,seen='';
-function color(){const W=vid.videoWidth,H=vid.videoHeight;if(!W)return undefined;cv.width=cv.height=40;
- cx.drawImage(vid,area.x*W,area.y*H,area.w*W,area.h*H,0,0,40,40);const d=cx.getImageData(0,0,40,40).data,n={b:0,r:0,t:0},all={b:0,r:0,t:0};let ch=0;
- const first=!base;if(first)base=d.slice();
- for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],M=Math.max(R,G,B),c=M-Math.min(R,G,B),dif=Math.abs(R-base[i])+Math.abs(G-base[i+1])+Math.abs(B-base[i+2])>70;if(dif)ch++;
-  if(M<70||c/M<.35)continue;let h=M===R?(G-B)/c:M===G?2+(B-R)/c:4+(R-G)/c;h=(h*60+360)%360;
-  const k=h<25||h>=320?'r':h>=190&&h<265?'b':h>=75&&h<175?'t':null;if(k){all[k]++;if(dif)n[k]++}}
- if(first)dirty=Math.max(all.b,all.r)>=320;
- if(dirty){if(ch>=480){base=d.slice();dirty=false}return null}
- const k=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];seen='mudou '+Math.round(ch/16)+'% • '+(n[k]?nome[k]+' '+Math.round(n[k]/16)+'%':'sem cor nova');
- return n[k]>=288?k:null}
-const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});let TPL=null,nums=[];
+function shape(p){const [x,y]=p,a=drag.a;
+ if(drag.mode==='move')return{w:a.w,h:a.h,x:Math.min(1-a.w,Math.max(0,a.x+x-drag.p[0])),y:Math.min(1-a.h,Math.max(0,a.y+y-drag.p[1]))};
+ const o=drag.mode==='size'?[a.x,a.y]:drag.p;return{x:Math.min(o[0],x),y:Math.min(o[1],y),w:Math.abs(x-o[0]),h:Math.abs(y-o[1])}}
+wrap.onpointerdown=e=>{const p=pos(e),a=area,r=wrap.getBoundingClientRect();let mode='new';
+ if(a){if(Math.hypot((p[0]-a.x-a.w)*r.width,(p[1]-a.y-a.h)*r.height)<14)mode='size';else if(p[0]>a.x&&p[0]<a.x+a.w&&p[1]>a.y&&p[1]<a.y+a.h)mode='move'}
+ drag={mode,p,a};wrap.setPointerCapture(e.pointerId)};
+wrap.onpointermove=e=>{if(drag)draw(shape(pos(e)))};
+wrap.onpointerup=wrap.onpointercancel=e=>{if(!drag)return;const a=shape(pos(e)),old=drag.a;drag=null;const [w,h]=px(a);
+ if(w<MINPX||h<MINPX){if(old)draw(old);else sel.hidden=true;log('Seleção ignorada: '+w+'x'+h+' px (mínimo '+MINPX+')');msg(old?'Seleção pequena ignorada; mantive a área anterior.':'Arraste para desenhar um quadrado (mínimo '+MINPX+' px).');return}
+ if(old&&Math.abs(a.x-old.x)+Math.abs(a.y-old.y)+Math.abs(a.w-old.w)+Math.abs(a.h-old.h)<.002){draw(old);return}
+ setArea(a)};
+/* leitura de cor: só o que mudou em relação ao vazio */
+function hash(d){const g=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=((y*10+5)*N+x*10+5)*4;g.push(d[i]+d[i+1]+d[i+2])}const m=g.reduce((s,v)=>s+v)/64;return g.map(v=>v>m?1:0).join('').match(/.{4}/g).map(b=>parseInt(b,2).toString(16)).join('')}
+function frame(){cv.width=cv.height=N;cx.drawImage(vid,area.x*vid.videoWidth,area.y*vid.videoHeight,area.w*vid.videoWidth,area.h*vid.videoHeight,0,0,N,N);return cx.getImageData(0,0,N,N).data}
+function analyse(d){const T=N*N,cls=new Array(T),n={b:0,r:0,t:0};let ch=0;
+ for(let k=0;k<T;k++){const i=k*4,R=d[i],G=d[i+1],B=d[i+2],M=Math.max(R,G,B),c=M-Math.min(R,G,B);if(Math.abs(R-base[i])+Math.abs(G-base[i+1])+Math.abs(B-base[i+2])<=70)continue;ch++;
+  if(M<70||c/M<.35)continue;let h=M===R?(G-B)/c:M===G?2+(B-R)/c:4+(R-G)/c;h=(h*60+360)%360;const v=h<25||h>=320?'r':h>=190&&h<265?'b':h>=75&&h<175?'t':null;if(v){cls[k]=v;n[v]++}}
+ const col=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],share=n[col]/T;let box=null,size=0;const seen=new Uint8Array(T);
+ if(share>=.05)for(let s=0;s<T;s++){if(seen[s]||cls[s]!==col)continue;const st=[s];seen[s]=1;let c=0,x0=N,x1=0,y0=N,y1=0;
+  while(st.length){const k=st.pop(),x=k%N,y=k/N|0;c++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const j of [x>0?k-1:-1,x<N-1?k+1:-1,k-N,k+N])if(j>=0&&j<T&&!seen[j]&&cls[j]===col){seen[j]=1;st.push(j)}}
+  if(c>size){size=c;box={x:x0/N,y:y0/N,w:(x1-x0+1)/N,h:(y1-y0+1)/N}}}
+ return{col,share,changed:ch/T,box}}
+/* número: comparação com moldes, dentro da mancha colorida */
 function glyph(on,W,H){const seen=new Uint8Array(W*H),keep=[];
- for(let i=0;i<W*H;i++){if(!on[i]||seen[i])continue;const st=[i],px=[];seen[i]=1;let edge=false,y0=H,y1=0;
-  while(st.length){const k=st.pop(),x=k%W,y=k/W|0;px.push(k);if(x===0||y===0||x===W-1||y===H-1)edge=true;y0=Math.min(y0,y);y1=Math.max(y1,y);
-   for(const j of [x>0?k-1:-1,x<W-1?k+1:-1,k-W,k+W])if(j>=0&&j<W*H&&on[j]&&!seen[j]){seen[j]=1;st.push(j)}}
-  if(!edge&&y1-y0>=H*.18)keep.push({px,h:y1-y0+1,y:(y0+y1)/2})}
- if(!keep.length)return null;const big=keep.reduce((a,b)=>b.h>a.h?b:a),all=keep.filter(c=>c.h>big.h*.75&&Math.abs(c.y-big.y)<big.h*.3).flatMap(c=>c.px);
+ for(let i=0;i<W*H;i++){if(!on[i]||seen[i])continue;const st=[i],p=[];seen[i]=1;let edge=false,y0=H,y1=0;
+  while(st.length){const k=st.pop(),x=k%W,y=k/W|0;p.push(k);if(x===0||y===0||x===W-1||y===H-1)edge=true;y0=Math.min(y0,y);y1=Math.max(y1,y);for(const j of [x>0?k-1:-1,x<W-1?k+1:-1,k-W,k+W])if(j>=0&&j<W*H&&on[j]&&!seen[j]){seen[j]=1;st.push(j)}}
+  if(!edge&&y1-y0>=H*.18)keep.push({p,h:y1-y0+1,y:(y0+y1)/2})}
+ if(!keep.length)return null;const big=keep.reduce((a,b)=>b.h>a.h?b:a),all=keep.filter(c=>c.h>big.h*.75&&Math.abs(c.y-big.y)<big.h*.3).flatMap(c=>c.p);
  let x0=W,x1=0,y0=H,y1=0;for(const k of all){const x=k%W,y=k/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
- const w=x1-x0+1,h=y1-y0+1,set=new Set(all),g=new Float32Array(20*28);
+ const w=x1-x0+1,h=y1-y0+1,set=new Set(all),g=new Float32Array(560);
  for(let r=0;r<28;r++)for(let c=0;c<20;c++){let v=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(set.has((y0+((r+(a+.5)/3)/28*h|0))*W+x0+((c+(b+.5)/3)/20*w|0)))v++;g[r*20+c]=v/9}
  return{g,ar:w/h}}
-function templates(){TPL=[];for(const f of ['Arial','Helvetica','Verdana','Roboto','system-ui','Trebuchet MS'])for(let n=2;n<=12;n++){oc.width=oc.height=96;ox.fillStyle='#000';ox.fillRect(0,0,96,96);ox.fillStyle='#fff';ox.font='bold 52px "'+f+'",sans-serif';ox.textAlign='center';ox.textBaseline='middle';ox.fillText(n,48,50);
-  const d=ox.getImageData(0,0,96,96).data,on=new Uint8Array(9216);for(let i=0;i<9216;i++)on[i]=d[i*4]>128;const t=glyph(on,96,96);if(t)TPL.push({n,...t})}}
-function number(){const W=vid.videoWidth,H=vid.videoHeight,sw=area.w*W,sh=area.h*H,k=96/Math.max(sw,sh),w=Math.max(8,Math.round(sw*k)),h=Math.max(8,Math.round(sh*k));
- if(!TPL)templates();oc.width=w;oc.height=h;ox.drawImage(vid,area.x*W,area.y*H,sw,sh,0,0,w,h);const d=ox.getImageData(0,0,w,h).data,on=new Uint8Array(w*h);
+function templates(){TPL=[];for(const f of ['Arial','Helvetica','Verdana','Roboto','system-ui','Trebuchet MS'])for(let n=2;n<=12;n++){oc.width=oc.height=96;ox.fillStyle='#000';ox.fillRect(0,0,96,96);ox.fillStyle='#fff';ox.font='bold 52px "'+f+'",sans-serif';ox.textAlign='center';ox.textBaseline='middle';ox.fillText(n,48,50);const d=ox.getImageData(0,0,96,96).data,on=new Uint8Array(9216);for(let i=0;i<9216;i++)on[i]=d[i*4]>128;const t=glyph(on,96,96);if(t)TPL.push({n,...t})}}
+function number(b){const W=vid.videoWidth*area.w,H=vid.videoHeight*area.h,sw=b.w*W,sh=b.h*H,k=96/Math.max(sw,sh),w=Math.max(8,Math.round(sw*k)),h=Math.max(8,Math.round(sh*k));
+ if(!TPL)templates();oc.width=w;oc.height=h;ox.drawImage(vid,area.x*vid.videoWidth+b.x*W,area.y*vid.videoHeight+b.y*H,sw,sh,0,0,w,h);const d=ox.getImageData(0,0,w,h).data,on=new Uint8Array(w*h);
  for(let i=0;i<w*h;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];on[i]=Math.min(R,G,B)>170&&Math.max(R,G,B)-Math.min(R,G,B)<70}
- const q=glyph(on,w,h);if(!q)return null;let best=null,bs=1;
- for(const t of TPL){let e=0;for(let i=0;i<560;i++)e+=Math.abs(q.g[i]-t.g[i]);e=e/560+Math.abs(q.ar-t.ar)*.35;if(e<bs){bs=e;best=t.n}}
- return bs<.22?best:null}
-function setNum(n){const bt=[...document.querySelectorAll('#npop button')].find(e=>e.textContent.trim()===String(n));if(bt)bt.click();return !!bt}
-function live(){let e=q('capLive');if(!e){e=document.createElement('div');e.id='capLive';e.style.cssText='font-size:12px;opacity:.7';q('capMsg').after(e)}e.textContent=dirty?'Marcou com a bolinha na tela: esperando ela sumir.':'Vendo agora: '+seen+(armed?' • pronto':' • aguardando ficar vazio')}
-function read(){const c=color();if(c===undefined){msg('Sem imagem da janela. Ela não pode estar minimizada.');return}live();
- if(!c){calm++;same=0;last=null;if(calm>=4&&!armed){armed=true;msg('Pronto. Esperando o próximo resultado.')}return}
- calm=0;same=c===last?same+1:1;if(c!==last)nums=[];last=c;const v=number();if(v)nums.push(v);
- if(armed&&same>=3){armed=false;add(c);const top=[...new Set(nums)].map(n=>[n,nums.filter(x=>x===n).length]).sort((a,b)=>b[1]-a[1])[0],n=top&&top[1]>=2?top[0]:null;
-  const ok=n&&setNum(n);msg('Registrado: '+nome[c]+(ok?' '+n+'. Confira; se errou, use Desfazer.':'. Não li o número, toque nele.'))}}
+ const g=glyph(on,w,h);if(!g)return null;let best=null,bs=1;for(const t of TPL){let e=0;for(let i=0;i<560;i++)e+=Math.abs(g.g[i]-t.g[i]);e=e/560+Math.abs(g.ar-t.ar)*.35;if(e<bs){bs=e;best=t.n}}return bs<.22?best:null}
+/* ciclo */
+function tick(){try{step()}catch(e){reason('Erro na leitura: '+e.message)}}
+function step(){if(!stream)return;if(!area){reason('Sem área marcada');return}if(!vid.videoWidth||vid.readyState<2){reason('Sem quadro: janela minimizada ou captura pausada');return}
+ const d=frame(),h=hash(d);if(!base){base=d.slice();lastHash=h;reason('Vazio calibrado, hash '+h);return}
+ const a=analyse(d),need=q('capNeed').checked,min=need?.08:.2,c=a.share>=min?a.col:null;let n=null;
+ if(c&&a.box)n=number(a.box);
+ if(h!==lastHash){lastHash=h}
+ q('capLive').textContent='ROI '+px(area).join('x')+' px • hash '+h+' • mudou '+Math.round(a.changed*100)+'% • '+(a.share>=.01?nome[a.col]+' '+Math.round(a.share*100)+'%':'sem cor nova')+(n?' • nº '+n:'')+(armed?' • pronto':' • aguardando vazio');
+ if(!c){same=0;last=null;nums=[];if(++calm>=3&&!armed){armed=true;log('Pronto para a próxima rodada, hash '+h)}if(a.changed>.35)reason('Área coberta ou em transição (pop-up/aviso): ignorada');return}
+ calm=0;if(c!==last){same=0;nums=[];log('Mudança: '+nome[c]+' '+Math.round(a.share*100)+'%, hash '+h)}last=c;same++;if(n)nums.push(n);
+ if(!armed){reason('Não registrou: esta rodada já foi contada ou a área ainda não ficou vazia');return}
+ if(same<3)return;
+ const top=[...new Set(nums)].map(v=>[v,nums.filter(x=>x===v).length]).sort((x,y)=>y[1]-x[1])[0],num=top&&top[1]>=2?top[0]:null;
+ if(need&&!num){reason('Não registrou: há cor, mas não li o número. Ajuste o quadrado ou desmarque a opção do número');return}
+ if(Date.now()-lastReg<3000){reason('Não registrou: menos de 3 s do registro anterior');return}
+ armed=false;lastReg=Date.now();add(c);const bt=num&&[...document.querySelectorAll('#npop button')].find(e=>e.textContent.trim()===String(num));if(bt)bt.click();
+ why='';log('REGISTRADO '+nome[c]+(num?' '+num:' sem número')+', hash '+h);msg('Registrado: '+nome[c]+(num?' '+num:'. Toque no número')+'.')}
+/* relógio em worker: aba em segundo plano não atrasa tanto */
+function clock(){try{worker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),350)'],{type:'text/javascript'})));worker.onmessage=tick;worker.onerror=()=>{worker.terminate();const id=setInterval(tick,350);worker={terminate:()=>clearInterval(id)}}}catch(e){const id=setInterval(tick,350);worker={terminate:()=>clearInterval(id)}}}
+function stop(){if(worker)worker.terminate();worker=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;area=null;reset();wrap.hidden=sel.hidden=true;q('capOn').hidden=false;q('capOff').hidden=true;msg('Espelhamento parado.');log('Parado')}
+q('capOn').onclick=async()=>{if(stream)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este navegador não permite espelhar. Use Chrome ou Edge no computador.');return}
+ try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){msg('Espelhamento não autorizado.');log('Falha na captura: '+e.name);return}
+ vid.srcObject=stream;await vid.play();wrap.hidden=false;q('capOn').hidden=true;q('capOff').hidden=false;stream.getVideoTracks()[0].onended=stop;clock();why='';
+ msg('Durante as apostas, arraste um quadrado onde a bolinha do resultado aparece.');
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(saved&&saved.w)setArea(saved)};
+q('capOff').onclick=stop;q('capCal').onclick=()=>{reset();why='';log('Recalibrando o vazio')};
 })();
 </script>
 <style>#capTop{width:34px;height:34px;flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}#capOn{display:none!important}</style>
