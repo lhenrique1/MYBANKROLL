@@ -1034,7 +1034,7 @@ function log(t){const l=new Date().toLocaleTimeString('pt-BR')+' '+t;console.log
 function reason(t){if(t!==why){why=t;log(t)}}
 const px=a=>[Math.round(a.w*vid.videoWidth),Math.round(a.h*vid.videoHeight)];
 function draw(a){sel.hidden=false;Object.assign(sel.style,{left:100*a.x+'%',top:100*a.y+'%',width:100*a.w+'%',height:100*a.h+'%'})}
-function reset(){tableMode=false;dKey='';dHits=dGone=0;dArmed=true;prevG=null;candG='';hits=0;base=null;armed=false;calm=same=0;last=null;nums=[]}
+function reset(){tAt=0;tableMode=false;dKey='';dHits=dGone=0;dArmed=true;prevG=null;candG='';hits=0;base=null;armed=false;calm=same=0;last=null;nums=[]}
 function setArea(a){area=a;reset();draw(a);try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}const [w,h]=px(a);log('ROI '+w+'x'+h+' px (vídeo '+vid.videoWidth+'x'+vid.videoHeight+')');msg('Área marcada. Arraste dentro para mover, o canto amarelo para redimensionar.')}
 /* seleção: nunca descarta a área válida por um clique */
 const grip=document.createElement('i');grip.style.cssText='position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#ffcc00;border:1px solid #000';sel.appendChild(grip);
@@ -1100,7 +1100,7 @@ function gridStep(g){const sig=g.map(r=>r.v+(r.n||'?')).join(' '),read=g.filter(
 /* quadro da mesa: soma do Jogador x soma da Banca, ao lado dos dados */
 let tableMode=false,dKey='',dHits=0,dGone=0,dArmed=true;
 function match(g){if(!TPL)templates();let best=null,bs=1;for(const t of TPL){let e=0;for(let i=0;i<560;i++)e+=Math.abs(g.g[i]-t.g[i]);e=e/560+Math.abs(g.ar-t.ar)*.35;if(e<bs){bs=e;best=t.n}}return bs<.26?best:null}
-function table(){const sw=area.w*vid.videoWidth,sh=area.h*vid.videoHeight,k=Math.min(4,1400/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k);
+function table(){const sw=area.w*vid.videoWidth,sh=area.h*vid.videoHeight,k=Math.min(4,700/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k);
  oc.width=W;oc.height=H;ox.drawImage(vid,area.x*vid.videoWidth,area.y*vid.videoHeight,sw,sh,0,0,W,H);const d=ox.getImageData(0,0,W,H).data,on=new Uint8Array(W*H);
  for(let i=0;i<W*H;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],m=Math.min(R,G,B);on[i]=m>160&&Math.max(R,G,B)-m<95}
  const cs=[],seen=new Uint8Array(W*H);
@@ -1116,14 +1116,19 @@ function table(){const sw=area.w*vid.videoWidth,sh=area.h*vid.videoHeight,k=Math
   const x0=Math.min(...dg.map(c=>c.x0))-3,y0=Math.min(...dg.map(c=>c.y0))-3,w=Math.max(...dg.map(c=>c.x1))+4-x0,h=Math.max(...dg.map(c=>c.y1))+4-y0,m=new Uint8Array(w*h);
   dg.forEach(c=>c.p.forEach(i=>{m[(((i/W|0)-y0)*w)+(i%W-x0)]=1}));const g=glyph(m,w,h);return g?match(g):null};
  res.a=read(L,true);res.b=read(R,false);return res}
+let dLast='',dAt=0;
+function tableReg(key_){const [x,y]=key_.split('x').map(Number),v=x>y?'b':y>x?'r':'t',n=Math.max(x,y);dArmed=false;dLast=key_;dAt=Date.now();put({v,n});why='';
+ log('REGISTRADO '+nome[v]+' '+n+' (Jogador '+x+' x Banca '+y+')');msg('Registrado: '+nome[v]+' '+n+'.')}
 function tableStep(t){q('capLive').textContent='Mesa: '+t.n+' dados • Jogador '+(t.a||'?')+' x Banca '+(t.b||'?')+(dArmed?' • pronto':' • aguardando próxima rodada');
- if(t.n<4){dKey='';dHits=0;if(++dGone>=4&&!dArmed){dArmed=true;log('Pronto para a próxima rodada')}return}
+ if(t.n<4){if(dArmed&&dHits>=2){log('Quadro sumiu rápido: registrando o que foi lido');tableReg(dKey)}dKey='';dHits=0;if(++dGone>=3&&!dArmed){dArmed=true;log('Pronto para a próxima rodada')}return}
  dGone=0;if(!t.a||!t.b){reason('4 dados na tela, mas não li os dois números');return}
  const key_=t.a+'x'+t.b;if(key_!==dKey){dKey=key_;dHits=1;log('Vi Jogador '+t.a+' x Banca '+t.b);return}
- if(++dHits<6||!dArmed)return;dArmed=false;const v=t.a>t.b?'b':t.b>t.a?'r':'t',n=Math.max(t.a,t.b);put({v,n});why='';
- log('REGISTRADO '+nome[v]+' '+n+' (Jogador '+t.a+' x Banca '+t.b+')');msg('Registrado: '+nome[v]+' '+n+'.')}
+ dHits++;
+ /* se o intervalo entre rodadas não foi visto (travada), um placar novo e parado também conta */
+ if(!dArmed&&key_!==dLast&&dHits>=8&&Date.now()-dAt>15000)dArmed=true;
+ if(dArmed&&dHits>=4)tableReg(key_)}
 /* ciclo */
-function tick(){try{step()}catch(e){reason('Erro na leitura: '+e.message)}}
+let tAt=0;function tick(){const now=Date.now();if(tAt&&now-tAt>3000){log('A leitura parou por '+Math.round((now-tAt)/1000)+' s');msg('A leitura travou por '+Math.round((now-tAt)/1000)+' s. Confira no histórico da mesa se faltou alguma rodada.')}tAt=now;try{step()}catch(e){reason('Erro na leitura: '+e.message)}}
 function step(){if(!stream)return;if(!area){reason('Sem área marcada');return}if(!vid.videoWidth||vid.readyState<2){reason('Sem quadro: janela minimizada ou captura pausada');return}
  const t=table();if(t.n>=2)tableMode=true;if(tableMode){tableStep(t);return}
  const g=grid();if(g){gridStep(g);return}
@@ -1142,7 +1147,7 @@ function step(){if(!stream)return;if(!area){reason('Sem área marcada');return}i
  armed=false;lastReg=Date.now();add(c);const bt=num&&[...document.querySelectorAll('#npop button')].find(e=>e.textContent.trim()===String(num));if(bt)bt.click();
  why='';log('REGISTRADO '+nome[c]+(num?' '+num:' sem número')+', hash '+h);msg('Registrado: '+nome[c]+(num?' '+num:'. Toque no número')+'.')}
 /* relógio em worker: aba em segundo plano não atrasa tanto */
-function clock(){try{worker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),350)'],{type:'text/javascript'})));worker.onmessage=tick;worker.onerror=()=>{worker.terminate();const id=setInterval(tick,350);worker={terminate:()=>clearInterval(id)}}}catch(e){const id=setInterval(tick,350);worker={terminate:()=>clearInterval(id)}}}
+function clock(){try{worker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'],{type:'text/javascript'})));worker.onmessage=tick;worker.onerror=()=>{worker.terminate();const id=setInterval(tick,250);worker={terminate:()=>clearInterval(id)}}}catch(e){const id=setInterval(tick,250);worker={terminate:()=>clearInterval(id)}}}
 function stop(){if(worker)worker.terminate();worker=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;area=null;reset();wrap.hidden=sel.hidden=true;q('capOn').hidden=false;q('capOff').hidden=true;msg('Espelhamento parado.');log('Parado')}
 q('capOn').onclick=async()=>{if(stream)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){msg('Este navegador não permite espelhar. Use Chrome ou Edge no computador.');return}
  try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){msg('Espelhamento não autorizado.');log('Falha na captura: '+e.name);return}
@@ -1160,5 +1165,36 @@ q('capOff').onclick=stop;q('capCal').onclick=()=>{reset();why='';log('Recalibran
  sel.parentNode.insertBefore(b,sel);card.hidden=true;
  b.onclick=()=>{card.hidden=false;on.click();card.scrollIntoView({block:'nearest'})};
  document.getElementById('capOff').addEventListener('click',()=>{card.hidden=true});}
+</script>
+<style>#edBox{position:fixed;inset:0;z-index:50;background:rgba(15,25,45,.5);display:flex;align-items:center;justify-content:center;padding:14px}#edBox[hidden]{display:none}
+#edBox .p{background:#eeeae1;color:#16223a;border-radius:16px;padding:14px;width:min(420px,100%);max-height:88vh;overflow:auto}
+#edBox button{border:1px solid #d5cec0;border-radius:9px;background:#f6f3ec;color:#16223a;padding:7px 10px;font-weight:700;cursor:pointer}
+#edBox .l{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}#edBox .r{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#edBox .c{width:44px;height:44px;border-radius:50%;padding:0;color:#fff;border:0;font-size:13px}#edBox .b{background:#3b6fe0;color:#fff}#edBox .rr{background:#dc4b45;color:#fff}#edBox .t{background:#2f9e5f;color:#fff}
+#edBox .on{outline:3px solid #ffb000;outline-offset:1px}</style>
+<script>
+(()=>{const undo=document.getElementById('undo'),open=document.createElement('button');open.type='button';open.className=undo.className;open.id='edOpen';open.textContent='✎ Editar';
+const wrap=document.createElement('span');wrap.style.cssText='display:inline-flex;gap:6px;margin-left:auto';undo.before(wrap);wrap.append(open,undo);open.disabled=false;
+const box=document.createElement('div');box.id='edBox';box.hidden=true;document.body.appendChild(box);let sel=-1,v='b',n=null;
+const list=()=>records.map((r,i)=>[r,i]).filter(([r])=>r.game===key());
+function pick(i){sel=i;const r=records[i];v=r.v;n=r.n||null;show()}
+function show(){const l=list(),pos=l.findIndex(([,i])=>i===sel),cls={b:'b',r:'rr',t:'t'};
+ box.innerHTML=`<div class="p"><div style="display:flex;justify-content:space-between;align-items:center"><b>Editar registros</b><button data-x="close">Fechar</button></div>
+ <div style="font-size:12px;opacity:.7">Do mais antigo (nº 1) ao mais novo. Toque no que quer corrigir.</div>
+ <div class="l">${l.map(([r,i],p)=>`<button class="c ${cls[r.v]} ${i===sel?'on':''}" data-i="${i}" title="nº ${p+1}">${r.n||'–'}</button>`).join('')||'Nenhum registro ainda.'}</div>
+ ${pos<0?'':`<b>Registro nº ${pos+1} de ${l.length}</b><div class="r">${['b','t','r'].map(c=>`<button class="${cls[c]} ${v===c?'on':''}" data-v="${c}">${labels[c]}</button>`).join('')}</div>
+ <div class="r">${[2,3,4,5,6,7,8,9,10,11,12].map(k=>`<button class="${n===k?'on':''}" data-n="${k}">${k}</button>`).join('')}</div>
+ <div class="r"><button data-x="save">Salvar correção</button><button data-x="del">Apagar</button></div>
+ <div style="font-size:12px;margin-top:10px">Faltou uma rodada? Escolha a cor e o número dela acima e toque em:</div>
+ <div class="r"><button data-x="before">Incluir antes deste</button><button data-x="after">Incluir depois deste</button></div>`}</div>`}
+function done(){if(typeof rndLock!=='undefined')rndLock={k:null,v:null};save();if(typeof renderDash==='function')renderDash()}
+box.onclick=e=>{if(e.target===box){box.hidden=true;return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.i!==undefined)return pick(+d.i);if(d.v){v=d.v;return show()}if(d.n){n=n===+d.n?null:+d.n;return show()}
+ if(d.x==='close'){box.hidden=true;return}const r=records[sel];if(!r)return;
+ if(d.x==='save'){r.v=v;r.n=n;done();return show()}
+ if(d.x==='del'){records.splice(sel,1);sel=-1;done();return show()}
+ const at=d.x==='before'?sel:sel+1;records.splice(at,0,{game:r.game,v,n,at:r.at,bet:null,source:'manual'});sel=at;done();show()};
+open.onclick=()=>{const l=list();box.hidden=false;if(l.length)pick(l[l.length-1][1]);else{sel=-1;show()}};
+})();
 </script>
 </body></html>
